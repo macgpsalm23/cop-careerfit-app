@@ -1,0 +1,18 @@
+name = "cop-careerfit-jobs"
+main = "cop-careerfit-jobs-worker.js"
+compatibility_date = "2026-01-01"
+
+# One Worker serves all three tracks. The page sends ?track=cyber|cloud|ai.
+
+# Public, non-secret settings live here.
+#
+# SET ALLOW_ORIGIN once you know your site's address. Left unset, the feed
+# answers requests from any website, which means anyone can spend your Jooble
+# and Careerjet quota. Comma-separate if you have more than one origin.
+#
+# [vars]
+# ALLOW_ORIGIN = "https://cop-careerfit.pages.dev"
+
+# API keys are NOT stored here. Add them as encrypted secrets instead:
+#   npx wrangler secret put JOOBLE_KEY
+#   npx wrangler secret put CAREERJET_AFFID

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sDJeu8AwI2JaNDsrZF5EX4wQ2KRfM+eqN/t7KRy2hsw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Entry-level career readiness assessments for cybersecurity, cloud and AI roles in the Philippines. Everything runs in your own browser.">
+<title>COP CareerFIT App — Entry-Level Tech Career Readiness</title>
+<style>
+:root, [data-theme="dark"]{
+  --bg:#0b0f1a; --bg2:#111726; --bg3:#161d2e; --cardTo:#0f1524;
+  --line:#232c42; --line2:#2e3a55;
+  --tx:#e6ecf8; --tx2:#9aa8c4; --tx3:#7d8aa5;
+  --inset:#0d1220; --tile:#131a2b; --panel:#0f1524; --head:#171f33;
+  --g1:#16233d; --g2:#1b2038; --glass:rgba(11,15,26,.82);
+  --ac:#3ddc97; --ac2:#2bb37a; --ac3:#2b8fb3; --acSoft:#7fe3b0; --onac:#04140d;
+  --info:#5aa9ff; --warn:#ffc857; --bad:#ff6b6b; --pur:#a78bfa;
+  --okBg:rgba(61,220,151,.10); --okBd:rgba(61,220,151,.45);
+  --inBg:rgba(90,169,255,.09); --inBd:rgba(90,169,255,.40);
+  --sh:0 6px 24px rgba(0,0,0,.35);
+  --cyber:#3ddc97; --cyberIn:#04140d; --cyberBg:rgba(61,220,151,.10); --cyberBd:rgba(61,220,151,.42);
+  --cloud:#38bdf8; --cloudIn:#031a26; --cloudBg:rgba(56,189,248,.10); --cloudBd:rgba(56,189,248,.42);
+  --ai:#a78bfa;    --aiIn:#120a26;    --aiBg:rgba(167,139,250,.11);   --aiBd:rgba(167,139,250,.42);
+}
+[data-theme="navy"]{
+  --bg:#0a1930; --bg2:#10233f; --bg3:#16304f; --cardTo:#0d1e37;
+  --line:#1e3a5f; --line2:#2d5081;
+  --tx:#e9f1fc; --tx2:#a6bcd9; --tx3:#889fbd;
+  --inset:#071527; --tile:#12263f; --panel:#0e2039; --head:#17304e;
+  --g1:#153360; --g2:#16294f; --glass:rgba(10,25,48,.85);
+  --ac:#3ddc97; --ac2:#25a874; --ac3:#3aa0c9; --acSoft:#7fe3b0; --onac:#04140d;
+  --info:#77bbff; --warn:#ffc857; --bad:#ff7b7b; --pur:#b39dff;
+  --okBg:rgba(61,220,151,.11); --okBd:rgba(61,220,151,.42);
+  --inBg:rgba(106,180,255,.11); --inBd:rgba(106,180,255,.42);
+  --sh:0 6px 26px rgba(2,10,25,.5);
+  --cyber:#3ddc97; --cyberIn:#04140d; --cyberBg:rgba(61,220,151,.12); --cyberBd:rgba(61,220,151,.44);
+  --cloud:#56c9fa; --cloudIn:#031a26; --cloudBg:rgba(86,201,250,.12); --cloudBd:rgba(86,201,250,.44);
+  --ai:#b39dff;    --aiIn:#120a26;    --aiBg:rgba(179,157,255,.13);   --aiBd:rgba(179,157,255,.44);
+}
+[data-theme="light"]{
+  --bg:#f5f7fb; --bg2:#ffffff; --bg3:#eef2f8; --cardTo:#fbfcfe;
+  --line:#e3e8f0; --line2:#c9d3e2;
+  --tx:#141d2b; --tx2:#4c5b73; --tx3:#535e73;
+  --inset:#f1f5fa; --tile:#fafbfd; --panel:#f3f6fb; --head:#ebf1f8;
+  --g1:#dfe9f8; --g2:#e9ecf9; --glass:rgba(245,247,251,.88);
+  --ac:#066b46; --ac2:#05633f; --ac3:#186f92; --acSoft:#0d7d56; --onac:#ffffff;
+  --info:#145fbe; --warn:#825708; --bad:#c02b2b; --pur:#5f3bc4;
+  --okBg:rgba(7,122,79,.08); --okBd:rgba(7,122,79,.34);
+  --inBg:rgba(22,104,207,.07); --inBd:rgba(22,104,207,.28);
+  --sh:0 3px 14px rgba(23,43,77,.10);
+  --cyber:#066b46; --cyberIn:#ffffff; --cyberBg:rgba(7,122,79,.08);  --cyberBd:rgba(7,122,79,.32);
+  --cloud:#036297; --cloudIn:#ffffff; --cloudBg:rgba(3,105,161,.08); --cloudBd:rgba(3,105,161,.32);
+  --ai:#5b35bd;    --aiIn:#ffffff;    --aiBg:rgba(91,53,189,.08);    --aiBd:rgba(91,53,189,.32);
+}
+:root{ --r:12px; }
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{overflow-x:clip}
+body{
+  background:radial-gradient(1200px 700px at 12% -8%,var(--g1) 0%,transparent 60%),
+             radial-gradient(1000px 600px at 92% 4%,var(--g2) 0%,transparent 55%), var(--bg);
+  background-attachment:fixed;
+  color:var(--tx); font:15px/1.6 "Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;
+  min-height:100vh; overflow-wrap:break-word; -webkit-text-size-adjust:100%;
+}
+a{color:var(--info);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo .mk{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac3));display:grid;place-items:center;color:var(--onac);font-size:18px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--tx3);letter-spacing:.4px;text-transform:uppercase}
+.hd .sp{flex:1}
+.userchip{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 10px;border-radius:99px;
+  background:var(--okBg);border:1px solid var(--okBd);color:var(--ac);font-weight:700;max-width:190px}
+.userchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- theme switch ---------- */
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--bg3)}
+.seg button{border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.3px;
+  padding:6px 11px;color:var(--tx3);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:5px}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button:hover{color:var(--tx2)}
+.seg button.on{background:var(--ac);color:var(--onac)}
+.seg .sw{width:9px;height:9px;border-radius:99px;border:1px solid rgba(128,128,128,.5)}
+
+/* ---------- buttons / inputs ---------- */
+button,.btn{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--bg3);color:var(--tx);font-weight:650;font-size:14px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--ac);color:var(--ac);text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--onac);border-color:transparent}
+.btn.pri:hover{filter:brightness(1.08);color:var(--onac)}
+.btn.sm{padding:7px 13px;font-size:13px}
+.btn.gh{background:transparent}
+input[type=text],input[type=email]{
+  width:100%;background:var(--inset);border:1px solid var(--line2);border-radius:9px;color:var(--tx);
+  padding:11px 13px;font:14px/1.55 "Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif}
+input:focus{outline:none;border-color:var(--ac)}
+label.lb{display:block;font-size:12px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;margin:0 0 7px}
+
+/* ---------- sign-in gate ---------- */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px 16px;overflow-y:auto;
+  background:radial-gradient(900px 560px at 20% -10%,var(--g1) 0%,transparent 62%),
+             radial-gradient(800px 520px at 88% 8%,var(--g2) 0%,transparent 58%), var(--bg)}
+.gateCard{width:100%;max-width:450px;background:linear-gradient(180deg,var(--bg2),var(--bg2) 60%,var(--cardTo));
+  border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:var(--sh);margin:auto}
+.gateBrand{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.gateBrand .mk{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac3));
+  display:grid;place-items:center;color:var(--onac);font-size:20px;flex:0 0 auto}
+.gateBrand b{font-size:17px;letter-spacing:-.3px;display:block;line-height:1.25}
+.gateBrand small{font-size:10.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px}
+.gateCard h1{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}
+.gsub{color:var(--tx2);font-size:13.5px;margin:0 0 20px}
+.gateCard .lb{margin-top:14px}
+.gateCard .lb:first-of-type{margin-top:0}
+.req{color:var(--bad)}
+.gerr{font-size:12px;color:var(--bad);margin-top:5px;font-weight:600}
+.gerr:empty{display:none}
+.ghint{font-size:12px;color:var(--warn);margin-top:5px;font-weight:600}
+input.bad{border-color:var(--bad)}
+.gbtn{width:100%;margin-top:20px;padding:13px;font-size:15px}
+.gnote{margin-top:18px;font-size:12px;line-height:1.6;color:var(--tx2);background:var(--okBg);
+  border:1px solid var(--okBd);border-radius:9px;padding:11px 13px}
+.gfoot{margin-top:12px;font-size:11.5px;color:var(--tx3);text-align:center}
+.gthemes{display:flex;justify-content:center;margin-top:16px}
+
+/* ---------- chooser ---------- */
+.hero{text-align:center;padding:40px 0 6px}
+.hero h1{font-size:30px;letter-spacing:-.8px;margin:0 0 8px}
+.hero p{color:var(--tx2);font-size:15px;margin:0 auto;max-width:620px}
+.tracks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin:30px 0 0;align-items:stretch}
+.track{display:flex;flex-direction:column;text-align:left;width:100%;cursor:pointer;
+  background:linear-gradient(180deg,var(--bg2),var(--bg2) 60%,var(--cardTo));
+  border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:var(--r);
+  padding:24px 22px;box-shadow:var(--sh);transition:.18s;color:var(--tx);font-family:inherit}
+.track:hover,.track:focus-visible{transform:translateY(-3px);border-color:var(--tcBd);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.track .ic{width:46px;height:46px;border-radius:12px;background:var(--tc);color:var(--tcIn);
+  display:grid;place-items:center;font-size:23px;margin-bottom:15px;flex:0 0 auto}
+.track h2{margin:0 0 5px;font-size:20px;letter-spacing:-.4px;color:var(--tx)}
+.track .tl{font-size:12px;font-weight:700;color:var(--tc);text-transform:uppercase;letter-spacing:.7px;margin:0 0 11px}
+.track .ds{color:var(--tx2);font-size:13.5px;margin:0 0 15px}
+.track ul{margin:0 0 17px;padding:0;list-style:none;font-size:13px;color:var(--tx2);flex:1}
+.track li{padding:4px 0 4px 17px;position:relative}
+.track li:before{content:"›";position:absolute;left:3px;color:var(--tc);font-weight:800}
+.track .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:11px 16px;border-radius:9px;background:var(--tc);color:var(--tcIn);font-weight:750;font-size:14px;
+  border:1px solid transparent;transition:.15s}
+.track:hover .go{filter:brightness(1.08)}
+.track .ct{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;background:var(--tcBg);
+  border:1px solid var(--tcBd);color:var(--tc);font-weight:700;margin-bottom:13px}
+.t-cyber{--tc:var(--cyber);--tcIn:var(--cyberIn);--tcBg:var(--cyberBg);--tcBd:var(--cyberBd)}
+.t-cloud{--tc:var(--cloud);--tcIn:var(--cloudIn);--tcBg:var(--cloudBg);--tcBd:var(--cloudBd)}
+.t-ai{--tc:var(--ai);--tcIn:var(--aiIn);--tcBg:var(--aiBg);--tcBd:var(--aiBd)}
+
+.card{background:linear-gradient(180deg,var(--bg2),var(--bg2) 60%,var(--cardTo));border:1px solid var(--line);
+  border-radius:var(--r);padding:22px;margin:26px 0 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 10px;font-size:16px;letter-spacing:-.2px}
+.feat{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:4px}
+.feat div{font-size:13px;color:var(--tx2)}
+.feat b{display:block;color:var(--tx);font-size:13.5px;margin-bottom:2px}
+.note{background:var(--inBg);border:1px solid var(--inBd);border-radius:9px;padding:12px 14px;font-size:13px;color:var(--tx2);margin-top:16px}
+.foot{text-align:center;color:var(--tx3);font-size:12px;margin-top:34px;line-height:1.7}
+
+@media (max-width:560px){
+  .gateCard{padding:22px 18px;border-radius:14px}
+  .gateCard h1{font-size:19px}
+  .gate{padding:14px 12px}
+  .hero{padding:20px 0 2px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  .hd{padding:12px 14px;gap:10px}
+  .logo{font-size:17px}
+  .userchip{max-width:120px}
+  input[type=text],input[type=email]{font-size:16px}
+  .btn{min-height:44px}
+  /* On a phone the three cards stack, so every pixel of card padding is
+     multiplied by three. Tightened here only — the desktop layout is
+     unchanged, and nothing is removed. Tap targets stay at 44px. */
+  .tracks{gap:13px;margin-top:22px}
+  .track{padding:17px 16px}
+  .track .ic{width:38px;height:38px;font-size:19px;margin-bottom:11px}
+  .track h2{font-size:18px}
+  .track .tl{margin-bottom:8px}
+  .track .ds{font-size:13px;margin-bottom:11px}
+  .track ul{margin-bottom:13px;font-size:12.5px}
+  .track li{padding:3px 0 3px 16px}
+  .track .go{min-height:44px;padding:10px 14px}
+  .card{padding:18px;margin-top:20px}
+  .card h3{font-size:15px}
+  .feat{gap:11px}
+  .note{padding:11px 12px}
+  .foot{margin-top:26px}
+}
+@media (pointer:coarse){
+  .btn{min-height:44px}
+  .seg button{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .track:hover,.track:focus-visible{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="gateCard">
+    <div class="gateBrand"><span class="mk">✦</span><div><b>COP CareerFIT App</b><small>Entry-level tech career engine · PH</small></div></div>
+    <h1>Sign in to begin</h1>
+    <p class="gsub">Enter your details once. You'll then choose which career track to assess.</p>
+    <form id="gateForm" novalidate autocomplete="on">
+      <label class="lb" for="gName">Full name <span class="req">*</span></label>
+      <input type="text" id="gName" name="name" autocomplete="name" autocapitalize="words"
+             placeholder="Juan Miguel Santos" required aria-required="true">
+      <div class="gerr" id="errName" role="alert"></div>
+      <label class="lb" for="gEmail">Email address <span class="req">*</span></label>
+      <input type="email" id="gEmail" name="email" autocomplete="email" inputmode="email"
+             autocapitalize="off" spellcheck="false" placeholder="you@example.com" required aria-required="true">
+      <div class="gerr" id="errEmail" role="alert"></div>
+      <div id="errHint"></div>
+      <button class="btn pri gbtn" type="button" id="gateBtn">Continue →</button>
+    </form>
+    <div class="gnote">🔒 <b>Nothing you enter here is sent anywhere.</b> Your name personalises your report
+      and your email pre-fills the results export — both stay on this device and are gone when you close the tab.
+      Your resume is analysed entirely in your own browser.</div>
+    <div class="gfoot">Works on laptop, tablet and phone.</div>
+    <div class="gthemes">
+      <div class="seg" id="gateSeg" role="group" aria-label="Colour theme">
+        <button type="button" data-th="dark"><i class="sw" style="background:#0b0f1a"></i>Dark</button>
+        <button type="button" data-th="navy"><i class="sw" style="background:#0a1930"></i>Navy</button>
+        <button type="button" data-th="light"><i class="sw" style="background:#f5f7fb"></i>Light</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app" hidden>
+<div class="topbar">
+  <div class="hd">
+    <div class="logo"><span class="mk">✦</span><div>COP CareerFIT App<small>Choose your track</small></div></div>
+    <div class="sp"></div>
+    <div class="userchip" id="hdUser" hidden>👤 <span id="hdUserName"></span></div>
+    <div class="seg" id="appSeg" role="group" aria-label="Colour theme">
+      <button type="button" data-th="dark"><i class="sw" style="background:#0b0f1a"></i>Dark</button>
+      <button type="button" data-th="navy"><i class="sw" style="background:#0a1930"></i>Navy</button>
+      <button type="button" data-th="light"><i class="sw" style="background:#f5f7fb"></i>Light</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Which career path are you aiming for?</h1>
+  </div>
+
+  <div class="tracks">
+    <button class="track t-cloud" type="button" id="goCloud" aria-describedby="dCloud">
+      <div class="ic" aria-hidden="true">☁</div>
+      <h2>Cloud</h2>
+      <p class="tl">AWS · Azure · GCP · Platform</p>
+      <p class="ds" id="dCloud">For infrastructure, operations and platform work. The most
+        certification-driven path, and the one where IT support experience counts for the most.</p>
+      <ul>
+        <li>Cloud Support Associate</li>
+        <li>Junior Cloud / Systems Administrator</li>
+        <li>Junior Cloud Engineer · Junior DevOps Engineer</li>
+      </ul>
+      <span class="go">Start cloud assessment →</span>
+    </button>
+
+    <button class="track t-ai" type="button" id="goAi" aria-describedby="dAi">
+      <div class="ic" aria-hidden="true">◇</div>
+      <h2>AI &amp; Data</h2>
+      <p class="tl">Data · ML · LLM Applications</p>
+      <p class="ds" id="dAi">For data and machine-learning work. The widest range of entry points,
+        including routes that don't require a technical degree at all.</p>
+      <ul>
+        <li>Junior Data Analyst (AI-focused)</li>
+        <li>AI Quality &amp; Evaluation Analyst</li>
+        <li>Junior Data Engineer · Junior ML Engineer</li>
+      </ul>
+      <span class="go">Start AI assessment →</span>
+    </button>
+
+    <button class="track t-cyber" type="button" id="goCyber" aria-describedby="dCyber">
+      <div class="ic" aria-hidden="true">◈</div>
+      <h2>Cybersecurity</h2>
+      <p class="tl">SOC · Incident Response · GRC</p>
+      <p class="ds" id="dCyber">For the blue-team path — monitoring, responding and defending.
+        SOC analysts triage the alerts, incident responders handle what gets through, and GRC
+        keeps controls and audits in order.</p>
+      <ul>
+        <li>SOC Analyst (Tier 1)</li>
+        <li>Junior / Associate Cybersecurity Analyst</li>
+        <li>Incident Response Analyst (DFIR)</li>
+      </ul>
+      <span class="go">Start cybersecurity assessment →</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Every track gives you the same modules</h3>
+    <div class="feat">
+      <div><b>📄 Resume Scanning</b>Upload a PDF, Word file or paste the text. Parsed into a weighted skills profile against the track's taxonomy.</div>
+      <div><b>🎯 Role Matching</b>Scored against 10 real entry-level roles, most reachable first — with the evidence behind every score shown.</div>
+      <div><b>🧭 Development Coaching</b>Strengths, gaps, the next certification worth paying for, and specific free resources for each gap.</div>
+      <div><b>🗓 90-Day Plan</b>A week-by-week schedule that follows whichever role you select, not just your best fit.</div>
+      <div><b>🔍 Job Finder</b>Date-sorted searches on JobStreet, LinkedIn, Kalibrr, Indeed and more — Philippine roles and work-from-home-from-PH.</div>
+      <div><b>📤 Export</b>Download as PDF, text or HTML, copy to clipboard, or open it in your mail app. Nothing is uploaded.</div>
+    </div>
+    <div class="note">💡 <b>Not sure which to pick?</b> Choose the one closest to the job titles you've
+      actually been applying for. You can come back and run another track straight afterwards — your
+      resume is re-scored from scratch each time, and the three use different scoring models.</div>
+  </div>
+
+  <div class="foot">
+    Your resume never leaves your device · No account, no tracking, nothing stored<br>
+    Built for Philippine entry-level hiring · Salary figures are market estimates, not offers
+  </div>
+</div>
+</div>
+
+<script>
+/* =======================================================================
+   COP CareerFIT App — hub
+   Sign in once, then hand the session to one of the three track modules.
+
+   Two things worth knowing if you are reading this to audit it:
+
+   1. There is no storage of any kind here — no localStorage, no cookies, no
+      network call. The name and email live in a variable until the tab closes.
+   2. The handover to a module travels in the URL fragment (after the #), which
+      browsers never send to a server. The module re-validates it and strips it
+      out of the address bar on arrival. The gate is a sign-in, not an
+      authentication boundary: there is nothing behind it to protect, because
+      the whole assessment runs on the participant's own machine.
+   ===================================================================== */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Same validation the modules use, so a session accepted here is never
+   rejected on the other side. */
+const EMAIL_RX=/^[^\s@,;:<>()[\]\\]+@[^\s@.,;:<>()[\]\\]+(\.[^\s@.,;:<>()[\]\\]+)+$/;
+const DOMAIN_TYPOS={
+  "gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com",
+  "gmail.cm":"gmail.com","gnail.com":"gmail.com","gamil.com":"gmail.com","yahoo.con":"yahoo.com",
+  "yaho.com":"yahoo.com","yahooo.com":"yahoo.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com",
+  "outlook.con":"outlook.com","outlok.com":"outlook.com","icloud.con":"icloud.com"
+};
+const TRACKS={cyber:"cyber/index.html",cloud:"cloud/index.html",ai:"ai/index.html"};
+
+let USER=null;
+
+/* ---------------------------------------------------------------- themes */
+const THEMES=["dark","navy","light"];
+let THEME="dark";
+function applyTheme(t,push){
+  if(!THEMES.includes(t))t="dark";
+  THEME=t;
+  document.documentElement.setAttribute("data-theme",t);
+  document.querySelector('meta[name="color-scheme"]')
+    .setAttribute("content",t==="light"?"light":"dark");
+  document.querySelectorAll(".seg button").forEach(b=>{
+    const on=b.dataset.th===t;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  if(push){try{history.replaceState(null,"","#theme="+t);}catch(e){location.hash="theme="+t;}}
+}
+document.querySelectorAll(".seg button").forEach(b=>{
+  b.addEventListener("click",()=>applyTheme(b.dataset.th,true));
+});
+applyTheme(((location.hash||"").match(/theme=(\w+)/)||[])[1]||"dark",false);
+
+/* ---------------------------------------------------------------- chooser */
+function openTrack(key){
+  const path=TRACKS[key];
+  if(!path||!USER)return;
+  /* encodeURIComponent on both values, so nothing a participant can type
+     breaks out of its parameter. hs=1 marks it as a handover. */
+  location.href=path+"#hs=1&n="+encodeURIComponent(USER.name)+
+                "&e="+encodeURIComponent(USER.email)+
+                "&theme="+encodeURIComponent(THEME);
+}
+$("#goCyber").addEventListener("click",()=>openTrack("cyber"));
+$("#goCloud").addEventListener("click",()=>openTrack("cloud"));
+$("#goAi").addEventListener("click",()=>openTrack("ai"));
+
+function showChooser(user){
+  USER=user;
+  const g=$("#gate"); if(g)g.remove();
+  document.body.style.overflow="";
+  const app=$("#app"); app.hidden=false;
+  const u=$("#hdUser");
+  if(u){
+    u.hidden=false;
+    $("#hdUserName").textContent=user.name.split(/\s+/)[0];
+    u.title="Signed in as "+user.email;
+  }
+  applyTheme(THEME,false);     /* re-sync the second theme switcher */
+  const first=$("#goCloud"); if(first)setTimeout(()=>{try{first.focus({preventScroll:true})}catch(e){}},60);
+}
+
+/* ---------------------------------------------------------------- the gate */
+(function initGate(){
+  const g=$("#gate"); if(!g)return;
+  document.body.style.overflow="hidden";
+  const form=$("#gateForm"),nameEl=$("#gName"),mailEl=$("#gEmail");
+  const eN=$("#errName"),eM=$("#errEmail"),eH=$("#errHint");
+  nameEl.addEventListener("input",()=>{eN.textContent="";nameEl.classList.remove("bad")});
+  mailEl.addEventListener("input",()=>{eM.textContent="";eH.innerHTML="";mailEl.classList.remove("bad")});
+
+  let signedIn=false;
+  function attemptSignIn(){
+    if(signedIn)return;
+    eN.textContent="";eM.textContent="";eH.innerHTML="";
+    const name=nameEl.value.trim().replace(/\s+/g," ").slice(0,80);
+    const email=mailEl.value.trim().toLowerCase();
+    let bad=false;
+    if(name.length<2||!/[A-Za-zÀ-ɏ]/.test(name)){
+      eN.textContent="Please enter your full name.";nameEl.classList.add("bad");bad=true;
+    }
+    if(!email){eM.textContent="Email is required.";mailEl.classList.add("bad");bad=true;}
+    else if(!EMAIL_RX.test(email)||email.length>254){
+      eM.textContent="That doesn't look like a valid email address.";mailEl.classList.add("bad");bad=true;
+    }
+    if(bad){(eN.textContent?nameEl:mailEl).focus();return;}
+
+    /* soft warning for a likely typo — offered once, never enforced */
+    const dom=email.split("@")[1];
+    if(DOMAIN_TYPOS[dom]){
+      const fixed=email.split("@")[0]+"@"+DOMAIN_TYPOS[dom];
+      eH.innerHTML='<div class="ghint">Did you mean <a href="#" id="fixMail"><b>'+esc(fixed)+'</b></a>? '+
+                   '<span style="font-weight:500">(or press the button again to keep what you typed)</span></div>';
+      const fx=$("#fixMail");
+      if(fx)fx.onclick=e=>{e.preventDefault();mailEl.value=fixed;eH.innerHTML="";};
+      delete DOMAIN_TYPOS[dom];
+      return;
+    }
+    signedIn=true;
+    showChooser({name,email,at:new Date().toISOString()});
+  }
+
+  /* Bind the real interactions directly. Never depend on the form's submit
+     event: when this page runs inside an embedded or sandboxed frame that
+     lacks allow-forms, the browser blocks submission BEFORE dispatching the
+     event, so a submit-only handler dead-ends with no feedback at all. */
+  $("#gateBtn").addEventListener("click",attemptSignIn);
+  [nameEl,mailEl].forEach(el=>el.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.keyCode===13){e.preventDefault();attemptSignIn();}
+  }));
+  if(form)form.addEventListener("submit",e=>{e.preventDefault();attemptSignIn();});
+
+  setTimeout(()=>{try{nameEl.focus({preventScroll:true})}catch(e){}},120);
+})();
+})();
+</script>
+</body>
+</html>

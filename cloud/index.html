@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3cyjhYVf4CI4g7nLZKAWPxEfWoFUyCsDriuguGKl6Ic=' 'sha256-IGJdEafuFHUZCqng43zImsG2Pz44kwNQB7pYe6QGwWA=' 'sha256-sj214iezpywNGXHJid9yyfRqcSH1DxM7aWEU+pD+/HQ=' 'sha256-ETa2ekdG0s8KJiW9x2mS+5geLD3T+ejzTpjmVTZPqBU=' 'sha256-SIlW2pg0mslqJhnW/FBmhSZbhAlUBPJvpImJ+bFK8F0=' 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://*.workers.dev; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>COP CareerFIT App — Cloud & DevOps Career Readiness (PH)</title>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+/* ===================== THEME TOKENS =====================
+   Three themes. Every colour resolves through these variables,
+   so a fourth theme is one block away. */
+:root, [data-theme="dark"]{
+  --bg:#0b0f1a; --bg2:#111726; --bg3:#161d2e; --cardTo:#0f1524;
+  --line:#232c42; --line2:#2e3a55;
+  --tx:#e6ecf8; --tx2:#9aa8c4; --tx3:#7d8aa5;
+  --inset:#0d1220; --tile:#131a2b; --panel:#0f1524; --head:#171f33;
+  --g1:#16233d; --g2:#1b2038; --glass:rgba(11,15,26,.82);
+  --ac:#38bdf8; --ac2:#0ea5e9; --ac3:#818cf8; --acSoft:#7dd3fc; --onac:#04293d;
+  --info:#5aa9ff; --warn:#ffc857; --warnSoft:#ffa04d; --bad:#ff6b6b; --pur:#a78bfa;
+  --okBg:rgba(56,189,248,.10);  --okBg2:rgba(56,189,248,.17);  --okBd:rgba(56,189,248,.45);
+  --wnBg:rgba(255,200,87,.09);  --wnBg2:rgba(255,200,87,.16);  --wnBd:rgba(255,200,87,.40);
+  --bdBg:rgba(255,107,107,.09); --bdBg2:rgba(255,107,107,.16); --bdBd:rgba(255,107,107,.40);
+  --inBg:rgba(90,169,255,.09);  --inBg2:rgba(90,169,255,.16);  --inBd:rgba(90,169,255,.40);
+  --puBg:rgba(167,139,250,.10); --puBd:rgba(167,139,250,.40);
+  --noteInTx:#bcd6f7; --noteWnTx:#f0dca8; --noteOkTx:#bae6fd;
+  --chipNoTx:#ff9d9d; --pillHiTx:#ff8f8f;
+  --barA:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  --barB:linear-gradient(90deg,#c9a227,#ffc857);
+  --barC:linear-gradient(90deg,#c96a2a,#ffa04d);
+  --barD:linear-gradient(90deg,#a83a3a,#ff6b6b);
+  --sh:0 6px 24px rgba(0,0,0,.35);
+  --hlOk:rgba(56,189,248,.22); --hlOkTx:#e0f2fe;
+  --hlNo:rgba(255,107,107,.20); --hlNoTx:#ffc0c0;
+}
+[data-theme="navy"]{
+  --bg:#0a1930; --bg2:#10233f; --bg3:#16304f; --cardTo:#0d1e37;
+  --line:#1e3a5f; --line2:#2d5081;
+  --tx:#e9f1fc; --tx2:#a6bcd9; --tx3:#8aa3c4;
+  --inset:#071527; --tile:#12263f; --panel:#0e2039; --head:#17304e;
+  --g1:#153360; --g2:#16294f; --glass:rgba(10,25,48,.85);
+  --ac:#56c9fa; --ac2:#1b9fdc; --ac3:#8b8ef5; --acSoft:#8ed8fb; --onac:#04293d;
+  --info:#77bbff; --warn:#ffc857; --warnSoft:#ffa863; --bad:#ff7b7b; --pur:#b39dff;
+  --okBg:rgba(86,201,250,.11);  --okBg2:rgba(86,201,250,.19);  --okBd:rgba(86,201,250,.42);
+  --wnBg:rgba(255,200,87,.10);  --wnBg2:rgba(255,200,87,.18);  --wnBd:rgba(255,200,87,.40);
+  --bdBg:rgba(255,123,123,.10); --bdBg2:rgba(255,123,123,.18); --bdBd:rgba(255,123,123,.42);
+  --inBg:rgba(106,180,255,.11); --inBg2:rgba(106,180,255,.18); --inBd:rgba(106,180,255,.42);
+  --puBg:rgba(179,157,255,.12); --puBd:rgba(179,157,255,.42);
+  --noteInTx:#c6dcf9; --noteWnTx:#f2e0ae; --noteOkTx:#c3e9fd;
+  --chipNoTx:#ffa8a8; --pillHiTx:#ff9b9b;
+  --barA:linear-gradient(90deg,#1b9fdc,#56c9fa);
+  --barB:linear-gradient(90deg,#c9a227,#ffc857);
+  --barC:linear-gradient(90deg,#c9722e,#ffa863);
+  --barD:linear-gradient(90deg,#ab4040,#ff7b7b);
+  --sh:0 6px 26px rgba(2,10,25,.5);
+  --hlOk:rgba(86,201,250,.24); --hlOkTx:#e0f2fe;
+  --hlNo:rgba(255,123,123,.22); --hlNoTx:#ffc9c9;
+}
+[data-theme="light"]{
+  --bg:#f5f7fb; --bg2:#ffffff; --bg3:#eef2f8; --cardTo:#fbfcfe;
+  --line:#e3e8f0; --line2:#c9d3e2;
+  --tx:#141d2b; --tx2:#4c5b73; --tx3:#535e73;
+  --inset:#f1f5fa; --tile:#fafbfd; --panel:#f3f6fb; --head:#ebf1f8;
+  --g1:#dcf0ec; --g2:#e7e9fb; --glass:rgba(245,247,251,.88);
+  --ac:#036297; --ac2:#075985; --ac3:#4f46e5; --acSoft:#0b6d94; --onac:#ffffff;
+  --info:#145fbe; --warn:#825708; --warnSoft:#a35d0e; --bad:#c02b2b; --pur:#5f3bc4;
+  --okBg:rgba(3,105,161,.08);  --okBg2:rgba(3,105,161,.14);  --okBd:rgba(3,105,161,.34);
+  --wnBg:rgba(138,93,9,.08);   --wnBg2:rgba(138,93,9,.14);   --wnBd:rgba(138,93,9,.30);
+  --bdBg:rgba(192,43,43,.07);  --bdBg2:rgba(192,43,43,.12);  --bdBd:rgba(192,43,43,.28);
+  --inBg:rgba(22,104,207,.07); --inBg2:rgba(22,104,207,.12); --inBd:rgba(22,104,207,.28);
+  --puBg:rgba(95,59,196,.08);  --puBd:rgba(95,59,196,.28);
+  --noteInTx:#123f7d; --noteWnTx:#6d4906; --noteOkTx:#064a66;
+  --chipNoTx:#b32a2a; --pillHiTx:#b32a2a;
+  --barA:linear-gradient(90deg,#036297,#0b84c4);
+  --barB:linear-gradient(90deg,#a5750d,#d8a521);
+  --barC:linear-gradient(90deg,#b25b12,#e08b3c);
+  --barD:linear-gradient(90deg,#a72424,#dc4a4a);
+  --sh:0 3px 14px rgba(23,43,77,.10);
+  --hlOk:rgba(3,105,161,.16); --hlOkTx:#063a52;
+  --hlNo:rgba(192,43,43,.14); --hlNoTx:#8c1f1f;
+}
+:root{ --r:12px; }
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{overflow-x:clip}
+body{
+  background:radial-gradient(1200px 700px at 12% -8%,var(--g1) 0%,transparent 60%),
+             radial-gradient(1000px 600px at 92% 4%,var(--g2) 0%,transparent 55%), var(--bg);
+  background-attachment:fixed;
+  color:var(--tx); font:15px/1.6 "Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;
+  min-height:100vh; overflow-wrap:break-word; -webkit-text-size-adjust:100%;
+}
+a{color:var(--info);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 90px}
+
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo .mk{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac3));display:grid;place-items:center;color:var(--onac);font-size:17px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--tx3);letter-spacing:.4px;text-transform:uppercase}
+.hd .sp{flex:1}
+.badge{font-size:11px;padding:4px 10px;border-radius:99px;background:var(--bg3);border:1px solid var(--line2);color:var(--tx2);font-weight:600;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--bg3)}
+.seg button{border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.3px;
+  padding:6px 11px;color:var(--tx3);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:5px}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button:hover{color:var(--tx2)}
+.seg button.on{background:var(--ac);color:var(--onac)}
+.seg .sw{width:9px;height:9px;border-radius:99px;border:1px solid rgba(128,128,128,.5)}
+
+nav.tabs{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:4px;width:100%}
+.tab{padding:12px 15px;border:0;background:none;color:var(--tx3);font-weight:600;font-size:13.5px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit;display:flex;align-items:center;gap:7px}
+.tab:hover{color:var(--tx2)}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.tab:disabled{opacity:.35;cursor:not-allowed}
+
+.card{background:linear-gradient(180deg,var(--bg2),var(--bg2) 60%,var(--cardTo));border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0;box-shadow:var(--sh)}
+.card h2{margin:0 0 4px;font-size:19px;letter-spacing:-.3px}
+.card h3{margin:22px 0 10px;font-size:15px;color:var(--tx);letter-spacing:.2px}
+.card h3:first-child{margin-top:0}
+.sub{color:var(--tx2);font-size:13.5px;margin:0 0 16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+
+button,.btn{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--bg3);color:var(--tx);font-weight:650;font-size:14px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--ac);color:var(--ac);text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--onac);border-color:transparent}
+.btn.pri:hover{filter:brightness(1.08);color:var(--onac)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:7px 13px;font-size:13px}
+.btn.gh{background:transparent}
+
+.dz{border:2px dashed var(--line2);border-radius:14px;padding:44px 24px;text-align:center;cursor:pointer;transition:.2s;background:var(--tile)}
+.dz:hover,.dz.hot{border-color:var(--ac);background:var(--okBg)}
+.dz .ic{font-size:42px;margin-bottom:8px}
+.dz b{font-size:16px}
+.dz p{color:var(--tx2);font-size:13px;margin:6px 0 0}
+textarea,input[type=text],input[type=email],select{
+  width:100%;background:var(--inset);border:1px solid var(--line2);border-radius:9px;color:var(--tx);
+  padding:11px 13px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+input[type=text],input[type=email],select{font-family:inherit}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ac)}
+label.lb{display:block;font-size:12px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;margin:0 0 7px}
+
+.ring{position:relative;width:var(--rs,132px);height:var(--rs,132px);flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .v b{font-size:33px;font-weight:800;letter-spacing:-1px;display:block;line-height:1}
+.ring .v span{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px}
+.bar{height:8px;border-radius:99px;background:var(--inset);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.rowline{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin:0 0 5px;gap:10px}
+.rowline b{font-weight:650}
+.rowline span{color:var(--tx3);font-size:12px;font-variant-numeric:tabular-nums}
+.mb{margin-bottom:15px}
+
+.role{border:1px solid var(--line);border-radius:11px;padding:16px;background:var(--tile);transition:.15s;cursor:pointer}
+.role:hover{border-color:var(--line2);transform:translateY(-1px)}
+.role.top{border-color:var(--ac);box-shadow:0 0 0 1px var(--okBd)}
+.role .hh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.role .nm{font-weight:750;font-size:15px;letter-spacing:-.2px}
+.role .pc{font-size:23px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.role .mt{font-size:12px;color:var(--tx3);margin-bottom:11px}
+.role .why{font-size:12.5px;color:var(--tx2);margin-top:10px;line-height:1.5}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);color:var(--tx2);font-weight:600}
+.chip.ok{border-color:var(--okBd);background:var(--okBg);color:var(--ac)}
+.chip.no{border-color:var(--bdBd);background:var(--bdBg);color:var(--chipNoTx)}
+.chip.wn{border-color:var(--wnBd);background:var(--wnBg);color:var(--warn)}
+.chip.pu{border-color:var(--puBd);background:var(--puBg);color:var(--pur)}
+.chip.in{border-color:var(--inBd);background:var(--inBg);color:var(--info)}
+
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:11px;padding:14px 15px}
+.tile .k{font-size:10.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:5px}
+.tile .val{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.tile .sm{font-size:11.5px;color:var(--tx3);margin-top:3px}
+
+.item{border:1px solid var(--line);border-left-width:3px;border-radius:9px;padding:13px 15px;background:var(--tile);margin-bottom:10px}
+.item .t{font-weight:700;font-size:14px;margin-bottom:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .d{font-size:13px;color:var(--tx2);line-height:1.55;overflow-wrap:anywhere}
+.item.g{border-left-color:var(--ac)}
+.item.r{border-left-color:var(--bad)}
+.item.y{border-left-color:var(--warn)}
+.item.b{border-left-color:var(--info)}
+.item.p{border-left-color:var(--pur)}
+.pill{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.6px}
+.pill.hi{background:var(--bdBg2);color:var(--pillHiTx)}
+.pill.md{background:var(--wnBg2);color:var(--warn)}
+.pill.lo{background:var(--inBg2);color:var(--info)}
+.pill.dn{background:var(--okBg2);color:var(--ac)}
+
+.note{background:var(--inBg);border:1px solid var(--inBd);border-radius:9px;padding:12px 14px;font-size:13px;color:var(--noteInTx)}
+.note.w{background:var(--wnBg);border-color:var(--wnBd);color:var(--noteWnTx)}
+.note.g{background:var(--okBg);border-color:var(--okBd);color:var(--noteOkTx)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.hide{display:none!important}
+.flx{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sep{height:1px;background:var(--line);margin:20px 0}
+.wk{color:var(--tx3);font-size:12px}
+.spin{width:34px;height:34px;border:3px solid var(--line2);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wkbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px;background:var(--tile)}
+.wkh{padding:11px 14px;background:var(--head);font-weight:750;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wkh .wk{color:var(--tx2)}
+.wkb{padding:13px 14px;font-size:13px;color:var(--tx2);overflow-wrap:anywhere}
+.wkb ul{margin:6px 0 0;padding-left:19px}
+.wkb li{margin-bottom:5px;line-height:1.5}
+.jb{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--tile);margin-bottom:9px;transition:.15s}
+.jb:hover{border-color:var(--ac);text-decoration:none}
+.jb .lg{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.jb .tt{flex:1;min-width:0}
+.jb .tt b{display:block;font-size:14px;color:var(--tx)}
+.jb .tt span{font-size:12px;color:var(--tx3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jb .ar{color:var(--tx3);font-size:18px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--tx3);font-size:12px;text-align:center}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+
+/* ---------- live job listings ---------- */
+.job{display:block;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--ac);
+  border-radius:10px;background:var(--tile);margin-bottom:9px;transition:.15s}
+.job:hover{border-color:var(--ac);text-decoration:none}
+.job .jt{font-weight:700;font-size:14px;color:var(--tx);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:3px}
+.job .jm{font-size:12px;color:var(--tx3)}
+.job .js{font-size:12.5px;color:var(--tx2);margin-top:6px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.liveHd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.skel{height:64px;border-radius:10px;background:linear-gradient(90deg,var(--tile),var(--bg3),var(--tile));
+  background-size:200% 100%;animation:sh 1.2s linear infinite;margin-bottom:9px;border:1px solid var(--line)}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* ---------- sign-in gate ---------- */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px 16px;overflow-y:auto;
+  background:radial-gradient(900px 560px at 20% -10%,var(--g1) 0%,transparent 62%),
+             radial-gradient(800px 520px at 88% 8%,var(--g2) 0%,transparent 58%), var(--bg)}
+.gateCard{width:100%;max-width:440px;background:linear-gradient(180deg,var(--bg2),var(--bg2) 60%,var(--cardTo));
+  border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:var(--sh);margin:auto}
+.gateBrand{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.gateBrand .mk{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac3));
+  display:grid;place-items:center;color:var(--onac);font-size:19px;flex:0 0 auto}
+.gateBrand b{font-size:17px;letter-spacing:-.3px;display:block;line-height:1.25}
+.gateBrand small{font-size:10.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px}
+.gateCard h1{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}
+.gsub{color:var(--tx2);font-size:13.5px;margin:0 0 20px}
+.gateCard .lb{margin-top:14px}
+.gateCard .lb:first-of-type{margin-top:0}
+.req{color:var(--bad)}
+.gerr{font-size:12px;color:var(--bad);margin-top:5px;font-weight:600}
+.gerr:empty{display:none}
+.ghint{font-size:12px;color:var(--warn);margin-top:5px;font-weight:600}
+input.bad{border-color:var(--bad)}
+.gbtn{width:100%;margin-top:20px;padding:13px;font-size:15px}
+.gnote{margin-top:18px;font-size:12px;line-height:1.6;color:var(--tx2);background:var(--okBg);
+  border:1px solid var(--okBd);border-radius:9px;padding:11px 13px}
+.gfoot{margin-top:12px;font-size:11.5px;color:var(--tx3);text-align:center}
+.userchip{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 10px;border-radius:99px;
+  background:var(--okBg);border:1px solid var(--okBd);color:var(--ac);font-weight:700;max-width:190px}
+.userchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===================== RESPONSIVE =====================
+   Laptop is the base. Tablet collapses the wide grids; phone goes
+   single-column. Inputs hit 16px on touch because iOS Safari zooms
+   the whole page on any focused field smaller than that. */
+@media (max-width:1024px){
+  .wrap{padding:0 16px 70px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+}
+@media (max-width:820px){
+  .wrap{padding:0 13px 64px}
+  .card{padding:17px 15px;margin:14px 0;border-radius:11px}
+  .card h2{font-size:17.5px}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .hd{padding:11px 14px;gap:9px}
+  .logo{font-size:17px}
+  .logo .mk{width:30px;height:30px;font-size:15px}
+  .tab{padding:11px 12px;font-size:13px}
+  nav.tabs .in{padding:0 13px}
+  .ring{width:114px;height:114px}
+  .ring .v b{font-size:28px}
+  textarea,input[type=text],input[type=email],select{font-size:16px}
+  .btn{min-height:44px}
+  .btn.sm{min-height:38px;padding:8px 13px}
+  .flx > div[style*="min-width"]{min-width:0!important}
+  .wkh{flex-wrap:wrap;gap:6px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 11px 56px}
+  .card{padding:15px 13px}
+  .card h2{font-size:16.5px}
+  .sub{font-size:13px}
+  .g4{grid-template-columns:1fr 1fr}
+  .hd{padding:10px 12px;gap:8px;row-gap:7px}
+  .hd .sp{display:none}
+  .badge{order:5;flex-basis:100%;text-align:center}
+  .logo small{font-size:10px}
+  .tab{padding:10px 10px;font-size:12.5px;gap:5px}
+  nav.tabs .in{padding:0 11px}
+  .ring{width:100px;height:100px}
+  .ring .v b{font-size:25px}
+  .ring .v span{font-size:9px}
+  .tile{padding:12px 13px}
+  .tile .val{font-size:19px}
+  .role{padding:14px}
+  .role .pc{font-size:21px}
+  .item{padding:12px 13px}
+  .jb{padding:11px 12px;gap:10px}
+  .jb .lg{width:34px;height:34px;font-size:13px}
+  .seg button{padding:7px 9px}
+  .seg .lbl{display:none}
+  .chip{font-size:11px;padding:4px 9px}
+  #exPrev{font-size:11.5px}
+  .gateCard{padding:22px 18px;border-radius:14px}
+  .gateCard h1{font-size:19px}
+  .gate{padding:14px 12px}
+  .userchip{max-width:120px}
+}
+@media (max-width:380px){
+  .g4{grid-template-columns:1fr}
+  .logo small{display:none}
+}
+@media (pointer:coarse){
+  textarea,input[type=text],input[type=email],select{font-size:16px}
+  .btn{min-height:44px}
+  .btn.sm{min-height:38px;padding:8px 13px}
+  .tab{padding-top:13px;padding-bottom:13px}
+  .role:hover{transform:none}
+  .seg button{min-height:34px}
+}
+
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.noprint,footer{display:none!important}
+  .card{border:1px solid #ccc;box-shadow:none;background:#fff;page-break-inside:avoid;margin:10px 0}
+  .card h2,.tile .val,.role .nm,.item .t{color:#111}
+  .sub,.item .d,.wkb,.tile .sm,.role .mt,.wk{color:#444}
+  .tile,.item,.role,.wkbox,.jb{background:#fafafa;border-color:#ddd}
+  .wkh{background:#f0f0f0;color:#111}
+  a{color:#0a58ca}
+  .chip{color:#333;border-color:#bbb;background:#f5f5f5}
+  #panes>section{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="gateCard">
+    <div class="gateBrand"><span class="mk">☁</span><div><b>COP CareerFIT App</b><small>Cloud &amp; DevOps track · PH</small></div></div>
+    <h1>Sign in to begin</h1>
+    <p class="gsub">Enter your details to start your cloud career assessment.</p>
+    <form id="gateForm" novalidate autocomplete="on">
+      <label class="lb" for="gName">Full name <span class="req">*</span></label>
+      <input type="text" id="gName" name="name" autocomplete="name" autocapitalize="words"
+             placeholder="Juan Miguel Santos" required aria-required="true">
+      <div class="gerr" id="errName" role="alert"></div>
+      <label class="lb" for="gEmail">Email address <span class="req">*</span></label>
+      <input type="email" id="gEmail" name="email" autocomplete="email" inputmode="email"
+             autocapitalize="off" spellcheck="false" placeholder="you@example.com" required aria-required="true">
+      <div class="gerr" id="errEmail" role="alert"></div>
+      <div id="errHint"></div>
+      <button class="btn pri gbtn" type="button" id="gateBtn">Start my assessment →</button>
+    </form>
+    <div class="gnote">🔒 <b>Nothing you enter here is sent anywhere.</b> Your name personalises your report
+      and your email pre-fills the results export — both stay on this device and are gone when you close the tab.
+      Your resume is analysed entirely in your own browser.</div>
+    <div class="gfoot">Works on laptop, tablet and phone.</div>
+  </div>
+</div>
+
+<div class="topbar">
+<header>
+  <div class="hd">
+    <div class="logo"><span class="mk">☁</span><span>COP CareerFIT App<small>Cloud &amp; DevOps track · PH</small></span></div>
+    <div class="sp"></div>
+    <span class="userchip noprint" id="hdUser" hidden>👤 <span id="hdUserName"></span></span>
+    <span class="badge" id="hdBadge">No resume loaded</span>
+    <div class="seg noprint" id="themeSeg" role="group" aria-label="Colour theme">
+      <button data-th="dark"  title="Dark theme"><span class="sw" style="background:#0b0f1a"></span><span class="lbl">Dark</span></button>
+      <button data-th="navy"  title="Navy theme"><span class="sw" style="background:#0a1930"></span><span class="lbl">Navy</span></button>
+      <button data-th="light" title="Light theme"><span class="sw" style="background:#f5f7fb"></span><span class="lbl">Light</span></button>
+    </div>
+    <button class="btn sm gh noprint" id="btnReset">Reset</button>
+  </div>
+</header>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+</div>
+
+<div class="wrap" id="panes"></div>
+
+<footer class="noprint">
+  COP CareerFIT App · Runs entirely in your browser. Nothing you type or upload leaves your device.<br>
+  Guidance reflects 2026 entry-level cloud hiring patterns. Salary figures are market estimates, not offers.
+</footer>
+
+<script id="app1">
+"use strict";
+/* =========================================================================
+   CONFIGURATION
+   This build records nothing and talks to no server for sign-in.
+   ========================================================================= */
+const CONFIG = {
+  // Require a name and email before the tool opens.
+  // Set to false for completely open access with no sign-in screen.
+  REQUIRE_LOGIN: true,
+
+  // Optional live job feed. Deploy worker/cop-careerfit-jobs-worker.js and paste its
+  // URL here, e.g. "https://cop-careerfit-jobs.yourname.workers.dev".
+  // Leave empty and the Job Finder still works — it shows the board searches,
+  // which are always current.
+  JOBS_API: "",
+  JOBS_TIMEOUT_MS: 8000,
+
+  // Which track this page is. Sent to the shared jobs Worker so one
+  // deployment can serve all three modules.
+  TRACK: "cloud",
+
+  // Freeze Object.prototype before parsing uploads. See the hardening
+  // block below. Only turn this off if a library update needs it.
+  FREEZE_PROTOTYPE: true
+};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===================== DEFENCE IN DEPTH ================================
+   All of this runs before any user-supplied file or text is touched. None of
+   it changes a single thing a participant sees unless something hostile or
+   broken comes through the door. */
+
+/* 1. Freeze Object.prototype.
+      mammoth below 1.12.2 can be driven to write to Object.prototype by a
+      crafted .docx (CVE-2026-97151, prototype pollution). With the prototype
+      frozen the write is a no-op rather than something that poisons every
+      object on the page. Flip FREEZE_PROTOTYPE to false in CONFIG if a future
+      library version ever needs to extend it. */
+if(CONFIG.FREEZE_PROTOTYPE){try{Object.freeze(Object.prototype);}catch(e){}}
+
+/* 2. Never emit anything but http(s)/mailto in an href.
+      esc() stops an attribute breaking out but does nothing about
+      "javascript:" — and the live job feed carries titles, snippets and URLs
+      from third-party boards that accept user-submitted postings. */
+const safeUrl=u=>{
+  const s=String(u==null?"":u).replace(/[\u0000-\u001f\u007f-\u009f]/g,"").trim();
+  return /^(https?:\/\/|mailto:)/i.test(s)?s:"";
+};
+
+/* 3. Hard ceilings. One hostile or simply enormous file must never be able to
+      hang a participant's tab — every limit lands on a readable message. */
+const LIMITS={fileBytes:12*1024*1024,pdfPages:60,textChars:400000,jobRows:60};
+
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const pct=n=>Math.round(n*100);
+const uniq=a=>[...new Set(a)];
+
+/* ======================= 1. SKILL TAXONOMY ================================
+   Each entry: [canonical label, [regex alternates], tier]
+   tier 2 = high-signal core skill/tool, tier 1 = supporting
+   ======================================================================== */
+const TAX = {
+ os:{label:"Operating Systems & Servers",terms:[
+  ["Linux administration",["\\blinux\\b","ubuntu","debian","centos","red hat","\\brhel\\b","\\bfedora\\b","amazon linux","\\bunix\\b"],2],
+  ["Windows Server",["windows server","active directory","\\bad ds\\b","group policy","\\bgpo\\b","domain controller"],2],
+  ["Shell & command line",["\\bbash\\b","shell script","command line","\\bcli\\b","terminal","\\bzsh\\b","\\bssh\\b"],2],
+  ["PowerShell",["powershell","cmdlet","\\bps1\\b"],2],
+  ["System services & logs",["systemd","\\bcron\\b","syslog","journalctl","/var/log","event viewer","service management"],2],
+  ["Storage & file systems",["file system","\\blvm\\b","\\bnfs\\b","\\bsmb\\b","disk partition","mount point","\\braid\\b"],1],
+  ["Patching & hardening",["patch management","\\bwsus\\b","hardening","cis benchmark","baseline config","\\bsccm\\b","\\bintune\\b"],2],
+  ["Server troubleshooting",["troubleshoot","root cause","diagnos","performance tuning","resource utilis","resource utiliz"],2]]},
+
+ net:{label:"Networking",terms:[
+  ["TCP/IP & OSI",["tcp/ip","tcp ip","osi model","\\bipv4\\b","\\bipv6\\b","transmission control"],2],
+  ["DNS",["\\bdns\\b","route ?53","domain name system","\\bcname\\b","\\ba record\\b"],2],
+  ["Subnetting & CIDR",["subnet","\\bcidr\\b","\\bvlan\\b","ip address\\w* plan","network segmentation"],2],
+  ["VPC & cloud networking",["\\bvpc\\b","virtual network","\\bvnet\\b","security group","network acl","\\bnacl\\b","peering","transit gateway"],2],
+  ["Load balancing",["load balanc","\\belb\\b","\\balb\\b","\\bnlb\\b","application gateway","reverse proxy","\\bnginx\\b","\\bhaproxy\\b"],2],
+  ["VPN & connectivity",["\\bvpn\\b","direct connect","expressroute","\\bipsec\\b","site.to.site","hybrid connectivity"],2],
+  ["Firewalls & routing",["firewall","routing","\\bbgp\\b","\\bnat\\b","\\bacl\\b","\\bwaf\\b","network security"],2],
+  ["CDN & edge",["\\bcdn\\b","cloudfront","\\bakamai\\b","cloudflare","edge location","caching layer"],1],
+  ["Packet & latency analysis",["wireshark","tcpdump","\\btraceroute\\b","\\bping\\b","latency","packet loss","\\bmtr\\b"],1]]},
+
+ aws:{label:"Amazon Web Services",terms:[
+  ["AWS core compute",["\\bec2\\b","\\bauto.scaling\\b","\\bami\\b","\\belastic beanstalk\\b","\\blightsail\\b"],2],
+  ["AWS storage",["\\bs3\\b","\\bebs\\b","\\befs\\b","glacier","storage class","\\bs3 lifecycle\\b"],2],
+  ["AWS serverless",["\\blambda\\b","api gateway","\\bstep functions\\b","\\beventbridge\\b","\\bsqs\\b","\\bsns\\b","\\bdynamodb\\b"],2],
+  ["AWS databases",["\\brds\\b","\\baurora\\b","\\belasticache\\b","\\bredshift\\b"],2],
+  ["AWS identity & governance",["aws iam","\\bsts\\b","assume role","organizations","service control polic","\\bscp\\b","aws config"],2],
+  ["AWS monitoring",["cloudwatch","cloudtrail","\\bx-ray\\b","aws health"],2],
+  ["AWS containers",["\\becs\\b","\\beks\\b","\\bfargate\\b","\\becr\\b"],2],
+  ["AWS deployment tooling",["cloudformation","\\bcdk\\b","codepipeline","codebuild","codedeploy","\\bsam\\b template"],2],
+  ["AWS general",["\\baws\\b","amazon web services","well.architected"],2]]},
+
+ azure:{label:"Microsoft Azure",terms:[
+  ["Azure compute",["azure vm","virtual machine scale set","\\bvmss\\b","app service","azure functions"],2],
+  ["Azure storage",["blob storage","azure storage","azure files","managed disk"],2],
+  ["Entra ID / Azure AD",["entra id","azure ad","azure active directory","\\bentra\\b","conditional access"],2],
+  ["Azure governance",["resource group","azure polic","management group","azure rbac","subscription\\w* management"],2],
+  ["Azure monitoring",["azure monitor","log analytics","application insights","\\bkql\\b","azure alerts"],2],
+  ["Azure containers",["\\baks\\b","azure kubernetes","container instances","\\baci\\b"],2],
+  ["Azure deployment tooling",["\\barm template","\\bbicep\\b","azure devops","azure pipelines"],2],
+  ["Azure databases",["azure sql","cosmos ?db","azure database for"],1],
+  ["Azure general",["\\bazure\\b","microsoft cloud"],2]]},
+
+ gcp:{label:"Google Cloud",terms:[
+  ["GCP compute",["compute engine","\\bgce\\b","cloud run","app engine","cloud functions"],2],
+  ["GCP storage & data",["cloud storage","\\bgcs\\b","bigquery","cloud sql","\\bfirestore\\b"],2],
+  ["GKE",["\\bgke\\b","google kubernetes engine"],2],
+  ["GCP identity & ops",["cloud iam","cloud logging","cloud monitoring","stackdriver","\\bdeployment manager\\b"],2],
+  ["GCP general",["google cloud","\\bgcp\\b"],2]]},
+
+ virt:{label:"Virtualisation & Containers",terms:[
+  ["Docker",["docker","dockerfile","container image","docker.compose"],2],
+  ["Kubernetes",["kubernetes","\\bk8s\\b","\\bkubectl\\b","\\bpod\\b","deployment manifest","\\bingress\\b","\\bhelm\\b"],2],
+  ["Container registries",["container registry","\\becr\\b","\\bacr\\b","docker hub","artifact registry"],1],
+  ["Hypervisors",["vmware","\\bvsphere\\b","\\besxi\\b","hyper-?v","\\bkvm\\b","virtualbox","\\bproxmox\\b"],2],
+  ["Service mesh & orchestration",["service mesh","\\bistio\\b","\\bnomad\\b","docker swarm","\\boperator pattern\\b"],1],
+  ["Container security",["image scanning","\\btrivy\\b","\\bsnyk\\b","distroless","rootless container"],1]]},
+
+ iac:{label:"Infrastructure as Code",terms:[
+  ["Terraform",["terraform","\\bhcl\\b","\\btfstate\\b","terraform module"],2],
+  ["CloudFormation / ARM / Bicep",["cloudformation","\\barm template","\\bbicep\\b","\\bcdk\\b","\\bpulumi\\b"],2],
+  ["Configuration management",["ansible","\\bpuppet\\b","\\bchef\\b","\\bsaltstack\\b","playbook"],2],
+  ["IaC practice",["infrastructure as code","\\biac\\b","idempoten","declarative config","drift detection","state file"],2],
+  ["Image building",["\\bpacker\\b","golden image","immutable infrastructure","machine image"],1]]},
+
+ cicd:{label:"CI/CD & Automation",terms:[
+  ["CI/CD pipelines",["\\bci/cd\\b","\\bcicd\\b","continuous integration","continuous deliver","continuous deployment","build pipeline","release pipeline"],2],
+  ["Pipeline tools",["github actions","\\bjenkins\\b","gitlab ci","azure pipelines","circleci","\\bteamcity\\b","\\bbamboo\\b","\\bargo ?cd\\b","\\btekton\\b"],2],
+  ["Version control",["\\bgit\\b","github","gitlab","bitbucket","branching strategy","pull request","\\bgitops\\b","merge conflict"],2],
+  ["Build & artifact management",["artifact repositor","\\bnexus\\b","\\bjfrog\\b","\\bartifactory\\b","build automation","\\bmaven\\b","\\bgradle\\b","\\bnpm\\b build"],1],
+  ["Deployment strategies",["blue.green","canary deploy","rolling update","feature flag","rollback"],2],
+  ["Automation mindset",["automat\\w+","manual process","toil reduction","self.service","scripted deploy"],2]]},
+
+ obs:{label:"Monitoring & Observability",terms:[
+  ["Monitoring platforms",["prometheus","\\bgrafana\\b","datadog","new relic","\\bzabbix\\b","\\bnagios\\b","dynatrace","app ?dynamics","\\bsolarwinds\\b"],2],
+  ["Log management",["\\belk\\b","elasticsearch","\\bkibana\\b","\\blogstash\\b","\\bsplunk\\b","\\bfluentd\\b","\\bloki\\b","log aggregation","centralised logging","centralized logging"],2],
+  ["Metrics & dashboards",["\\bmetrics\\b","dashboard","alerting","alert rule","threshold","\\bsla\\b","\\bslo\\b","\\bsli\\b","error budget"],2],
+  ["Tracing & APM",["distributed tracing","\\bapm\\b","opentelemetry","\\bjaeger\\b","\\bzipkin\\b","span\\w*"],1],
+  ["Incident response",["incident management","on.call","\\bpagerduty\\b","\\bopsgenie\\b","escalation","post.?mortem","root cause analysis","\\bmttr\\b","war room","sev[12]"],2],
+  ["Capacity & performance",["capacity planning","performance baseline","\\bapdex\\b","throughput","utilis\\w* report","utiliz\\w* report"],1]]},
+
+ script:{label:"Scripting & Programming",terms:[
+  ["Python",["\\bpython\\b","\\bboto3\\b","\\bpy3\\b"],2],
+  ["Shell scripting",["bash script","shell scripting","\\bawk\\b","\\bsed\\b","\\bgrep\\b","\\bregex\\b"],2],
+  ["PowerShell scripting",["powershell script","\\baz module\\b","\\bps module\\b"],2],
+  ["Config formats",["\\byaml\\b","\\bjson\\b","\\btoml\\b","\\bini file\\b","\\bjinja\\b"],2],
+  ["APIs & SDKs",["\\brest api\\b","\\bapi\\b","\\bsdk\\b","\\bcurl\\b","postman","webhook","\\bgraphql\\b"],2],
+  ["Go / other languages",["\\bgolang\\b","\\bgo lang\\b","\\bjava\\b","\\bnode\\.?js\\b","\\bc#\\b","\\bruby\\b"],1],
+  ["SQL",["\\bsql\\b","query optimi","stored procedure","\\bjoin\\b"],1]]},
+
+ sec:{label:"Cloud Security & Identity",terms:[
+  ["Identity & access management",["\\biam\\b","identity and access","least privilege","\\brbac\\b","service account","access key","role assignment","privileged access"],2],
+  ["Authentication",["\\bmfa\\b","multi.factor","\\bsso\\b","single sign","\\bsaml\\b","\\boauth\\b","\\boidc\\b","federation"],2],
+  ["Encryption & secrets",["encryption","\\bkms\\b","key vault","secrets manager","\\btls\\b","\\bssl\\b","certificate management","\\bpki\\b","at rest and in transit"],2],
+  ["Security posture",["security group","\\bcspm\\b","security hub","defender for cloud","guardduty","security center","vulnerability scan","\\bcve\\b","misconfigur"],2],
+  ["Compliance frameworks",["\\bnist\\b","iso 27001","\\bcis control","\\bsoc 2\\b","\\bpci dss\\b","\\bhipaa\\b","\\bgdpr\\b","data privacy act","audit\\w* evidence","compliance"],2],
+  ["Zero trust & network security",["zero trust","bastion host","jump box","private endpoint","\\bwaf\\b","ddos protection","network isolation"],1],
+  ["Backup & disaster recovery",["backup","disaster recovery","\\bdr\\b plan","\\brto\\b","\\brpo\\b","snapshot","replication","business continuity","failover"],2]]},
+
+ data:{label:"Databases & Data Services",terms:[
+  ["Relational databases",["postgres","mysql","\\bmssql\\b","sql server","\\boracle db\\b","\\bmariadb\\b","relational database"],2],
+  ["NoSQL & caching",["\\bnosql\\b","mongodb","\\bredis\\b","dynamodb","cosmos ?db","\\bmemcached\\b"],2],
+  ["Database operations",["database administration","\\bdba\\b","index\\w* tuning","connection pool","read replica","database migration","\\bdms\\b"],2],
+  ["Data pipelines",["\\betl\\b","data pipeline","\\bairflow\\b","\\bglue\\b","data factory","\\bdatabricks\\b"],1],
+  ["Data warehouse & analytics",["data warehouse","bigquery","redshift","\\bsynapse\\b","\\bsnowflake\\b","\\bathena\\b"],1]]},
+
+ arch:{label:"Architecture & Migration",terms:[
+  ["Well-Architected design",["well.architected","architecture framework","design principle","architecture review","\\badr\\b","architecture decision"],2],
+  ["High availability",["high availability","\\bha\\b design","multi.az","multi.region","fault toleran","redundancy","availability zone"],2],
+  ["Scalability",["auto.scaling","horizontal scaling","vertical scaling","elasticity","scale out","load testing","stateless design"],2],
+  ["Microservices & serverless",["microservice","serverless","event.driven","\\bapi.first\\b","decoupl","message queue"],2],
+  ["Cloud migration",["cloud migration","lift and shift","\\brehost\\b","\\breplatform\\b","\\brefactor\\b","migration assessment","\\b[67] rs\\b","on.premise\\w* to cloud"],2],
+  ["Diagramming & documentation",["architecture diagram","\\bvisio\\b","\\blucidchart\\b","draw\\.io","runbook","design document","\\bhld\\b","\\blld\\b"],2],
+  ["Hybrid & multi-cloud",["hybrid cloud","multi.cloud","on.premise","\\bcolocation\\b","data centre","data center"],1]]},
+
+ finops:{label:"Cost Management & FinOps",terms:[
+  ["Cost optimisation",["cost optimis","cost optimiz","cost reduction","cost sav","reduce\\w* spend","\\bfinops\\b","unused (resource|licen[cs]e|software)","waste\\w* spend"],2],
+  ["Pricing models",["reserved instance","savings plan","spot instance","on.demand pricing","committed use","\\bri\\b purchase"],2],
+  ["Rightsizing",["rightsiz","right.siz","instance sizing","idle resource","unused resource","over.provision"],2],
+  ["Cost visibility",["cost explorer","billing dashboard","cost management","chargeback","showback","\\btagging\\b","cost allocation","budget","\\bbilling\\b","\\binvoice","cost cent(er|re)","spend dashboard","consumption report"],2],
+  ["Unit economics",["unit cost","cost per","\\btco\\b","total cost of ownership","\\broi\\b","forecast","variance analysis","cost model"],1]]},
+
+ itsm:{label:"Service Management & Support",terms:[
+  ["ITIL & service management",["\\bitil\\b","service management","\\bitsm\\b","change management","problem management","service catalog"],2],
+  ["Ticketing systems",["servicenow","\\bjira\\b","zendesk","freshservice","\\bremedy\\b","ticketing system","ticket queue","case management"],2],
+  ["SLAs & shift operations",["\\bsla\\b","24/7","24x7","shift work","night shift","rotating shift","on.call","handover","\\bnoc\\b"],2],
+  ["User support",["help ?desk","service desk","end user support","technical support","user training","remote support","\\btier [123]\\b","\\bl[123] support\\b"],2],
+  ["Documentation & runbooks",["runbook","standard operating procedure","\\bsop\\b","knowledge base","confluence","\\bwiki\\b","documentation"],2],
+  ["Asset & licence management",["asset management","\\bcmdb\\b","licence management","license management","inventory tracking"],1]]},
+
+ soft:{label:"Professional & Soft Skills",terms:[
+  ["Written communication",["technical writing","report writing","documentation","wrote\\b","authored","blog post","write.?up","written (rationale|justification|summary|report)"],2],
+  ["Verbal communication",["communicat","presented","briefing","stakeholder","explain\\w* technical","non.technical audience","demo\\w*"],2],
+  ["Collaboration",["collaborat","cross.functional","team player","teamwork","worked with","partnered","pair\\w*"],1],
+  ["Analytical thinking",["analytical","critical thinking","problem solving","problem-solving","troubleshoot","root cause","investigat"],2],
+  ["Attention to detail",["attention to detail","detail.oriented","meticulous","accuracy","thorough","quality.focused"],2],
+  ["Customer service",["customer service","client facing","customer satisfaction","\\bcsat\\b","service quality","end user"],2],
+  ["Time & priority management",["prioriti[sz]","time management","deadline","multitask","under pressure","fast.paced","high volume"],1],
+  ["Leadership & mentoring",["mentor","train\\w+ (\\d+|new|junior|staff|colleague|team|user|other)","\\bled\\b","supervis","coordinat","point person","facilitat","onboard\\w+"],1],
+  ["Continuous learning",["self.taught","continuous learning","independently learn","upskil","enthusiast","passionate about","home ?lab","side project"],2],
+  ["Adaptability",["adaptab","flexible","quick learner","fast learner","resourceful","ambiguity"],1]]}
+};
+</script>
+<script id="app2">
+"use strict";
+/* ======================= 2. CERTIFICATIONS ================================
+   Cloud is the most certification-driven of all IT paths, and the exams move.
+   During 2026 AWS renamed SysOps Administrator to CloudOps Engineer (SOA-C03),
+   Microsoft retired AZ-204 and AZ-500, and the AWS Advanced Networking
+   Specialty was scheduled to retire. Both old and new names are matched so an
+   older resume is still recognised; the coaching copy points at the current
+   exam and tells people to confirm the code on the vendor's own page. */
+const CERTS=[
+ // --- foundational ---
+ {id:"clf",      n:"AWS Certified Cloud Practitioner (CLF-C02)", rx:["clf-?c0\\d","cloud practitioner"], t:1, p:10},
+ {id:"az900",    n:"Microsoft Azure Fundamentals (AZ-900)",      rx:["az-?900","azure fundamentals"], t:1, p:9},
+ {id:"gcdl",     n:"Google Cloud Digital Leader",                rx:["cloud digital leader","digital leader"], t:1, p:7},
+ {id:"cloudess", n:"CompTIA Cloud Essentials+",                  rx:["cloud essentials"], t:1, p:5},
+ {id:"aplus",    n:"CompTIA A+",                                 rx:["comptia a\\+","\\ba\\+ certifi"], t:1, p:5},
+ {id:"itil",     n:"ITIL 4 Foundation",                          rx:["\\bitil\\b"], t:1, p:6},
+ {id:"sc900",    n:"Microsoft SC-900 (Security, Compliance, Identity)", rx:["sc-?900","security.{0,10}compliance.{0,10}identity"], t:1, p:5},
+ {id:"dp900",    n:"Microsoft Azure Data Fundamentals (DP-900)",  rx:["dp-?900","azure data fundamentals"], t:1, p:4},
+ {id:"oci",      n:"Oracle OCI Foundations Associate",           rx:["oci foundations","1z0-?1085"], t:1, p:4},
+ {id:"kcna",     n:"KCNA (Kubernetes & Cloud Native Associate)", rx:["\\bkcna\\b","cloud native associate"], t:1, p:7},
+ {id:"awsai",    n:"AWS Certified AI Practitioner (AIF-C01)",    rx:["aif-?c01","ai practitioner"], t:1, p:6},
+
+ // --- core / associate ---
+ {id:"saa",      n:"AWS Solutions Architect – Associate (SAA-C03)", rx:["saa-?c0\\d","solutions architect.{0,12}associate"], t:2, p:14},
+ {id:"soa",      n:"AWS CloudOps Engineer – Associate (SOA-C03, formerly SysOps)", rx:["soa-?c0\\d","cloudops engineer","sysops administrator"], t:2, p:13},
+ {id:"dva",      n:"AWS Developer – Associate (DVA-C03)",        rx:["dva-?c0\\d","aws certified developer"], t:2, p:11},
+ {id:"dea",      n:"AWS Data Engineer – Associate",              rx:["dea-?c0\\d","aws.{0,20}data engineer.{0,12}associate"], t:2, p:10},
+ {id:"az104",    n:"Microsoft Azure Administrator (AZ-104)",     rx:["az-?104","azure administrator"], t:2, p:13},
+ {id:"az204",    n:"Microsoft Azure Developer (AZ-204, retired 2026)", rx:["az-?204","azure developer associate"], t:2, p:9},
+ {id:"az80x",    n:"Microsoft Windows Server Hybrid (AZ-800/801/802)", rx:["az-?80[012]","windows server hybrid"], t:2, p:9},
+ {id:"sc300",    n:"Microsoft Identity & Access Administrator (SC-300)", rx:["sc-?300","identity and access administrator"], t:2, p:9},
+ {id:"gace",     n:"Google Associate Cloud Engineer",            rx:["associate cloud engineer"], t:2, p:12},
+ {id:"cloudplus",n:"CompTIA Cloud+",                             rx:["cloud\\+\\b","comptia cloud\\b"], t:2, p:10},
+ {id:"netplus",  n:"CompTIA Network+",                           rx:["network\\+","net\\+"], t:2, p:9},
+ {id:"secplus",  n:"CompTIA Security+",                          rx:["security\\+","sec\\+"], t:2, p:10},
+ {id:"linuxplus",n:"CompTIA Linux+ / LPIC-1",                    rx:["linux\\+","lpic-?1"], t:2, p:8},
+ {id:"serverplus",n:"CompTIA Server+",                           rx:["server\\+"], t:2, p:6},
+ {id:"ccna",     n:"Cisco CCNA",                                 rx:["\\bccna\\b"], t:2, p:10},
+ {id:"rhcsa",    n:"Red Hat RHCSA",                              rx:["\\brhcsa\\b","red hat certified system"], t:2, p:11},
+ {id:"tfassoc",  n:"HashiCorp Terraform Associate",              rx:["terraform associate","hashicorp certified"], t:2, p:12},
+ {id:"ckad",     n:"CKAD (Certified Kubernetes Application Developer)", rx:["\\bckad\\b"], t:2, p:12},
+ {id:"finopsc",  n:"FinOps Certified Practitioner",              rx:["finops certified","finops practitioner"], t:2, p:9},
+
+ // --- advanced ---
+ {id:"sap",      n:"AWS Solutions Architect – Professional (SAP-C02)", rx:["sap-?c0\\d","solutions architect.{0,14}professional"], t:3, p:16},
+ {id:"dop",      n:"AWS DevOps Engineer – Professional (DOP-C02)", rx:["dop-?c0\\d","devops engineer.{0,14}professional"], t:3, p:16},
+ {id:"awssec",   n:"AWS Security – Specialty",                   rx:["scs-?c0\\d","aws certified security"], t:3, p:13},
+ {id:"awsnet",   n:"AWS Advanced Networking – Specialty (retires Dec 2026)", rx:["ans-?c0\\d","advanced networking"], t:3, p:12},
+ {id:"az305",    n:"Microsoft Azure Solutions Architect Expert (AZ-305)", rx:["az-?305","azure solutions architect"], t:3, p:15},
+ {id:"az400",    n:"Microsoft DevOps Engineer Expert (AZ-400)",  rx:["az-?400","devops engineer expert"], t:3, p:15},
+ {id:"az500",    n:"Microsoft Azure Security Engineer (AZ-500, retired 2026)", rx:["az-?500","azure security engineer"], t:3, p:10},
+ {id:"gpca",     n:"Google Professional Cloud Architect",        rx:["professional cloud architect"], t:3, p:15},
+ {id:"gpdo",     n:"Google Professional Cloud DevOps Engineer",  rx:["professional cloud devops"], t:3, p:14},
+ {id:"gpse",     n:"Google Professional Cloud Security Engineer",rx:["professional cloud security"], t:3, p:13},
+ {id:"gpne",     n:"Google Professional Cloud Network Engineer", rx:["professional cloud network"], t:3, p:12},
+ {id:"cka",      n:"CKA (Certified Kubernetes Administrator)",   rx:["\\bcka\\b"], t:3, p:14},
+ {id:"cks",      n:"CKS (Certified Kubernetes Security)",        rx:["\\bcks\\b"], t:3, p:13}
+];
+
+/* ======================= 3. ROLE PROFILES =================================
+   w = category weights (relative). depth = evidence points needed for full
+   coverage of that category in that role. */
+const ROLES=[
+{
+ id:"itsup", bridge:true, name:"IT Support with Cloud Focus", family:"Bridge / Foundation",
+ blurb:"The highest-probability first job if you have no cloud experience yet. Service desk, endpoint and account work — but in an organisation that actually runs cloud, so you can transfer internally in 12–18 months.",
+ w:{itsm:28,os:20,soft:20,net:16,sec:8,script:8},
+ depth:{itsm:6,os:5,soft:7,net:4,sec:3,script:3},
+ mustCerts:["aplus","itil","az900","clf","netplus","cloudess"],
+ kw:["IT support","service desk","troubleshooting","ticketing","Active Directory"],
+ search:["IT Support","Service Desk Analyst","Technical Support Engineer","Desktop Support"],
+ payPH:"₱20,000 – ₱40,000 / month",
+ employers:"Concentrix, TaskUs, Alorica, Teleperformance, Accenture, Sitel, IBM, Emapta, Cloudstaff, Trends Group",
+ reality:"Take this seriously as a stepping stone, not a dead end. Ask in the interview whether the company runs AWS or Azure and whether internal transfer into the cloud team is possible — many Philippine BPOs and shared-services centres have formal upskilling pipelines, and this is the cheapest way in.",
+ wfh:"High — most PH service desk roles now offer WFH or hybrid."
+},
+{
+ id:"cloudsup", name:"Cloud Support Associate", family:"Cloud Support",
+ blurb:"You troubleshoot other people's cloud problems — networking, permissions, broken deployments — against an SLA. The single most underrated entry point, because the vendors and their partners hire for it in volume.",
+ w:{net:20,os:18,aws:16,itsm:15,soft:13,script:9,azure:9},
+ depth:{net:6,os:5,aws:5,itsm:5,soft:7,script:3,azure:3},
+ mustCerts:["clf","az900","saa","soa","netplus","linuxplus","cloudplus"],
+ kw:["cloud support","troubleshooting","AWS","ticket","escalation"],
+ search:["Cloud Support Associate","Cloud Support Engineer","Technical Support Engineer Cloud","AWS Support"],
+ payPH:"₱30,000 – ₱60,000 / month",
+ employers:"Amazon Web Services Philippines, Microsoft, Concentrix, TaskUs, Accenture, Cognizant, IBM, Yondu, ePLDT",
+ reality:"AWS and its partners run support operations in the Philippines and hire associates with certification plus solid troubleshooting rather than years of experience. Expect shift work. It is the fastest legitimate route from support into engineering, because you see more broken architectures in a year than most engineers see in five.",
+ wfh:"High — support work is routinely remote, usually on a shifting schedule."
+},
+{
+ id:"sysadmin", name:"Junior Cloud / Systems Administrator", family:"Infrastructure",
+ blurb:"You keep servers healthy — patching, backups, accounts, monitoring — across on-premise and cloud. The traditional path, and still the backbone of most Philippine IT departments.",
+ w:{os:26,sec:14,net:13,aws:12,azure:12,script:12,virt:6,itsm:5},
+ depth:{os:7,sec:4,net:4,aws:4,azure:4,script:4,virt:3,itsm:3},
+ mustCerts:["az104","soa","rhcsa","linuxplus","serverplus","az80x","clf"],
+ kw:["system administration","Linux","Windows Server","patching","backup"],
+ search:["Systems Administrator","Cloud Administrator","Infrastructure Engineer","Server Administrator"],
+ payPH:"₱28,000 – ₱60,000 / month",
+ employers:"Banks (BDO, BPI, Metrobank, RCBC), Globe, PLDT, Converge, San Miguel, Ayala group, Pointwest, Exist Software Labs, Trends Group",
+ reality:"Most PH sysadmin roles are still hybrid on-premise and cloud, which is an advantage: you learn the fundamentals that pure-cloud people lack. Push to own the cloud half of the estate and your next title changes.",
+ wfh:"Medium — some data-centre and on-premise work needs physical presence."
+},
+{
+ id:"cloudops", name:"Cloud Operations / NOC Analyst", family:"Operations",
+ blurb:"You watch dashboards, respond to alerts, and keep production running on a 24/7 roster. Pattern recognition and calm escalation matter more than deep engineering.",
+ w:{obs:24,itsm:18,net:14,os:12,aws:12,azure:10,script:10},
+ depth:{obs:6,itsm:5,net:4,os:4,aws:4,azure:3,script:3},
+ mustCerts:["clf","az900","soa","itil","netplus","az104"],
+ kw:["NOC","monitoring","alerting","incident","uptime"],
+ search:["NOC Engineer","Cloud Operations Analyst","Monitoring Analyst","Infrastructure Operations"],
+ payPH:"₱25,000 – ₱55,000 / month (night-shift premium adds ₱5–12K)",
+ employers:"ePLDT, Globe, Converge, NTT Philippines, Accenture, IBM, Concentrix, Nexus Technologies, Yondu",
+ reality:"Night and rotating shifts are the norm, and shift tolerance is a genuine hiring criterion — say explicitly that you are open to it. The job teaches you what actually breaks in production, which is knowledge you cannot get from a course.",
+ wfh:"Medium-High — many NOCs now run remote rosters."
+},
+{
+ id:"cloudeng", name:"Junior Cloud Engineer", family:"Cloud Engineering",
+ blurb:"You build and run cloud infrastructure: networks, compute, storage, identity — increasingly defined in code rather than clicked in a console. The core cloud job, and a realistic target within a year of focused work.",
+ w:{aws:22,iac:17,net:14,script:12,os:11,azure:10,sec:9,arch:5},
+ depth:{aws:6,iac:5,net:5,script:4,os:4,azure:3,sec:4,arch:3},
+ mustCerts:["saa","az104","gace","tfassoc","soa","clf","cloudplus"],
+ kw:["cloud engineer","AWS","Terraform","VPC","IAM"],
+ search:["Cloud Engineer","Junior Cloud Engineer","AWS Engineer","Azure Engineer"],
+ payPH:"₱40,000 – ₱85,000 / month",
+ employers:"Accenture, Cognizant, DXC, IBM, Yondu, Asticom, Pointwest, GCash, Maya, UnionBank, Globe, Shopee, offshore employers via Emapta, Cloudstaff, MicroSourcing",
+ reality:"Philippine postings for this title usually want one associate-level certification plus something you have actually built. A Terraform repo that stands up a working environment from nothing is the portfolio piece that converts interviews.",
+ wfh:"Very High — one of the strongest categories for full remote work with foreign employers."
+},
+{
+ id:"devops", name:"Junior DevOps Engineer", family:"DevOps",
+ blurb:"You automate the path from code to production: pipelines, containers, infrastructure as code. Reachable from either software development or systems administration, and among the best-paid junior titles in the country.",
+ w:{cicd:24,iac:18,virt:16,script:14,aws:11,os:9,obs:8},
+ depth:{cicd:6,iac:5,virt:5,script:5,aws:4,os:4,obs:3},
+ mustCerts:["tfassoc","dop","az400","ckad","cka","saa","gpdo"],
+ kw:["DevOps","CI/CD","Docker","Kubernetes","Terraform"],
+ search:["DevOps Engineer","Junior DevOps Engineer","Platform Engineer","Build and Release Engineer"],
+ payPH:"₱45,000 – ₱95,000 / month",
+ employers:"Yondu, Asticom, Accion Labs, Aumtrend, KMC Solutions, MicroSourcing, NTT Philippines, Cambridge University Press PH, RecruitNest clients, Sprout Solutions",
+ reality:"Genuinely few true junior DevOps postings — most PH listings ask for 2–3 years. Enter sideways from support, sysadmin or development while building a pipeline project you can demo. Kubernetes and container skills carry a visible salary premium here.",
+ wfh:"Very High — frequently fully remote, often night shift for US clients."
+},
+{
+ id:"sre", name:"Junior Site Reliability Engineer", family:"Reliability",
+ blurb:"You own whether the system stays up: SLOs, error budgets, incident response, and engineering away the repetitive work. Usually entered sideways after ops or development experience.",
+ w:{obs:24,script:16,virt:14,arch:12,cicd:12,os:12,net:10},
+ depth:{obs:7,script:5,virt:4,arch:4,cicd:4,os:4,net:4},
+ mustCerts:["cka","dop","gpdo","az400","saa","tfassoc"],
+ kw:["SRE","SLO","reliability","incident","observability"],
+ search:["Site Reliability Engineer","SRE","Reliability Engineer","Production Engineer"],
+ payPH:"₱55,000 – ₱130,000 / month",
+ employers:"NTT Philippines, Accenture, GCash, Maya, Shopee, Grab, offshore US/AU employers, banking technology arms",
+ reality:"Rarely a first job in the Philippines — the title usually appears at mid level and above. Treat it as an 18–30 month target. Reading Google's free SRE book and applying SLOs to something you run yourself is the cheapest way to speak the language early.",
+ wfh:"Very High — reliability work is remote by default."
+},
+{
+ id:"cloudsec", name:"Cloud Security Analyst (Junior)", family:"Cloud Security",
+ blurb:"You secure the cloud estate: identity and permissions, logging, encryption, misconfiguration cleanup, and evidence for audits. Strong demand and a shortage of people who understand both security and cloud.",
+ w:{sec:30,aws:14,net:12,azure:11,iac:9,obs:9,os:8,arch:7},
+ depth:{sec:8,aws:4,net:4,azure:3,iac:3,obs:3,os:3,arch:3},
+ mustCerts:["secplus","awssec","sc300","gpse","saa","az104","cks"],
+ kw:["cloud security","IAM","least privilege","encryption","compliance"],
+ search:["Cloud Security Engineer","Cloud Security Analyst","Security Engineer Cloud","IAM Analyst"],
+ payPH:"₱45,000 – ₱100,000 / month",
+ employers:"Banks and fintech (BDO, UnionBank, GCash, Maya), Accenture, IBM, Deloitte, PwC, EY, KPMG, Globe, PLDT, Secuna",
+ reality:"Note that Microsoft retired AZ-500 during 2026 — target SC-300 for identity work or the AWS Security Specialty instead, and confirm the current exam on the vendor's page before booking. Philippine demand here is driven by BSP regulation and the Data Privacy Act.",
+ wfh:"High — though regulated employers often want hybrid presence."
+},
+{
+ id:"finops", name:"FinOps / Cloud Cost Analyst", family:"Cloud Economics",
+ blurb:"You find the money being wasted in a cloud bill and get it back. An emerging role that rewards analytical and communication skill more than deep engineering — and one of the few cloud jobs genuinely open to finance and business backgrounds.",
+ w:{finops:30,aws:16,soft:15,arch:12,azure:11,data:8,itsm:8},
+ depth:{finops:7,aws:4,soft:7,arch:3,azure:3,data:3,itsm:3},
+ mustCerts:["finopsc","clf","az900","saa","gcdl"],
+ kw:["FinOps","cost optimisation","rightsizing","reserved instances","tagging"],
+ search:["FinOps Analyst","Cloud Cost Analyst","Cloud Financial Analyst","Cloud Optimization Specialist"],
+ payPH:"₱40,000 – ₱85,000 / month",
+ employers:"Shared-services centres (Chevron BSSC, Shell BSC, Manulife), Accenture, Globe, PLDT, banks, Big 4 consultancies, offshore MSPs",
+ reality:"The least contested entry point on this list for someone with a business, finance or analytics background. If you can read a bill, build a tagging policy and present savings with numbers, you are rarer than another junior engineer.",
+ wfh:"Very High — reporting and analysis work, remote-friendly."
+},
+{
+ id:"arch", name:"Associate Cloud Solutions Architect", family:"Architecture & Pre-sales",
+ blurb:"You design what gets built and explain why — diagrams, trade-offs, migration plans, and the conversation with the client. Not a first job, but the destination most cloud careers aim at.",
+ w:{arch:26,aws:18,net:14,sec:12,soft:12,azure:10,finops:8},
+ depth:{arch:7,aws:5,net:4,sec:4,soft:7,azure:3,finops:3},
+ mustCerts:["saa","sap","az305","gpca","clf","awsnet"],
+ kw:["solutions architect","Well-Architected","migration","design","high availability"],
+ search:["Cloud Solutions Architect","Associate Architect","Cloud Consultant","Pre-sales Engineer Cloud"],
+ payPH:"₱70,000 – ₱160,000 / month",
+ employers:"Accenture, IBM, DXC, Cognizant, NTT, Trends Group, Nexus Technologies, AWS and Microsoft partner firms, Big 4 consultancies",
+ reality:"Nobody hires an architect straight out of a certification — the Solutions Architect Associate is a learning credential, not a job title. Plan 3–5 years through engineering first. Included here so you can see the destination and build toward it deliberately.",
+ wfh:"High — though client-facing work often means travel or onsite days."
+}
+];
+</script>
+<script id="app3">
+"use strict";
+/* ======================= 4. LEARNING RESOURCES ============================ */
+const LEARN={
+ os:[{n:"Linux Journey — structured beginner-to-intermediate CLI",u:"https://linuxjourney.com/",c:"Free",w:"2–3 weeks"},
+     {n:"OverTheWire Bandit — 30+ levels of pure shell practice",u:"https://overthewire.org/wargames/bandit/",c:"Free",w:"1–2 weeks"},
+     {n:"Microsoft Learn — Windows Server and Active Directory",u:"https://learn.microsoft.com/en-us/training/browse/?products=windows-server",c:"Free",w:"3 weeks"},
+     {n:"Microsoft Learn — PowerShell from scratch (PS101)",u:"https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction",c:"Free",w:"2 weeks"}],
+ net:[{n:"Professor Messer — Network+ full course (YouTube)",u:"https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/",c:"Free",w:"3–4 weeks"},
+      {n:"Cisco Networking Academy — Networking Basics",u:"https://www.netacad.com/courses/networking-basics",c:"Free",w:"3 weeks"},
+      {n:"Practical Networking — free course on how packets actually move",u:"https://www.practicalnetworking.net/",c:"Free",w:"2 weeks"},
+      {n:"Build a VPC by hand: public and private subnets, NAT, routing",u:"https://docs.aws.amazon.com/vpc/latest/userguide/vpc-getting-started.html",c:"Free tier",w:"1 weekend"}],
+ aws:[{n:"AWS Skill Builder — Cloud Practitioner Essentials",u:"https://skillbuilder.aws/",c:"Free",w:"2–3 weeks"},
+      {n:"AWS Free Tier — build something real, not just watch videos",u:"https://aws.amazon.com/free/",c:"Free tier",w:"Ongoing"},
+      {n:"AWS Well-Architected Labs — hands-on guided exercises",u:"https://wellarchitectedlabs.com/",c:"Free",w:"Ongoing"},
+      {n:"freeCodeCamp — full AWS Cloud Practitioner course (YouTube)",u:"https://www.youtube.com/c/Freecodecamp",c:"Free",w:"2 weeks"}],
+ azure:[{n:"Microsoft Learn — AZ-900 Azure Fundamentals path",u:"https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",c:"Free",w:"2–3 weeks"},
+        {n:"Microsoft Learn — AZ-104 Azure Administrator path",u:"https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",c:"Free",w:"6–8 weeks"},
+        {n:"John Savill's Technical Training — free, deep Azure study cram (YouTube)",u:"https://www.youtube.com/@NTFAQGuy",c:"Free",w:"Ongoing"},
+        {n:"Azure free account — £/$200 credit plus always-free services",u:"https://azure.microsoft.com/en-us/free/",c:"Free tier",w:"Ongoing"}],
+ gcp:[{n:"Google Cloud Skills Boost — Cloud Digital Leader path",u:"https://www.cloudskillsboost.google/",c:"Free tier",w:"3 weeks"},
+      {n:"Google Cloud free tier and $300 credit",u:"https://cloud.google.com/free",c:"Free tier",w:"Ongoing"},
+      {n:"Qwiklabs hands-on labs via Skills Boost",u:"https://www.cloudskillsboost.google/catalog",c:"Free monthly credits",w:"Ongoing"}],
+ virt:[{n:"Docker — official Get Started guide",u:"https://docs.docker.com/get-started/",c:"Free",w:"1 week"},
+       {n:"Kubernetes — official tutorials and kubectl basics",u:"https://kubernetes.io/docs/tutorials/",c:"Free",w:"3–4 weeks"},
+       {n:"KodeKloud — free Kubernetes and Docker labs",u:"https://kodekloud.com/free-labs/",c:"Free tier",w:"Ongoing"},
+       {n:"Play with Docker / Play with Kubernetes — browser sandboxes",u:"https://labs.play-with-docker.com/",c:"Free",w:"Ongoing"}],
+ iac:[{n:"HashiCorp — Terraform tutorials (official, excellent)",u:"https://developer.hashicorp.com/terraform/tutorials",c:"Free",w:"3–4 weeks"},
+      {n:"Terraform Associate certification prep path",u:"https://developer.hashicorp.com/terraform/tutorials/certification-003",c:"Free",w:"4 weeks"},
+      {n:"Ansible — getting started guide",u:"https://docs.ansible.com/ansible/latest/getting_started/index.html",c:"Free",w:"2 weeks"},
+      {n:"Rebuild your home lab entirely from code, twice, from nothing",u:"https://developer.hashicorp.com/terraform/tutorials/aws-get-started",c:"Free tier",w:"2 weekends"}],
+ cicd:[{n:"GitHub Actions — official documentation and starter workflows",u:"https://docs.github.com/en/actions",c:"Free",w:"2 weeks"},
+       {n:"GitLab CI/CD — getting started",u:"https://docs.gitlab.com/ee/ci/",c:"Free",w:"2 weeks"},
+       {n:"Jenkins — official handbook",u:"https://www.jenkins.io/doc/book/",c:"Free",w:"2 weeks"},
+       {n:"roadmap.sh DevOps — a sane order to learn things in",u:"https://roadmap.sh/devops",c:"Free",w:"Reference"}],
+ obs:[{n:"Google SRE Book — free online, the reference for SLOs and incidents",u:"https://sre.google/books/",c:"Free",w:"4 weeks"},
+      {n:"Prometheus — getting started",u:"https://prometheus.io/docs/prometheus/latest/getting_started/",c:"Free",w:"1–2 weeks"},
+      {n:"Grafana — tutorials and dashboard building",u:"https://grafana.com/tutorials/",c:"Free",w:"1–2 weeks"},
+      {n:"Write a post-mortem for something you deliberately broke in your lab",u:"https://sre.google/sre-book/postmortem-culture/",c:"Free",w:"1 weekend"}],
+ script:[{n:"Automate the Boring Stuff with Python — free online",u:"https://automatetheboringstuff.com/",c:"Free",w:"4 weeks"},
+         {n:"Python for Everybody — free full course",u:"https://www.py4e.com/",c:"Free",w:"4–6 weeks"},
+         {n:"Bash scripting cheatsheet and exercises",u:"https://devhints.io/bash",c:"Free",w:"1 week"},
+         {n:"boto3 — automate AWS from Python",u:"https://boto3.amazonaws.com/v1/documentation/api/latest/index.html",c:"Free",w:"2 weeks"}],
+ sec:[{n:"AWS — security fundamentals and the security pillar",u:"https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html",c:"Free",w:"1–2 weeks"},
+      {n:"CIS Benchmarks — the hardening standards employers audit against",u:"https://www.cisecurity.org/cis-benchmarks",c:"Free",w:"1 week"},
+      {n:"Microsoft Learn — SC-900 security, compliance and identity",u:"https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",c:"Free",w:"2 weeks"},
+      {n:"flaws.cloud — learn AWS misconfiguration by exploiting it",u:"http://flaws.cloud/",c:"Free",w:"1 weekend"},
+      {n:"Philippine Data Privacy Act (RA 10173) and NPC advisories",u:"https://privacy.gov.ph/data-privacy-act/",c:"Free",w:"1 week"}],
+ data:[{n:"SQLBolt — interactive SQL from zero",u:"https://sqlbolt.com/",c:"Free",w:"1 week"},
+       {n:"AWS RDS — getting started with a managed database",u:"https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.html",c:"Free tier",w:"1 week"},
+       {n:"Practise a real backup and restore — then time the restore",u:"https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",c:"Free tier",w:"1 weekend"}],
+ arch:[{n:"AWS Well-Architected Framework — read all six pillars",u:"https://aws.amazon.com/architecture/well-architected/",c:"Free",w:"2 weeks"},
+       {n:"Azure Architecture Center — reference architectures and patterns",u:"https://learn.microsoft.com/en-us/azure/architecture/",c:"Free",w:"2–3 weeks"},
+       {n:"The System Design Primer",u:"https://github.com/donnemartin/system-design-primer",c:"Free",w:"4 weeks"},
+       {n:"Draw your own architecture and write an ADR explaining the trade-offs",u:"https://adr.github.io/",c:"Free",w:"1 weekend"}],
+ finops:[{n:"FinOps Foundation — free framework, capabilities and resources",u:"https://www.finops.org/introduction/what-is-finops/",c:"Free",w:"2 weeks"},
+         {n:"AWS — cost optimisation pillar and Cost Explorer",u:"https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html",c:"Free",w:"1–2 weeks"},
+         {n:"Microsoft Cost Management + Billing documentation",u:"https://learn.microsoft.com/en-us/azure/cost-management-billing/",c:"Free",w:"1–2 weeks"},
+         {n:"Tag everything in your own lab account, then build a cost report",u:"https://docs.aws.amazon.com/cost-management/latest/userguide/custom-tags.html",c:"Free tier",w:"1 weekend"}],
+ itsm:[{n:"ITIL 4 — free overview material and glossary",u:"https://www.axelos.com/certifications/itil-service-management",c:"Free reading",w:"1 week"},
+       {n:"ServiceNow — free personal developer instance",u:"https://developer.servicenow.com/",c:"Free",w:"2 weeks"},
+       {n:"Atlassian — free ITSM and incident management guides",u:"https://www.atlassian.com/itsm",c:"Free",w:"1 week"},
+       {n:"Write three runbooks for tasks you actually do, and publish them",u:"https://www.atlassian.com/incident-management/on-call/runbooks",c:"Free",w:"1 weekend"}],
+ soft:[{n:"Google — Technical Writing courses",u:"https://developers.google.com/tech-writing",c:"Free",w:"1–2 weeks"},
+       {n:"Publish a write-up for every lab: problem, approach, result, what broke",u:"https://dev.to/",c:"Free",w:"Ongoing"},
+       {n:"Present a 10-minute lab walkthrough at a PH cloud meetup",u:"https://aws-ug.ph/",c:"Free",w:"Ongoing"},
+       {n:"Practise explaining a cloud bill to someone in finance",u:"https://www.storytellingwithdata.com/blog",c:"Free",w:"Ongoing"}]
+};
+
+const PH_COMMUNITY=[
+ {n:"AWS User Group Philippines",u:"https://aws-ug.ph/",d:"The largest cloud community in the country, with chapters in Manila, Cebu and Davao. Free events, and the single best place to meet people who are hiring."},
+ {n:"Google Developer Groups Cloud Philippines",u:"https://gdg.community.dev/",d:"Regular free sessions on GCP, Kubernetes and DevOps across several cities."},
+ {n:"Microsoft Azure / .NET User Groups PH",u:"https://www.meetup.com/find/?keywords=azure&location=ph--Manila",d:"Azure-focused meetups, useful given how Microsoft-heavy Philippine enterprises are."},
+ {n:"Cloud Native / Kubernetes Philippines",u:"https://community.cncf.io/",d:"CNCF chapters run Kubernetes and container meetups — the fastest way to find DevOps mentors."},
+ {n:"DevOps Philippines (Facebook groups)",u:"https://www.facebook.com/groups/",d:"Where a surprising share of PH DevOps and cloud referrals happen. Search 'DevOps Philippines' and 'AWS Philippines'."},
+ {n:"Philippine Linux Users Group",u:"https://plug.org.ph/",d:"Long-running Linux community. Useful if your gap is operating-system fundamentals rather than cloud services."},
+ {n:"DICT — digital skills and certification programmes",u:"https://dict.gov.ph/",d:"Government upskilling programmes and scholarships, sometimes including free certification vouchers."},
+ {n:"PSIA — Philippine Software Industry Association",u:"https://www.psia.org.ph/",d:"Industry body with member directories — a practical way to find employers you have never heard of."},
+ {n:"r/PhilippinesTech and local Discords",u:"https://www.reddit.com/r/Philippines/",d:"Informal but current salary and hiring discussion. Useful for sanity-checking an offer."}
+];
+
+/* ======================= 5. JOB BOARDS ==================================== */
+const enc=encodeURIComponent;
+/* Board badges sit on fixed brand colours, so the label colour is chosen by
+   relative luminance rather than guessed — legible in any theme. */
+function bestFg(hex){
+  const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+  const L=.2126*f(r)+.7152*f(g)+.0722*f(b);
+  return (1.05/(L+.05))>=((L+.05)/.05)?"#ffffff":"#0a1014";
+}
+const BOARDS=[
+ {id:"jobstreet",n:"JobStreet Philippines",c:"#1c4ed8",i:"JS",tag:"PH · highest volume",
+  url:q=>`https://ph.jobstreet.com/jobs?keywords=${enc(q)}&sortmode=ListedDate`,
+  rem:q=>`https://ph.jobstreet.com/jobs?keywords=${enc(q+" remote")}&sortmode=ListedDate`,
+  note:"The single most important board for Philippine AI and data hiring. Set up email alerts for each search."},
+ {id:"linkedin",n:"LinkedIn Jobs",c:"#0a66c2",i:"in",tag:"PH · entry-level filter",
+  url:q=>`https://www.linkedin.com/jobs/search/?keywords=${enc(q)}&location=Philippines&f_E=1%2C2&f_TPR=r604800&sortBy=DD`,
+  rem:q=>`https://www.linkedin.com/jobs/search/?keywords=${enc(q)}&location=Philippines&f_E=1%2C2&f_WT=2&f_TPR=r604800&sortBy=DD`,
+  note:"Pre-filtered to internship + entry level, posted in the last 7 days. Turn on 'Open to Work' (recruiters only) — PH recruiters use it heavily."},
+ {id:"indeed",n:"Indeed Philippines",c:"#2164f3",i:"id",tag:"PH · aggregator",
+  url:q=>`https://ph.indeed.com/jobs?q=${enc(q)}&l=Philippines&fromage=14&sort=date`,
+  rem:q=>`https://ph.indeed.com/jobs?q=${enc(q)}&l=Remote&fromage=14&sort=date`,
+  note:"Aggregates postings that never reach JobStreet, including smaller firms and direct careers pages."},
+ {id:"kalibrr",n:"Kalibrr",c:"#f5a623",i:"K",tag:"PH · startups & fresh grads",
+  url:q=>`https://www.kalibrr.com/job-board/te/${enc(q.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}/1`,
+  rem:q=>`https://www.kalibrr.com/home/work_from_home/y`,
+  note:"Strong for Philippine startups, fintech and fresh-graduate programmes. Often fewer applicants than JobStreet."},
+ {id:"glassdoor",n:"Glassdoor",c:"#0caa41",i:"G",tag:"PH · salary intel",
+  url:q=>`https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${enc(q)}&locT=N&locId=204`,
+  rem:q=>`https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${enc(q+" remote")}&locT=N&locId=204`,
+  note:"Use this mainly to check company reviews and real salary ranges before you accept an offer."},
+ {id:"foundit",n:"foundit Philippines",c:"#8b5cf6",i:"fp",tag:"PH · ex-Monster",
+  url:q=>`https://www.foundit.com.ph/srp/results?query=${enc(q)}&locations=Philippines`,
+  rem:q=>`https://www.foundit.com.ph/srp/results?query=${enc(q+" work from home")}&locations=Philippines`,
+  note:"Formerly Monster PH. Decent coverage of enterprise and BPO analytics roles."},
+ {id:"bossjob",n:"Bossjob PH",c:"#00b3a4",i:"BJ",tag:"PH · direct chat",
+  url:q=>`https://ph.bossjob.com/jobs?query=${enc(q)}`,
+  rem:q=>`https://ph.bossjob.com/jobs?query=${enc(q)}&remote=true`,
+  note:"Lets you message hiring managers directly, which is unusually effective for entry-level candidates."},
+ {id:"onlinejobs",n:"OnlineJobs.ph",c:"#e63946",i:"OJ",tag:"WFH · foreign employers",
+  url:q=>`https://www.onlinejobs.ph/jobseekers/jobsearch?jobkeyword=${enc(q)}`,
+  rem:q=>`https://www.onlinejobs.ph/jobseekers/jobsearch?jobkeyword=${enc(q)}`,
+  note:"Filipino workers hired directly by overseas employers. Vet carefully, but genuine USD-paying remote roles exist here."},
+ {id:"himalayas",n:"Himalayas",c:"#4338ca",i:"Hi",tag:"WFH · global, good filters",
+  url:q=>`https://himalayas.app/jobs?search=${enc(q)}`,
+  rem:q=>`https://himalayas.app/jobs?search=${enc(q)}`,
+  note:"Remote-only board with strong timezone and region filters — check that a listing accepts applicants based in the Philippines before investing time."},
+ {id:"weworkremotely",n:"We Work Remotely",c:"#4a5568",i:"WW",tag:"WFH · global",
+  url:q=>`https://weworkremotely.com/remote-jobs/search?term=${enc(q)}`,
+  rem:q=>`https://weworkremotely.com/remote-jobs/search?term=${enc(q)}`,
+  note:"Fully-remote only. Look for 'Anywhere' or 'Worldwide' — many US-only posts won't accept PH applicants."},
+ {id:"remoteok",n:"Remote OK",c:"#ff4742",i:"RO",tag:"WFH · global",
+  url:q=>`https://remoteok.com/remote-${enc(q.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}-jobs`,
+  rem:q=>`https://remoteok.com/remote-${enc(q.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}-jobs`,
+  note:"Fast-moving global remote board. Apply within 48 hours of posting for a real shot."},
+ {id:"googlejobs",n:"Google Jobs Search",c:"#ea4335",i:"Gj",tag:"PH · meta-search",
+  url:q=>`https://www.google.com/search?q=${enc(q+" jobs Philippines")}&ibp=htl;jobs`,
+  rem:q=>`https://www.google.com/search?q=${enc(q+" work from home Philippines")}&ibp=htl;jobs`,
+  note:"Pulls from company career pages no job board indexes. Underused and often the least competitive source."}
+];
+
+const PH_EMPLOYER_LINKS=[
+ {n:"Amazon Web Services Philippines",u:"https://www.amazon.jobs/en/search?base_query=cloud+support&loc_query=Philippines",d:"AWS runs support and solutions roles out of the Philippines. Cloud Support Associate is the most realistic entry title here."},
+ {n:"Accenture Philippines — Cloud",u:"https://www.accenture.com/ph-en/careers/jobsearch?jk=cloud&sb=1",d:"Largest single employer of cloud delivery staff in the country, with structured entry-level academies."},
+ {n:"Yondu Inc.",u:"https://www.yondu.com/careers",d:"Globe-owned IT services firm hiring DevOps and cloud engineers; posts salary ranges openly."},
+ {n:"Asticom Technology",u:"https://asticom.com.ph/careers/",d:"Philippine shared-services and tech firm with regular DevOps and DevSecOps openings."},
+ {n:"ePLDT / PLDT Enterprise",u:"https://www.epldt.com/careers",d:"Operates data centres and a commercial cloud business — strong for NOC, infrastructure and cloud operations roles."},
+ {n:"NTT Philippines Solutions",u:"https://services.global.ntt/en-us/careers",d:"Enterprise infrastructure and SRE work, often for banking clients."},
+ {n:"GCash & Maya",u:"https://www.linkedin.com/jobs/search/?keywords=cloud%20engineer&location=Philippines",d:"Fintech platform teams — cloud-native, fast-moving, and among the best-paying local employers."},
+ {n:"Globe Telecom",u:"https://www.globe.com.ph/about-us/careers.html",d:"In-house cloud, platform and security teams; runs graduate programmes."},
+ {n:"Pointwest / Exist Software Labs / Trends Group",u:"https://www.pointwest.com.ph/careers/",d:"Philippine IT services firms that take juniors and train them on client cloud projects."},
+ {n:"IBM, Cognizant & DXC Philippines",u:"https://www.ibm.com/careers/search?field_keyword_05[0]=Philippines&q=cloud",d:"Enterprise cloud migration and managed services delivered from Manila and Cebu."},
+ {n:"Emapta / Cloudstaff / MicroSourcing / KMC Solutions",u:"https://emapta.com/careers/",d:"Offshore staffing firms placing Filipino cloud and DevOps engineers into AU/US teams — usually remote, often night shift, frequently the best pay available locally."},
+ {n:"Concentrix & TaskUs",u:"https://jobs.concentrix.com/global/en/search-results?keywords=cloud",d:"Volume hiring for technical support with genuine internal transfer paths into cloud operations."}
+];
+
+/* ======================= 6. STATE ========================================= */
+const S={raw:"",text:"",lower:"",file:"",words:0,parsed:null,scores:null,jd:"",jdResult:null,ready:false,target:null,
+         live:{state:"off"}, user:null};
+</script>
+<script id="app4">
+"use strict";
+/* ======================= 7. TEXT EXTRACTION ===============================
+   PDF and DOCX reading needs two libraries. They are requested in <head> for
+   speed, but campus and venue wifi sometimes blocks CDNs — so if they aren't
+   there when a file is dropped, we retry through a local vendor/ copy and then
+   a second CDN. Pasting resume text never depends on any of this. */
+const PDF_SETS=[
+  /* A patched, ESM-only pdf.js (4.2.67 or later) dropped in by
+     tools/vendor-libs.sh. Tried first; if the folder is not there the import
+     fails and we fall straight through to the pinned classic build below, so a
+     plain deploy behaves exactly as before. */
+  {lib:"vendor/pdf.min.mjs", worker:"vendor/pdf.worker.min.mjs", mod:true},
+  {lib:"vendor/pdf.min.js",                                                  worker:"vendor/pdf.worker.min.js"},
+  {lib:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",  worker:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"},
+  {lib:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",  worker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"}
+];
+const DOCX_SETS=[
+  /* mammoth stays a classic UMD script at every version, so a patched copy in
+     vendor/ (1.12.3 or later) is picked up here with no code change. */
+  {lib:"vendor/mammoth.browser.min.js"},
+  {lib:"https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"},
+  {lib:"https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"}
+];
+function loadScript(url){
+  return new Promise((ok,fail)=>{
+    const el=document.createElement("script");
+    el.src=url; el.async=true;
+    el.onload=()=>ok(true);
+    el.onerror=()=>{el.remove();fail(new Error(url));};
+    document.head.appendChild(el);
+  });
+}
+/* pdf.js 4 and later ship as an ES module only, and a classic <script> tag
+   cannot load one. This takes the module path when a set is marked mod:true so
+   a patched build can be used, and leaves the classic path untouched. */
+async function loadModule(url){
+  /* import() rejects a bare specifier like "vendor/pdf.min.mjs" — it has to be
+     a URL or start with ./ , ../ or / . Resolve against the page first so the
+     same list works for vendored files and absolute CDN addresses alike. */
+  const m=await import(new URL(url,document.baseURI).href);
+  const lib=(m&&(m.default&&m.default.getDocument?m.default:m));
+  if(!lib||!lib.getDocument)throw new Error("not a pdf.js module: "+url);
+  window.pdfjsLib=lib;
+  return true;
+}
+async function ensurePdf(){
+  if(window.pdfjsLib)return true;
+  for(const set of PDF_SETS){
+    try{
+      if(set.mod)await loadModule(set.lib); else await loadScript(set.lib);
+      if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc=set.worker;return true;}
+    }catch(e){}
+  }
+  return false;
+}
+async function ensureDocx(){
+  if(window.mammoth)return true;
+  for(const set of DOCX_SETS){ try{ await loadScript(set.lib); if(window.mammoth)return true; }catch(e){} }
+  return false;
+}
+async function extractFile(file){
+  const nm=file.name.toLowerCase();
+  if(nm.endsWith(".pdf")){
+    if(!await ensurePdf())throw new Error("The PDF reader could not load — this network may be blocking it. Paste your resume text into the box below instead, or upload a .txt file.");
+    const buf=await file.arrayBuffer();
+    let pdf;
+    try{ pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false,disableFontFace:true,disableAutoFetch:true,disableRange:true}).promise; }
+    catch(err){
+      console.warn("[COP CareerFIT] PDF parse failed:",err);
+      throw new Error("That PDF could not be read"+(/password|encrypt/i.test(String(err&&err.message))?" because it is password-protected":"")+
+        ". Paste your resume text into the box below instead — that always works.");
+    }
+    const out=[];
+    const pageCap=Math.min(pdf.numPages,LIMITS.pdfPages);
+    for(let i=1;i<=pageCap;i++){
+      const pg=await pdf.getPage(i);
+      const tc=await pg.getTextContent();
+      let last=null,line=[];const lines=[];
+      tc.items.forEach(it=>{
+        const y=Math.round(it.transform[5]);
+        if(last!==null&&Math.abs(y-last)>3){lines.push(line.join(""));line=[];}
+        line.push(it.str);last=y;
+      });
+      if(line.length)lines.push(line.join(""));
+      out.push(lines.join("\n"));
+    }
+    return out.join("\n\n");
+  }
+  if(nm.endsWith(".docx")){
+    if(!await ensureDocx())throw new Error("The Word reader could not load — this network may be blocking it. Paste your resume text into the box below instead, or save your resume as PDF or TXT.");
+    const buf=await file.arrayBuffer();
+    let r;
+    try{ r=await mammoth.extractRawText({arrayBuffer:buf}); }
+    catch(err){
+      console.warn("[COP CareerFIT] DOCX parse failed:",err);
+      throw new Error("That Word file could not be read. Paste your resume text into the box below instead, or save it as PDF or TXT.");
+    }
+    return r.value;
+  }
+  if(nm.endsWith(".doc")) throw new Error("Legacy .doc isn't readable in-browser. Save as PDF or DOCX, or paste the text.");
+  return await file.text();
+}
+
+/* ======================= 8. RESUME PARSING =============================== */
+const ACTION_VERBS=["analyz","analys","built","build","creat","design","develop","deploy","document","engineer","automat","implement","improv","increas","reduc","optimi","train","model","label","annotat","evaluat","test","research","present","led","manag","coordinat","collaborat","migrat","integrat","clean","visuali","forecast","predict","classif","investigat","maintain","perform","conduct","review","scrap","query","report"];
+
+function matchTerms(lower){
+  const found={},hits=[];
+  for(const [ck,cat] of Object.entries(TAX)){
+    let pts=0;const list=[];
+    for(const [label,alts,tier] of cat.terms){
+      let hit=false;
+      for(const a of alts){ try{ if(new RegExp(a,"i").test(lower)){hit=true;break;} }catch(e){} }
+      if(hit){pts+=tier;list.push({label,tier});hits.push(label);}
+    }
+    found[ck]={key:ck,label:cat.label,pts,list,total:cat.terms.reduce((s,t)=>s+t[2],0)};
+  }
+  return {cats:found,all:hits};
+}
+function missingTerms(catKey,foundList){
+  const have=new Set(foundList.map(x=>x.label));
+  return TAX[catKey].terms.filter(t=>!have.has(t[0])).sort((a,b)=>b[2]-a[2]).map(t=>t[0]);
+}
+
+function parseResume(text){
+  const lower=text.toLowerCase();
+  const words=(text.match(/[A-Za-z][A-Za-z'-]+/g)||[]).length;
+  const lines=text.split(/\r?\n/).map(l=>l.trim());
+  const p={words,lines:lines.length};
+
+  p.email=(text.match(/[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{2,24}/)||[])[0]||null;
+  p.phone=(text.match(/(\+?63|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}|\+?\d[\d\s().-]{8,16}\d/)||[])[0]||null;
+  p.linkedin=/linkedin\.com\/(in|pub)\//i.test(text);
+  p.github=/github\.com\/[\w-]/i.test(text)||/gitlab\.com\/[\w-]/i.test(text);
+  p.credlyProfile=/credly\.com\/[\w-]|youracclaim\.com\/[\w-]/i.test(text);
+  p.registryProfile=/hub\.docker\.com\/[\w-]|registry\.terraform\.io\/[\w-]|stackoverflow\.com\/users/i.test(text);
+  p.portfolio=/\b(portfolio|blog|medium\.com|dev\.to|hashnode|notion\.site|\.github\.io|streamlit\.app|vercel\.app)\b/i.test(text);
+  const nameLine=lines.find(l=>l&&l.length<48&&/^[A-Z][A-Za-z.'-]+(\s+[A-Z][A-Za-z.'-]+){1,3}$/.test(l));
+  p.name=nameLine||null;
+  p.ph=/\b(philippines|manila|quezon city|makati|taguig|bgc|pasig|cebu|davao|ortigas|mandaluyong|paranaque|caloocan|bacolod|iloilo|pampanga|clark|cavite|laguna|alabang|bulacan|baguio)\b/i.test(text);
+
+  const has=rx=>new RegExp(rx,"im").test(text);
+  p.sec={
+    summary:has("^\\s*(professional\\s+)?(summary|profile|objective|about me|career objective)\\b"),
+    skills:has("^\\s*(technical\\s+)?(skills|core competenc|technical proficien|technologies|tools|tech stack)\\b"),
+    experience:has("^\\s*(work\\s+)?(experience|employment|professional experience|work history|career history)\\b"),
+    education:has("^\\s*(education|academic|educational background)\\b"),
+    certs:has("^\\s*(certification|certificat|licenses|credentials|courses)\\b"),
+    projects:has("^\\s*(projects?|portfolio|personal projects|side projects|case stud)\\b"),
+    publications:has("^\\s*(publications?|research|papers?|thesis)\\b")
+  };
+
+  const yrClaim=lower.match(/(\d{1,3})\+?\s{0,3}(?:years?|yrs?)\s{1,3}(?:of\s{1,3})?(?:relevant\s{1,3}|professional\s{1,3}|hands-?on\s{1,3})?experience/);
+  const yrs=yrClaim?parseInt(yrClaim[1]):0;
+  const ranges=[...text.matchAll(/((?:19|20)\d{2})\s*[-–—to]{1,4}\s*((?:19|20)\d{2}|present|current|now)/gi)];
+  let spanTotal=0;
+  const NOW=new Date().getFullYear();
+  const EDU_NEAR=/\b(university|college|school|bachelor|b\.?s\.?\b|bsit|bscs|bsis|degree|academy|institute|thesis|gpa|graduat|senior high|shs\b|diploma|master|academic|coursework)\b/i;
+  ranges.forEach(m=>{
+    const a=parseInt(m[1]);const b=/present|current|now/i.test(m[2])?NOW:parseInt(m[2]);
+    if(!(b>=a&&a>1985&&b<=NOW+1))return;
+    const ctx=text.slice(Math.max(0,m.index-150),m.index+150);
+    if(EDU_NEAR.test(ctx))return;   // a degree is not work experience
+    spanTotal+=(b-a);
+  });
+  p.years=Math.max(yrs,Math.min(spanTotal,20));
+
+  // A job title only counts as held experience when it isn't preceded by
+  // aspirational language — "aspiring Cloud Engineer" is a goal, not a job.
+  const ASPIRE=/\b(aspiring|aspire|seeking|seek|aiming|aim to|transition(ing)?|shifting|toward|towards|future|pursuing|interested in|looking for|to become|career in|career shift|goal|objective|target(ing)?|hoping|want to|studying to|preparing for|break into|training for)\b/i;
+  const CERTCTX=/certif|\bexam\b|in progress|booked|credly|\bbadge\b|\b(saa|clf|soa|dva|dop|sap|scs|ans|aif)-c\d|\baz-\d{3}|\bsc-\d{3}|\bdp-\d{3}|\bgcp\b/i;
+  const heldTitle=rxSrc=>{
+    const rx=new RegExp(rxSrc,"gi");let m;
+    while((m=rx.exec(text))!==null){
+      if(ASPIRE.test(text.slice(Math.max(0,m.index-95),m.index)))continue;
+      const ls=text.lastIndexOf("\n",m.index)+1;
+      let le=text.indexOf("\n",m.index); if(le<0)le=text.length;
+      if(CERTCTX.test(text.slice(ls,le)))continue;   // same line only
+      return true;
+    }
+    return false;
+  };
+  p.hasCloudJob=heldTitle("\\b(cloud (engineer|architect|administrator|consultant|specialist)|devops engineer|site reliability|\\bsre\\b|platform engineer|infrastructure engineer|systems? (engineer|administrator)|sysadmin|cloud support|cloud operations|\\bnoc engineer\\b|solutions architect|cloud security)\\b");
+  p.hasSupportJob=heldTitle("\\b(help ?desk|service desk|it support|technical support|desktop support|\\bnoc\\b|service delivery|field (engineer|technician)|it (technician|associate))\\b");
+  p.hasTechJob=heldTitle("\\b(software (engineer|developer)|web developer|programmer|qa engineer|database administrator|\\bdba\\b|network (engineer|administrator)|data engineer|security (analyst|engineer))\\b");
+  p.hasInternship=/\b(intern|internship|ojt|on-the-job training|practicum|trainee|apprentice)\b/i.test(text);
+  p.hasNonTech=/\b(customer service representative|call center|csr\b|sales associate|cashier|barista|teacher|nurse|virtual assistant|encoder|admin assistant|crew|waiter|accountant|bookkeep)\b/i.test(text);
+  p.hasFinanceJob=heldTitle("\\b(cost analyst|financial analyst|finance (analyst|manager|officer)|management accountant|accountant|controller|budget analyst|procurement|\\bcpa\\b|billing analyst)\\b");
+
+  p.degree=/\b(bachelor|bs\s|b\.s\.|bsit|bscs|bsis|bsece|undergraduate|college|university|associate degree|diploma|master|ms\s|m\.s\.|mba|phd|doctorate)\b/i.test(text);
+  const eduIdx=text.search(/^\s*(education|academic|educational background)\b/im);
+  const eduBlock=eduIdx>=0?text.slice(eduIdx,eduIdx+800):"";
+  p.quantDegree=/\b(computer science|information technology|information systems|computer engineering|electronics engineering|software engineering|electrical engineering|engineering|mathematics|data science)\b/i.test(eduBlock)
+          || /\b(bs|bsc|bachelor of science|bachelor|master)\b[^.\n]{0,45}\b(computer|information tech|information sys|software|electronics|electrical|engineering)/i.test(text);
+  p.postgrad=/\b(master of|ms in|m\.s\.|msc|phd|ph\.d|doctorate|doctoral)\b/i.test(text);
+  p.student=/\b(expected graduation|graduating|currently (enrolled|studying)|\d(st|nd|rd|th)\s+year (college|student)|undergraduate student|senior high|shs\b|grade 1[12])\b/i.test(text);
+
+  // evidence of practice
+  p.labPlatforms=[];
+  [["GitHub portfolio",/github\.com\/[\w-]/i],["Home lab",/home ?lab|homelab|personal lab|virtual lab|test lab/i],
+   ["Infrastructure as code repo",/terraform|cloudformation|ansible|bicep|pulumi/i],
+   ["Personal cloud account",/free tier|personal (aws|azure|gcp)|own (aws|azure) account|sandbox account/i],
+   ["Credly badges",/credly|acclaim|digital badge/i],["Hackathon / game day",/hackathon|game ?day|capture the flag|\bctf\b/i],
+   ["Open source",/open.source contribut|pull request|merged pr/i],
+   ["Technical blog",/\bblog\b|dev\.to|medium\.com|hashnode|\.github\.io/i],
+   ["Self-hosted services",/raspberry pi|\bproxmox\b|self.host|\bnas\b|\bvmware\b workstation/i]
+  ].forEach(([n,r])=>{if(r.test(text))p.labPlatforms.push(n);});
+
+  p.certs=[];p.certPts=0;
+  CERTS.forEach(c=>{
+    for(const r of c.rx){ try{ if(new RegExp(r,"i").test(lower)){p.certs.push(c);p.certPts+=c.p;break;} }catch(e){} }
+  });
+  p.pursuingCert=/\b(pursuing|studying for|preparing for|in progress|scheduled for|expected|currently taking|enrolled in)\b[^.\n]{0,70}(certif|specialization|bootcamp|course|aif-|ai-9|mla-|pl-300)/i.test(text);
+
+  const bullets=lines.filter(l=>/^([•▪◦‣∙·*\-–—]|\d+[.)])\s+/.test(l)&&l.length>18);
+  p.bullets=bullets.length;
+  /* A bullet counts as quantified if it carries a real numeric claim: a
+     percentage, a "40+" style figure, a number attached to a countable noun,
+     or any multi-digit number that isn't a calendar year. */
+  const QUANT=/\b\d[\d,]*\s*(%|percent)|\b\d[\d,]*\+|\b\d[\d,]*\s*(hours?|hrs?|minutes?|days?|weeks?|months?|servers?|instances?|\bvms?\b|workloads?|users?|accounts?|tickets?|incidents?|alerts?|pipelines?|deployments?|environments?|clusters?|nodes?|containers?|databases?|endpoints?|sites?|clients?|projects?|runbooks?|dollars?|\busd\b|\bphp\b)\b|\b(reduced|increased|improved|cut|saved|raised|lowered|accelerated|migrated|automated)\b[^.\n]{0,35}\d|\b(?!(?:19|20)\d{2}\b)\d{2,}[\d,]*\b/i;
+  p.quantified=bullets.filter(b=>QUANT.test(b)).length;
+  p.avgBullet=bullets.length?Math.round(bullets.reduce((s,b)=>s+b.split(/\s+/).length,0)/bullets.length):0;
+  const vb=new Set();bullets.forEach(b=>{const f=b.replace(/^[^A-Za-z]+/,"").split(/\s+/)[0]||"";ACTION_VERBS.forEach(v=>{if(f.toLowerCase().startsWith(v))vb.add(v);});});
+  p.actionVerbs=vb.size;
+  p.weakOpeners=bullets.filter(b=>/^[^A-Za-z]*(responsible for|duties includ|tasked with|helped with|worked on|assisted in|in charge of)/i.test(b)).length;
+  p.firstPerson=(text.match(/\b(I|my|me)\b/g)||[]).length;
+  p.personalData=/\b(date of birth|birthdate|civil status|religion|height|weight|nationality|sss no|tin no|philhealth|pag-?ibig)\b/i.test(text);
+  p.refsAvail=/references available upon request/i.test(text);
+  p.photoRisk=/\b(photo|picture|passport size|jpeg|jpg attached)\b/i.test(text);
+
+  const m=matchTerms(lower);
+  p.cats=m.cats;p.skillHits=m.all;
+  return p;
+}
+
+/* ======================= 9. ROLE SCORING ================================= */
+function depthFor(p,role,ck){
+  const base=role.depth[ck]||4;
+  const tot=(p.cats[ck]&&p.cats[ck].total)||12;
+  return Math.max(3,Math.min(Math.round(base*1.7),Math.round(tot*0.8)));
+}
+/* Component weighting differs by role family: a support role is judged on
+   experience and service skill, an engineering role on demonstrated build work,
+   a cost analyst on professional track record. */
+const MIX={
+  itsup:   {s:.50,c:.16,e:.24,v:.10},
+  cloudsup:{s:.54,c:.20,e:.17,v:.09},
+  sysadmin:{s:.55,c:.18,e:.18,v:.09},
+  cloudops:{s:.54,c:.18,e:.19,v:.09},
+  cloudeng:{s:.55,c:.20,e:.12,v:.13},
+  devops:  {s:.55,c:.18,e:.12,v:.15},
+  sre:     {s:.56,c:.16,e:.14,v:.14},
+  cloudsec:{s:.56,c:.20,e:.13,v:.11},
+  finops:  {s:.52,c:.18,e:.20,v:.10},
+  arch:    {s:.54,c:.20,e:.18,v:.08},
+  _:       {s:.55,c:.20,e:.15,v:.10}
+};
+function scoreRole(p,role){
+  let wSum=0,acc=0;const catDetail=[];
+  const byW=Object.entries(role.w).sort((a,b)=>b[1]-a[1]);
+  const coreKeys=byW.slice(0,3).map(x=>x[0]);
+  const specialist=byW[0][1]>=24 && !role.bridge;  // bridge roles are never gated as specialist
+  let coreNum=0,coreDen=0,topCov=0;
+
+  for(const [ck,w] of Object.entries(role.w)){
+    const d=depthFor(p,role,ck);
+    const pts=p.cats[ck]?p.cats[ck].pts:0;
+    const cov=clamp(pts/d,0,1);
+    if(coreKeys.includes(ck)){coreNum+=w*cov;coreDen+=w;}
+    if(ck===coreKeys[0])topCov=cov;
+    wSum+=w;acc+=w*cov;
+    catDetail.push({key:ck,label:TAX[ck].label,w,cov,pts,need:d,core:ck===coreKeys[0],found:p.cats[ck]?p.cats[ck].list:[]});
+  }
+  const skill=acc/wSum;
+  const coreCov=specialist?topCov:(coreDen?coreNum/coreDen:0);
+
+  let cp=0;
+  p.certs.forEach(c=>{cp+=role.mustCerts.includes(c.id)?c.p:c.p*0.45;});
+  if(p.pursuingCert)cp+=3;
+  const certScore=clamp(cp/32,0,1);
+
+  // experience — job type matters far more than raw years
+  let e=0;
+  if(p.hasCloudJob)e+=0.50;
+  if(p.hasTechJob)e+=0.22;
+  // support and NOC work IS the relevant experience for the front-line roles
+  const supportRole=["itsup","cloudsup","cloudops"].includes(role.id);
+  if(p.hasSupportJob)e+=supportRole?0.46:0.18;
+  if(p.hasInternship)e+=0.10;
+  if(p.hasNonTech&&!p.hasTechJob&&!p.hasCloudJob&&!p.hasSupportJob)e+=0.05;
+  e+=clamp(p.years*0.055,0,0.22);
+  if(role.id==="finops"&&(p.hasFinanceJob||p.hasNonTech))e+=p.hasFinanceJob?0.34:0.12;  // finance background is the qualification here
+  const expScore=clamp(e,0,1);
+
+  // evidence of practice — paid work counts too, or only juniors can score
+  let ev=0;
+  ev+=clamp(p.labPlatforms.length*0.13,0,0.42);
+  if(p.sec.projects)ev+=0.16;
+  if(p.github)ev+=0.12;
+  if(p.credlyProfile||p.registryProfile)ev+=0.08;
+  if(p.portfolio)ev+=0.06;
+  if(p.hasCloudJob)ev+=0.22;else if(p.hasSupportJob&&supportRole)ev+=0.18;else if(p.hasTechJob)ev+=0.10;
+  if(p.postgrad)ev+=0.10;else if(p.quantDegree)ev+=0.08;else if(p.degree)ev+=0.04;
+  if(p.quantified>=3)ev+=0.08;
+  const evScore=clamp(ev,0,1);
+
+  const m=MIX[role.id]||MIX._;
+  const raw=skill*m.s+certScore*m.c+expScore*m.e+evScore*m.v;
+  // core-competency gate: you cannot be "ready" for a role whose central skill
+  // sets are missing, however strong the surrounding categories look
+  const gate=specialist?(0.52+0.48*coreCov):(0.70+0.30*coreCov);
+  catDetail.sort((a,b)=>(b.w*(1-b.cov))-(a.w*(1-a.cov)));
+  return {role,skill,certScore,expScore,evScore,specialist,
+          coreKey:coreKeys[0],coreKeys:specialist?[coreKeys[0]]:coreKeys,coreCov,
+          score:clamp(raw*gate,0,1),cats:catDetail};
+}
+function scoreAll(p){return ROLES.map(r=>scoreRole(p,r)).sort((a,b)=>b.score-a.score);}
+/* Headline "best fit" skips the IT-support bridge role unless no genuine cloud
+   role is within realistic reach — otherwise a strong candidate is told to aim low. */
+function bestFit(scores){
+  const real=scores.find(r=>!r.role.bridge);
+  return (real&&real.score>=0.42)?real:scores[0];
+}
+/* The user's chosen target role. Defaults to the best fit, but all coaching,
+   planning and job-search guidance follows whatever they pick instead. */
+function targetRole(){ return S.scores.find(r=>r.role.id===S.target)||bestFit(S.scores); }
+
+function band(s){
+  const v=pct(s);
+  if(v>=78)return{l:"Strong Match",c:"var(--ac)",     bd:"var(--okBd)",d:"You clear the bar for this role. Apply aggressively and expect interviews.",k:"dn"};
+  if(v>=64)return{l:"Competitive", c:"var(--acSoft)", bd:"var(--okBd)",d:"You are a realistic candidate. Apply now while closing the remaining gaps in parallel.",k:"dn"};
+  if(v>=50)return{l:"Emerging",    c:"var(--warn)",   bd:"var(--wnBd)",d:"Close to interview-ready. Two or three focused gaps stand between you and a callback.",k:"md"};
+  if(v>=34)return{l:"Developing",  c:"var(--warnSoft)",bd:"var(--wnBd)",d:"Foundation is forming. Give this 3–6 months of deliberate, hands-on work.",k:"md"};
+  return{l:"Early Stage",c:"var(--bad)",bd:"var(--bdBd)",d:"This role is not yet realistic. Build fundamentals first — the roadmap below shows the order.",k:"hi"};
+}
+function barColor(c){return c>=.75?"var(--barA)":c>=.5?"var(--barB)":c>=.28?"var(--barC)":"var(--barD)"}
+
+/* ======================= 10. JD KEYWORD MATCHING ========================= */
+const STOP=new Set("a an the and or but if then than that this these those of in on at to for with from by as is are was were be been being will would can could should may might must have has had do does did not no nor so such own same too very just also our your their its his her you we they it he she i us them me my will able across within without into over under about more most other some any each few own out up down off again further once here there when where why how all both s t don now d ll m o re ve y ain aren couldn didn doesn hadn hasn haven isn ma mightn mustn needn shan shouldn wasn weren won wouldn work working works job role position candidate applicant experience experiences year years team teams company companies business businesses client clients customer customers ability abilities skill skills knowledge required requirement requirements responsibilities responsibility qualification qualifications preferred plus strong excellent good great new using use used ensure ensuring provide providing support supporting including include includes well degree equivalent related field environment environments day daily etc please apply applying opportunity benefits salary time full part tier center centre initial activity activities written verbal common familiarity familiar understanding basic exposure senior junior first line join looking confirmed clear per initially perform performing performed relevant various multiple several additional appropriate necessary effective efficient successful successfully proven demonstrated demonstrate participate participating maintain maintaining manage managing management managed level levels area areas type types item items part parts point points based upon while during after before other others another following follows meet meeting meets target targets goal goals result results process processes system systems tool tools practice practices standard standards".split(/\s+/));
+
+function jdKeywords(jd){
+  const low=jd.toLowerCase();
+  const taxHits=[];
+  for(const [ck,cat] of Object.entries(TAX)){
+    for(const [label,alts,tier] of cat.terms){
+      for(const a of alts){
+        try{ if(new RegExp(a,"i").test(low)){taxHits.push({t:label,w:tier===2?3:2,cat:cat.label,src:"skill"});break;} }catch(e){}
+      }
+    }
+  }
+  const certHits=[];
+  CERTS.forEach(c=>{for(const r of c.rx){try{if(new RegExp(r,"i").test(low)){certHits.push({t:c.n,w:3,cat:"Certification",src:"cert",id:c.id});break;}}catch(e){}}});
+  const freq={};
+  (low.match(/[a-z][a-z+#.\-]{2,}/g)||[]).forEach(w=>{
+    w=w.replace(/[.\-]+$/,"");
+    if(w.length<5||STOP.has(w)||/^\d/.test(w))return;
+    freq[w]=(freq[w]||0)+1;
+  });
+  const covered=new Set([...taxHits,...certHits].map(x=>x.t.toLowerCase()));
+  const extra=Object.entries(freq).filter(([w,c])=>c>=2&&![...covered].some(s=>s.includes(w)))
+    .sort((a,b)=>b[1]-a[1]).slice(0,10).map(([w])=>({t:w,w:1,cat:"Other recurring term",src:"term"}));
+  const all=[...certHits,...taxHits,...extra];
+  const seen=new Set();
+  return all.filter(k=>{const j=k.t.toLowerCase();if(seen.has(j))return false;seen.add(j);return true;});
+}
+function jdMatch(jd,p){
+  const keys=jdKeywords(jd);
+  const low=S.lower;
+  let got=0,tot=0;const matched=[],missed=[];
+  keys.forEach(k=>{
+    tot+=k.w;
+    let hit=false;
+    if(k.src==="skill")hit=p.skillHits.includes(k.t);
+    else if(k.src==="cert")hit=p.certs.some(c=>c.id===k.id);
+    else hit=new RegExp("\\b"+k.t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low);
+    if(hit){got+=k.w;matched.push(k);}else{missed.push(k);}
+  });
+  return {score:tot?got/tot:0,matched,missed:missed.sort((a,b)=>b.w-a.w),total:keys.length};
+}
+</script>
+<script id="app5">
+"use strict";
+/* ======================= 11. UI SHELL =================================== */
+const TABS=[
+ {id:"upload",  t:"Resume",           ic:"📄", always:true},
+ {id:"match",   t:"Role Match",       ic:"🎯"},
+ {id:"coach",   t:"Coaching",         ic:"🧭"},
+ {id:"plan",    t:"90-Day Plan",      ic:"🗓"},
+ {id:"jd",      t:"JD Scanner",       ic:"🔍"},
+ {id:"ats",     t:"ATS Health",       ic:"🩺"},
+ {id:"jobs",    t:"Job Finder",       ic:"💼"},
+ {id:"export",  t:"Export",           ic:"📤"}
+];
+let CUR="upload";
+
+function buildShell(){
+  $("#tabs").innerHTML=TABS.map(t=>
+    `<button class="tab${t.id===CUR?" on":""}" data-tab="${t.id}" ${t.always||S.ready?"":"disabled"}>${t.ic} ${t.t}</button>`).join("");
+  $$(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+  $("#panes").innerHTML=TABS.map(t=>`<section id="pane-${t.id}" class="${t.id===CUR?"":"hide"}"></section>`).join("");
+  renderUpload();
+  if(S.ready){renderMatch();renderCoach();renderPlan();renderJD();renderATS();renderJobs();renderExport();wireRoleSel();}
+}
+function go(id){
+  if(!S.ready&&id!=="upload")return;
+  CUR=id;
+  $$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+  TABS.forEach(t=>$("#pane-"+t.id).classList.toggle("hide",t.id!==id));
+  // on phones the tab strip scrolls horizontally — keep the active tab visible.
+  const nav=$("nav.tabs"),btn=$('.tab[data-tab="'+id+'"]');
+  if(nav&&btn&&nav.scrollWidth>nav.clientWidth){
+    nav.scrollTo({left:Math.max(0,btn.offsetLeft-(nav.clientWidth-btn.offsetWidth)/2),behavior:"smooth"});
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function ring(v,size=132,label="Readiness"){
+  const r=(size/2)-9,c=2*Math.PI*r,off=c*(1-v),col=band(v).c;
+  return `<div class="ring" style="--rs:${size}px">
+    <svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" style="stroke:var(--inset)" stroke-width="9"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" style="stroke:${col}" stroke-width="9"
+        stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/>
+    </svg><div class="v"><b style="color:${col}">${pct(v)}</b><span>${label}</span></div></div>`;
+}
+function meter(label,v,note){
+  return `<div class="mb"><div class="rowline"><b>${esc(label)}</b><span>${pct(v)}%${note?" · "+esc(note):""}</span></div>
+  <div class="bar"><i style="width:${pct(v)}%;background:${barColor(v)}"></i></div></div>`;
+}
+
+/* ======================= 12. UPLOAD PANE ================================ */
+function renderUpload(){
+  $("#pane-upload").innerHTML=`
+  <div class="card">
+    <h2>Upload or paste your resume</h2>
+    <p class="sub">PDF, DOCX, or TXT. Everything is parsed locally in your browser — nothing is uploaded anywhere, and closing the tab erases it.</p>
+    <div class="dz" id="dz">
+      <div class="ic">📄</div>
+      <b>Drop your resume here, or click to browse</b>
+      <p>.pdf · .docx · .txt — up to ~10 MB</p>
+    </div>
+    <input type="file" id="fi" accept=".pdf,.docx,.txt,.md" class="hide">
+    <div id="loadState" class="hide" style="padding:26px;text-align:center"><div class="spin"></div><div class="wk" id="loadMsg">Reading file…</div></div>
+    <div class="sep"></div>
+    <label class="lb">Or paste your resume text</label>
+    <textarea id="pasteBox" rows="9" placeholder="Paste the full text of your resume here…"></textarea>
+    <div class="flx" style="margin-top:12px">
+      <button class="btn pri" id="btnPaste">Analyze pasted text</button>
+      <button class="btn gh sm" id="btnDemo">Load a sample resume</button>
+    </div>
+    <div id="upErr"></div>
+  </div>
+
+  <div class="card">
+    <h2>What this tool does</h2>
+    <p class="sub">Built for people trying to break into cloud from the Philippines — including the routes that don't require a computer science degree.</p>
+    <div class="grid g2">
+      <div class="item b"><div class="t">🎯 Role Match</div><div class="d">Scores your resume against 10 real entry-level cloud roles, from service desk through to solutions architecture, showing exactly which skills you cover and which you don't.</div></div>
+      <div class="item g"><div class="t">🧭 Coaching</div><div class="d">Honest strengths, prioritised gaps, and the specific technical and soft skills to build next — with free resources for each.</div></div>
+      <div class="item p"><div class="t">🗓 90-Day Plan</div><div class="d">A week-by-week sequence tailored to your target role, ending with a portfolio project you can actually show.</div></div>
+      <div class="item y"><div class="t">🔍 JD Scanner</div><div class="d">Paste any job description. See your keyword match percentage and the exact terms a real ATS would find missing.</div></div>
+      <div class="item b"><div class="t">🩺 ATS Health Check</div><div class="d">Formatting, structure, quantification and PH-specific resume habits that quietly cost you interviews.</div></div>
+      <div class="item g"><div class="t">💼 Job Finder</div><div class="d">Pre-filtered searches across JobStreet, LinkedIn, Kalibrr, Indeed PH and remote-first boards — Philippines and work-from-home prioritised.</div></div>
+    </div>
+    <div class="note" style="margin-top:16px">🔒 <b>Privacy:</b> this is a single HTML file with no backend. Your resume never leaves your device. You can disconnect from the internet after the page loads — only the PDF/DOCX readers need the initial load.</div>
+  </div>`;
+
+  const dz=$("#dz"),fi=$("#fi");
+  dz.onclick=()=>fi.click();
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add("hot")};
+  dz.ondragleave=()=>dz.classList.remove("hot");
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove("hot");if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);};
+  fi.onchange=e=>{if(e.target.files[0])handleFile(e.target.files[0]);};
+  $("#btnPaste").onclick=()=>{
+    const t=$("#pasteBox").value.trim();
+    if(t.length<120){err("That looks too short to be a resume. Paste at least a few hundred characters.");return;}
+    run(t,"pasted text");
+  };
+  $("#btnDemo").onclick=()=>{$("#pasteBox").value=DEMO;run(DEMO,"sample-resume.txt");};
+}
+function err(m){$("#upErr").innerHTML=`<div class="note w" style="margin-top:12px">⚠️ ${esc(m)}</div>`;}
+async function handleFile(f){
+  if(f&&f.size>LIMITS.fileBytes){
+    err("That file is "+(f.size/1048576).toFixed(1)+" MB. A resume is normally well under 1 MB — please upload the document itself, or paste the text in the box below.");
+    return;
+  }
+  $("#upErr").innerHTML="";$("#dz").classList.add("hide");$("#loadState").classList.remove("hide");
+  $("#loadMsg").textContent="Reading "+f.name+"…";
+  try{
+    const t=await extractFile(f);
+    if(!t||t.replace(/\s/g,"").length<120)throw new Error("Almost no text came out of that file. If it's a scanned image PDF, paste the text instead.");
+    run(t,f.name);
+  }catch(e){
+    $("#loadState").classList.add("hide");$("#dz").classList.remove("hide");
+    err(e.message||"Could not read that file.");
+  }
+}
+function run(text,src){
+  // every path into the engine funnels through here, so one ceiling covers
+  // upload, paste and sample alike
+  if(text.length>LIMITS.textChars)text=text.slice(0,LIMITS.textChars);
+  S.raw=text;S.text=text;S.lower=text.toLowerCase();S.file=src;
+  S.parsed=parseResume(text);
+  S.scores=scoreAll(S.parsed);
+  S.target=bestFit(S.scores).role.id;
+  S.words=S.parsed.words;S.ready=true;
+  $("#hdBadge").textContent=`${src} · ${S.words} words · best fit ${pct(bestFit(S.scores).score)}%`;
+  CUR="match";buildShell();go("match");
+}
+
+/* ======================= 13. ROLE MATCH PANE ============================ */
+function renderMatch(){
+  const p=S.parsed,sc=S.scores,top=bestFit(sc),tg=targetRole(),b=band(top.score);
+  const flags=[];
+  if(p.hasCloudJob)flags.push(["Cloud / infrastructure experience","ok"]);
+  if(p.hasTechJob)flags.push(["Technical work experience","ok"]);
+  if(p.hasSupportJob)flags.push(["Support / NOC experience","ok"]);
+  if(p.hasInternship)flags.push(["Internship / OJT","ok"]);
+  if(p.postgrad)flags.push(["Postgraduate degree","ok"]);
+  else if(p.quantDegree)flags.push(["Quantitative degree","ok"]);
+  else if(p.degree)flags.push(["Degree (non-quantitative)","wn"]);
+  if(p.student)flags.push(["Currently studying","in"]);
+  if(p.hasNonTech&&!p.hasTechJob&&!p.hasCloudJob&&!p.hasSupportJob)flags.push(["Career shifter","pu"]);
+  if(p.labPlatforms.length)flags.push([p.labPlatforms.length+" portfolio signal"+(p.labPlatforms.length>1?"s":""),"ok"]);
+  else flags.push(["No portfolio evidence found","no"]);
+  if(p.github)flags.push(["GitHub linked","ok"]);
+  if(p.ph)flags.push(["Philippines-based","in"]);
+
+  const catRows=Object.values(p.cats).sort((a,b)=>b.pts-a.pts).map(c=>{
+    const cov=clamp(c.pts/8,0,1);
+    return `<div class="mb"><div class="rowline"><b>${esc(c.label)}</b><span>${c.list.length} signal${c.list.length===1?"":"s"}</span></div>
+      <div class="bar"><i style="width:${Math.max(2,pct(cov))}%;background:${barColor(cov)}"></i></div>
+      ${c.list.length?`<div class="chips">${c.list.slice(0,14).map(x=>`<span class="chip ${x.tier===2?"ok":""}">${esc(x.label)}</span>`).join("")}${c.list.length>14?`<span class="chip">+${c.list.length-14} more</span>`:""}</div>`:`<div class="wk" style="margin-top:5px">No detectable evidence in this category</div>`}
+    </div>`;}).join("");
+
+  $("#pane-match").innerHTML=`
+  <div class="card">
+    <div class="flx" style="gap:24px;align-items:flex-start">
+      ${ring(top.score,140)}
+      <div style="flex:1;min-width:260px">
+        <div class="wk" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:2px">Best-fit entry role</div>
+        <h2 style="margin:0 0 2px">${esc(top.role.name)}</h2>
+        <div class="chips" style="margin-bottom:10px"><span class="chip pu">${esc(top.role.family)}</span><span class="chip" style="color:${b.c};border-color:${b.bd}">${b.l}</span></div>
+        <p class="sub" style="margin:0">${esc(b.d)}</p>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="grid g4">
+      <div class="tile"><div class="k">Skills coverage</div><div class="val" style="color:${band(top.skill).c}">${pct(top.skill)}%</div><div class="sm">${Math.round((MIX[top.role.id]||MIX._).s*100)}% of the score</div></div>
+      <div class="tile"><div class="k">Certifications</div><div class="val" style="color:${band(top.certScore).c}">${pct(top.certScore)}%</div><div class="sm">${p.certs.length} detected</div></div>
+      <div class="tile"><div class="k">Experience</div><div class="val" style="color:${band(top.expScore).c}">${pct(top.expScore)}%</div><div class="sm">${p.years?p.years+" yr signal":"entry level"}</div></div>
+      <div class="tile"><div class="k">Proof of practice</div><div class="val" style="color:${band(top.evScore).c}">${pct(top.evScore)}%</div><div class="sm">projects, portfolio</div></div>
+    </div>
+    <div class="chips" style="margin-top:14px">${flags.map(([t,k])=>`<span class="chip ${k}">${esc(t)}</span>`).join("")}</div>
+    ${sc[0]!==top?`<div class="note" style="margin-top:14px">ℹ️ <b>${esc(sc[0].role.name)}</b> actually scores highest for you at ${pct(sc[0].score)}%, but it's a stepping-stone role rather than a core cloud job. We've headlined <b>${esc(top.role.name)}</b> instead because it's genuinely within reach. Keep the bridge role as your fallback — it's a legitimate 12–18 month route in, and it beats waiting.</div>`:""}
+  </div>
+
+  <div class="card">
+    <h2>All entry-level cloud roles, ranked</h2>
+    <p class="sub">Click any role to make it your <b>target</b> — the Coaching, 90-Day Plan, ATS Health and Job Finder tabs will all rebuild around it. Currently targeting <b style="color:var(--ac)">${esc(tg.role.name)}</b>.</p>
+    <div class="grid g2">
+      ${sc.map(r=>{const bb=band(r.score);return `
+        <div class="role${r.role.id===S.target?" top":""}" data-role="${r.role.id}">
+          <div class="hh"><div><div class="nm">${esc(r.role.name)}${r.role.bridge?' <span class="pill lo">Bridge</span>':""}${r===top?' <span class="pill dn">Best fit</span>':""}${r.role.id===S.target?' <span class="pill md">★ Your target</span>':""}</div><div class="mt">${esc(r.role.family)}</div></div>
+          <div class="pc" style="color:${bb.c}">${pct(r.score)}</div></div>
+          <div class="bar"><i style="width:${pct(r.score)}%;background:${barColor(r.score)}"></i></div>
+          <div class="chips"><span class="chip" style="color:${bb.c};border-color:${bb.bd}">${bb.l}</span>
+            <span class="chip">${esc(r.role.payPH.split("·")[0].trim())}</span>
+            <span class="chip ${/Very High|^High/.test(r.role.wfh)?"ok":"wn"}">WFH: ${esc(r.role.wfh.split("—")[0].trim())}</span></div>
+          <div class="why">${esc(r.role.blurb)}</div>
+        </div>`;}).join("")}
+    </div>
+    <div id="roleDetail" style="margin-top:18px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Detected skill inventory</h2>
+    <p class="sub">${p.skillHits.length} distinct skill signals found. Green chips are high-signal terms recruiters and ATS filters actively search for.</p>
+    ${catRows}
+  </div>
+
+  ${p.certs.length?`<div class="card"><h2>Certifications detected</h2>
+    <div class="grid g2">${p.certs.sort((a,b)=>b.p-a.p).map(c=>`<div class="item ${c.t===3?"p":c.t===2?"g":"b"}"><div class="t">${esc(c.n)} <span class="pill ${c.t===3?"lo":c.t===2?"dn":"md"}">${c.t===3?"Advanced":c.t===2?"Core":"Foundation"}</span></div><div class="d">Weight in scoring: ${c.p} points</div></div>`).join("")}</div></div>`
+  :`<div class="card"><h2>Certifications</h2><div class="note w">No recognised cloud certifications were detected. Cloud is the one technical field where employers genuinely screen on certifications — Philippine postings often name a specific exam. See the Coaching tab for which one to target first.</div></div>`}`;
+
+  $$("[data-role]").forEach(el=>el.onclick=()=>setTarget(el.dataset.role));
+  showRole(S.target||top.role.id);
+}
+function setTarget(id){
+  if(!S.scores.some(r=>r.role.id===id))return;
+  const changed=S.target!==id;
+  S.target=id;
+  renderMatch();renderCoach();renderPlan();renderATS();renderJobs();renderExport();
+  wireRoleSel();
+  if(changed&&CUR==="match"){
+    const el=document.querySelector(`[data-role="${id}"]`);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+function roleSelector(){
+  const bf=bestFit(S.scores);
+  return `<label class="lb">Target role — everything on this tab follows it</label>
+  <select class="roleSel">${S.scores.map(r=>`<option value="${esc(r.role.id)}"${r.role.id===S.target?" selected":""}>${esc(r.role.name)} — ${pct(r.score)}% ready${r===bf?" · best fit":""}</option>`).join("")}</select>`;
+}
+function wireRoleSel(){$$(".roleSel").forEach(el=>el.onchange=()=>setTarget(el.value));}
+
+function showRole(id){
+  const r=S.scores.find(x=>x.role.id===id),ro=r.role,b=band(r.score);
+  const missing=r.cats.filter(c=>c.cov<0.75);
+  const haveCerts=S.parsed.certs.map(c=>c.id);
+  const certList=ro.mustCerts.map(cid=>{const c=CERTS.find(x=>x.id===cid);return {c,have:haveCerts.includes(cid)};}).filter(x=>x.c);
+  $("#roleDetail").innerHTML=`
+   <div class="card" style="margin:0;background:var(--panel)">
+    <div class="flx" style="justify-content:space-between"><h2 style="margin:0">${esc(ro.name)}</h2>
+      <div style="font-size:26px;font-weight:800;color:${b.c}">${pct(r.score)}% ready</div></div>
+    <p class="sub" style="margin-top:8px">${esc(ro.blurb)}</p>
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="tile"><div class="k">PH salary range</div><div class="val" style="font-size:14px;line-height:1.45">${esc(ro.payPH)}</div></div>
+      <div class="tile"><div class="k">Work-from-home outlook</div><div class="val" style="font-size:14px;line-height:1.45">${esc(ro.wfh)}</div></div>
+      <div class="tile"><div class="k">Who hires in PH</div><div class="val" style="font-size:12.5px;line-height:1.5;font-weight:600">${esc(ro.employers)}</div></div>
+    </div>
+    <div class="note">🇵🇭 <b>Ground truth:</b> ${esc(ro.reality)}</div>
+    <h3>Requirement coverage for this role</h3>
+    ${r.coreCov<0.7?`<div class="note w" style="margin-bottom:14px">🔑 <b>Core competency gap:</b> the defining skill sets here are ${esc(r.coreKeys.map(k=>TAX[k].label).join(", "))} — you're at ${pct(r.coreCov)}% across them. Your score is capped until this rises, because strength in surrounding categories does not substitute for the core.</div>`:""}
+    ${r.cats.slice().sort((a,b)=>b.w-a.w).map(c=>meter(c.label+(c.core?" ★ core":"")+" · weight "+c.w,c.cov,c.pts+"/"+c.need+" pts")).join("")}
+    <h3>Credentials that move the needle here</h3>
+    <div class="chips">${certList.map(x=>`<span class="chip ${x.have?"ok":"no"}">${x.have?"✓ ":"○ "}${esc(x.c.n)}</span>`).join("")}</div>
+    ${missing.length?`<h3>Fastest wins for this role</h3>
+      <div class="grid g2">${missing.slice(0,4).map(c=>{
+        const miss=missingTerms(c.key,c.found).slice(0,7);
+        return `<div class="item ${c.cov<0.35?"r":"y"}"><div class="t">${esc(c.label)} <span class="pill ${c.cov<0.35?"hi":"md"}">${pct(c.cov)}% covered</span></div>
+        <div class="d">Add evidence of: ${miss.map(m=>`<b>${esc(m)}</b>`).join(", ")}</div></div>`;}).join("")}</div>`:""}
+   </div>`;
+}
+
+/* ======================= 14. COACHING PANE ============================== */
+function buildCoaching(){
+  const p=S.parsed,top=targetRole(),r=top;
+  const strengths=r.cats.filter(c=>c.cov>=0.6).sort((a,b)=>(b.w*b.cov)-(a.w*a.cov));
+  const gaps=r.cats.filter(c=>c.cov<0.6).sort((a,b)=>(b.w*(1-b.cov))-(a.w*(1-a.cov)));
+  return {p,r,strengths,gaps,softCat:p.cats.soft};
+}
+const CERT_WHY={
+  clf:"AWS Cloud Practitioner (CLF-C02, about US$100) is the standard first step. No prior experience assumed, and Philippine postings for junior roles name it directly. Get this before anything else if AWS is your target.",
+  az900:"Azure Fundamentals (AZ-900, about US$99) is the Microsoft equivalent and arguably the more useful one in the Philippines, where enterprises skew heavily Microsoft. It never expires.",
+  gcdl:"Google Cloud Digital Leader is the non-engineering entry credential. Worth it if your path is FinOps, product or pre-sales rather than building.",
+  cloudess:"CompTIA Cloud Essentials+ is vendor-neutral and business-oriented. Weaker than AWS or Azure fundamentals for engineering roles.",
+  aplus:"CompTIA A+ only matters if you are starting from true zero and targeting the service-desk bridge role. Skip it if you already work in IT.",
+  itil:"ITIL 4 Foundation teaches the service-management vocabulary that BPO and enterprise interviewers expect. Cheap, fast, and disproportionately useful for support and NOC roles.",
+  sc900:"SC-900 covers security, compliance and identity fundamentals in a weekend of study. A sensible pairing with AZ-900.",
+  dp900:"DP-900 is data fundamentals — relevant only if your role touches databases or analytics.",
+  oci:"Oracle's OCI Foundations is free. Zero-cost proof you understand cloud concepts while you save for a paid exam.",
+  kcna:"KCNA is the gentle Kubernetes entry point before CKA. Good signal for a DevOps path without the hands-on exam pressure.",
+  awsai:"AWS AI Practitioner is adjacent rather than core for a cloud path — useful only if your employer is pushing AI workloads.",
+  saa:"AWS Solutions Architect – Associate (SAA-C03, about US$150) is the single most recognised cloud certification in the market. AWS suggests around a year of hands-on experience, but it is a realistic 2–3 month target with disciplined lab work.",
+  soa:"AWS CloudOps Engineer – Associate (SOA-C03) — renamed from SysOps Administrator in 2026. The most operations-focused AWS associate exam, and the best fit if you come from sysadmin or NOC work.",
+  dva:"AWS Developer – Associate (DVA-C03) suits you if you arrive from software development rather than infrastructure.",
+  dea:"AWS Data Engineer – Associate is for pipeline and warehouse work. Relevant only if your target role is data-adjacent.",
+  az104:"Azure Administrator (AZ-104, about US$165) is the workhorse Azure certification and appears by name in Philippine enterprise postings more often than any other Azure exam.",
+  az204:"AZ-204 was retired during 2026. If you hold it, keep it listed, but do not start studying for it — check Microsoft's current developer path instead.",
+  az80x:"The Windows Server Hybrid exams suit anyone running a mixed on-premise and Azure estate, which describes most Philippine enterprises. Confirm the current code (AZ-800/801 were being replaced by AZ-802).",
+  sc300:"SC-300 Identity and Access Administrator is the natural Microsoft security target now that AZ-500 has retired. Identity is the highest-leverage cloud security skill.",
+  gace:"Google Associate Cloud Engineer is the GCP equivalent of SAA. Pursue it only if you have a specific reason to target Google Cloud — AWS and Azure dominate PH hiring.",
+  cloudplus:"CompTIA Cloud+ is vendor-neutral and operations-focused. Reasonable as a second cert, but employers ask for AWS or Azure by name far more often.",
+  netplus:"Network+ fixes the gap that sinks most cloud candidates in technical interviews. If you cannot explain a subnet or a route table, start here before any cloud exam.",
+  secplus:"Security+ is the baseline security credential and a prerequisite in many enterprise and government postings. Essential if cloud security is your direction.",
+  linuxplus:"Linux+ or LPIC-1 proves the command-line fluency that every cloud role quietly assumes. Cheaper than RHCSA and nearly as useful at entry level.",
+  serverplus:"Server+ covers hardware and on-premise server fundamentals. Useful for hybrid environments, marginal otherwise.",
+  ccna:"CCNA is still the most respected networking certification in the Philippines and opens doors at telcos and systems integrators. Heavier than Network+ but worth more.",
+  rhcsa:"RHCSA is a hands-on practical exam — you fix a broken Linux system under time pressure. Expensive, but it carries genuine weight because it cannot be passed by memorising dumps.",
+  tfassoc:"HashiCorp Terraform Associate is the highest-value certification on this list relative to effort for a cloud engineering path. Infrastructure as code is what separates a cloud engineer from a console clicker.",
+  ckad:"CKAD is the gentler of the hands-on Kubernetes exams and suits developers moving toward platform work.",
+  finopsc:"FinOps Certified Practitioner is inexpensive, quick, and almost unheard of among Philippine juniors — which makes it a genuine differentiator for cost-analyst roles.",
+  sap:"AWS Solutions Architect – Professional (SAP-C02, about US$300) assumes two or more years of real AWS experience. A multi-year target, not a shortcut.",
+  dop:"AWS DevOps Engineer – Professional (DOP-C02) is the senior DevOps credential. Plan it once you have shipped pipelines in production.",
+  awssec:"AWS Security – Specialty is the strongest cloud-security credential available to you now that AZ-500 has gone. Expect real experience to be required.",
+  awsnet:"The AWS Advanced Networking Specialty was scheduled to retire at the end of 2026 — confirm its status on the AWS site before investing in it.",
+  az305:"Azure Solutions Architect Expert (AZ-305) requires AZ-104 first. The destination for an Azure infrastructure career.",
+  az400:"Azure DevOps Engineer Expert (AZ-400) is the Microsoft DevOps capstone and needs an associate certification first.",
+  az500:"AZ-500 was retired during 2026. Target SC-300 for identity work, or the AWS Security Specialty if you are multi-cloud. Keep it on your resume if you already hold it.",
+  gpca:"Google Professional Cloud Architect is well regarded but assumes substantial experience. Long-term target.",
+  gpdo:"Google Professional Cloud DevOps Engineer leans heavily on SRE practice. Pair it with the free Google SRE book.",
+  gpse:"Google Professional Cloud Security Engineer is advanced; relevant only in GCP-heavy employers.",
+  gpne:"Google Professional Cloud Network Engineer is a niche specialist credential.",
+  cka:"CKA is a hands-on exam where you operate a live cluster against the clock. Hard, respected, and the clearest proof of real Kubernetes ability.",
+  cks:"CKS requires CKA first and focuses on hardening clusters. A later-career target."
+};
+
+function renderCoach(){
+  const {p,r,strengths,gaps,softCat}=buildCoaching();
+  const ro=r.role;
+  const bfNote=`${r!==bestFit(S.scores)?`<div class="note w" style="margin-bottom:16px">★ You have set this as your <b>target role</b>. Your best statistical fit is <b>${esc(bestFit(S.scores).role.name)}</b> at ${pct(bestFit(S.scores).score)}% — worth applying to in parallel, since it is the shortest route to a first offer.</div>`:""}`;
+
+  const nar=[];
+  if(p.hasCloudJob)nar.push("You already have cloud or infrastructure experience on the page — that alone puts you past the largest filter most applicants fail.");
+  else if(p.hasSupportJob)nar.push("Your support or NOC experience is a genuine cloud credential, and most people undersell it. Rewrite those bullets around what you actually operated: accounts and permissions, patching, backups, monitoring, escalation — then attach numbers.");
+  else if(p.hasTechJob)nar.push("You have real technical experience. Reframe it in infrastructure language: deployments become release management, database work becomes managed-service operations, and any script you wrote becomes automation you can quantify.");
+  else if(p.hasNonTech)nar.push("You're a career shifter. Don't hide the non-technical work — process discipline, customer handling and cost awareness all transfer. Pair that with one thing you have genuinely built in a cloud account and you stop looking like a beginner.");
+  if(p.labPlatforms.length>=2)nar.push(`Your portfolio signals (${p.labPlatforms.join(", ")}) carry real weight here — cloud is one of the few fields where a reviewer can inspect your actual work. Make sure each one links to something openable in ten seconds.`);
+  if(p.quantDegree)nar.push("Your technical degree satisfies the education line in most cloud postings, including the ones that screen on it automatically.");
+  if(p.certs.length>=2)nar.push("Multiple certifications signal follow-through, and cloud is the one field where employers genuinely screen on them — Philippine postings often list a specific exam by name.");
+  if(p.quantified>=3)nar.push("You quantify your work. Most entry-level resumes don't, and in infrastructure it is the difference between 'managed servers' and 'managed 120 servers at 99.9% uptime'.");
+  if(!nar.length)nar.push("Your foundation is still forming, and that's a normal starting point. The plan below is sequenced so each step makes the next one easier.");
+
+  const recs=gaps.slice(0,6).map(g=>{
+    const miss=missingTerms(g.key,g.found);
+    const pri=g.w>=16&&g.cov<0.35?"hi":g.w>=10||g.cov<0.3?"md":"lo";
+    return {...g,miss:miss.slice(0,8),pri,res:(LEARN[g.key]||[]).slice(0,3)};
+  });
+  const softMiss=missingTerms("soft",softCat.list).slice(0,6);
+  const softHave=softCat.list.map(x=>x.label);
+  const haveIds=p.certs.map(c=>c.id);
+  const certRec=ro.mustCerts.filter(c=>!haveIds.includes(c)).map(c=>CERTS.find(x=>x.id===c)).filter(Boolean);
+
+  $("#pane-coach").innerHTML=`
+  <div class="card">
+    <h2>Development coaching for ${esc(ro.name)}</h2>
+    <p class="sub">Honest assessment based on what is actually written on your resume — not what you know, but what a recruiter can see.</p>
+    <div style="max-width:520px;margin-bottom:16px" class="noprint">${roleSelector()}</div>
+    ${bfNote}
+    <div class="grid g4" style="margin-bottom:18px">
+      <div class="tile"><div class="k">Readiness</div><div class="val" style="color:${band(r.score).c}">${pct(r.score)}%</div><div class="sm">${band(r.score).l}</div></div>
+      <div class="tile"><div class="k">Strength areas</div><div class="val">${strengths.length}</div><div class="sm">categories ≥60% covered</div></div>
+      <div class="tile"><div class="k">Priority gaps</div><div class="val" style="color:var(--warn)">${gaps.length}</div><div class="sm">categories below target</div></div>
+      <div class="tile"><div class="k">Est. time to competitive</div><div class="val" style="font-size:17px">${r.score>=.64?"You're there":r.score>=.5?"6–10 weeks":r.score>=.34?"3–5 months":"6–9 months"}</div><div class="sm">at ~10 focused hrs/week</div></div>
+    </div>
+    <div class="note g">${nar.map(n=>esc(n)).join("<br><br>")}</div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Your strengths</h2>
+    <p class="sub">Lead with these. Put them in your resume summary and open your interview answers with them.</p>
+    ${strengths.length?`<div class="grid g2">${strengths.map(s=>`
+      <div class="item g"><div class="t">${esc(s.label)} <span class="pill dn">${pct(s.cov)}% covered</span>${s.w>=16?`<span class="pill lo">high weight</span>`:""}</div>
+      <div class="d">${s.found.slice(0,8).map(f=>`<b>${esc(f.label)}</b>`).join(", ")}${s.found.length>8?` +${s.found.length-8} more`:""}</div></div>`).join("")}</div>
+    <div class="wk" style="margin-top:10px">Categories are ordered by how much they matter for ${esc(ro.name)}. Make sure the top two appear in the upper third of your resume — that is all a 10-second screen ever reads.</div>`
+    :`<div class="note w">No category reached 60% coverage yet for this role. That's normal at the start — work the priority gaps below in order and revisit this in 6 weeks.</div>`}
+    ${p.labPlatforms.length?`<h3>Portfolio evidence you already have</h3><div class="chips">${p.labPlatforms.map(l=>`<span class="chip ok">${esc(l)}</span>`).join("")}</div>`:""}
+  </div>
+
+  <div class="card">
+    <h2>⚠️ Areas for improvement — technical</h2>
+    <p class="sub">Ordered by impact on your ${esc(ro.name)} score. Work top to bottom; each block includes the exact keywords hiring filters look for and free resources to earn them honestly.</p>
+    ${recs.map(g=>`
+      <div class="wkbox">
+        <div class="wkh"><span>${esc(g.label)}</span>
+          <span class="flx" style="gap:8px"><span class="pill ${g.pri}">${g.pri==="hi"?"High priority":g.pri==="md"?"Medium priority":"Nice to have"}</span>
+          <span class="wk">${pct(g.cov)}% → target 100%</span></span></div>
+        <div class="wkb">
+          <div class="bar" style="margin-bottom:10px"><i style="width:${Math.max(2,pct(g.cov))}%;background:${barColor(g.cov)}"></i></div>
+          <b style="color:var(--tx)">Missing keywords to earn and add:</b>
+          <div class="chips" style="margin:7px 0 12px">${g.miss.map(m=>`<span class="chip no">${esc(m)}</span>`).join("")}</div>
+          ${g.res.length?`<b style="color:var(--tx)">How to build it:</b><ul>${g.res.map(x=>`<li><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener noreferrer">${esc(x.n)}</a> <span class="wk">· ${esc(x.c)} · ~${esc(x.w)}</span></li>`).join("")}</ul>`:""}
+          <div class="wk" style="margin-top:10px">⚠️ Only add a keyword after you've actually done the work — every one of these is fair game in a technical interview.</div>
+        </div>
+      </div>`).join("")}
+  </div>
+
+  <div class="card">
+    <h2>🗣 Areas for improvement — soft skills</h2>
+    <p class="sub">Underrated and heavily tested. In cloud roles the bottleneck is rarely the technology — it is explaining an outage, a risk or a bill to people who have to make a decision about it.</p>
+    <div class="grid g2">
+      <div>
+        <h3>Detected on your resume</h3>
+        ${softHave.length?`<div class="chips">${softHave.map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}</div>`:`<div class="note w">No soft-skill evidence detected. For cloud roles this is a real red flag — most of the job is communicating under pressure with people who are not engineers.</div>`}
+      </div>
+      <div>
+        <h3>Missing — build and demonstrate these</h3>
+        <div class="chips">${softMiss.map(s=>`<span class="chip no">${esc(s)}</span>`).join("")}</div>
+      </div>
+    </div>
+    <h3>How to actually demonstrate them (not just claim them)</h3>
+    <div class="grid g2">
+      <div class="item b"><div class="t">Incident communication</div><div class="d">Have one story about an outage: what broke, what you checked first, who you told and when, and how it ended. Interviewers for every operations role ask some version of this, and vague answers are disqualifying.</div></div>
+      <div class="item b"><div class="t">Written runbooks</div><div class="d">Write documentation someone else could follow at 3am without calling you. Publish two. In infrastructure this is the closest thing to a work sample you can produce without a job.</div></div>
+      <div class="item b"><div class="t">Explaining cost and risk</div><div class="d">Practise explaining why an environment costs what it costs, or why a permission is dangerous, to someone in finance or management. The people who can do this get promoted past those who cannot.</div></div>
+      <div class="item b"><div class="t">Shift readiness</div><div class="d">Many PH cloud operations and support roles are 24/7. Say explicitly that you are open to night and rotating shifts — it removes a real objection before it is raised.</div></div>
+      <div class="item b"><div class="t">Knowing what you broke</div><div class="d">Be able to describe a change that went wrong and what you changed about your process afterwards. Candidates who volunteer this are consistently rated higher than those who claim a clean record.</div></div>
+      <div class="item b"><div class="t">Continuous learning</div><div class="d">Show a trail, not a claim: a GitHub contribution graph, a Credly badge wall, a lab you rebuilt three times. Cloud changes fast enough that employers screen hard for evidence of keeping up.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎓 Credential strategy</h2>
+    <p class="sub">Cloud is the one technical field where certifications genuinely move the needle — Philippine postings name specific exams, and some BPOs pay bonuses for them. But a certificate with no lab work behind it fails the technical interview, so pair every exam with something you have actually built.</p>
+    ${p.certs.length?`<h3>You already hold</h3><div class="chips" style="margin-bottom:6px">${p.certs.map(c=>`<span class="chip ok">✓ ${esc(c.n)}</span>`).join("")}</div>`:""}
+    <h3>Recommended next, in order</h3>
+    ${certRec.length?certRec.slice(0,5).map((c,i)=>`
+      <div class="item ${i===0?"g":"b"}"><div class="t">${i+1}. ${esc(c.n)} <span class="pill ${i===0?"dn":"lo"}">${i===0?"Start here":c.t===1?"Foundation":c.t===2?"Core":"Later"}</span></div>
+      <div class="d">${esc(CERT_WHY[c.id]||"Relevant to this role's requirement profile.")}</div></div>`).join("")
+    :`<div class="note g">You already hold the key credentials for this role. Stop studying and start building — another exam now gives far less return than one reproducible environment you can demo.</div>`}
+    <div class="note w" style="margin-top:14px">💡 <b>Philippine cost reality:</b> foundational exams run about US$100 (AWS Cloud Practitioner) and US$99 (Azure AZ-900); associate exams about US$150 (AWS) and US$165 (Azure). All the study material from AWS Skill Builder, Microsoft Learn and Google Cloud Skills Boost is free — you pay only for the exam. Check whether your employer, school or a DICT programme offers a voucher, and watch for AWS and Microsoft free certification campaigns, which run periodically.</div>
+    <div class="note" style="margin-top:12px">📌 <b>On exam codes:</b> cloud certifications move constantly. During 2026 AWS renamed SysOps Administrator – Associate to <b>CloudOps Engineer – Associate (SOA-C03)</b>, the Advanced Networking Specialty was scheduled to retire, and Microsoft retired <b>AZ-204</b> and <b>AZ-500</b>. This tool recognises both old and new names on your resume, but always confirm the current exam code and price on the vendor's own page before you book.</div>
+  </div>
+
+  <div class="card">
+    <h2>🤝 Philippine cloud community</h2>
+    <p class="sub">A large share of PH entry-level hires happen through referrals. This is not optional networking advice — it is the highest-return hour you'll spend each week.</p>
+    <div class="grid g2">${PH_COMMUNITY.map(c=>`<div class="item p"><div class="t"><a href="${esc(safeUrl(c.u))}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a></div><div class="d">${esc(c.d)}</div></div>`).join("")}</div>
+  </div>`;
+}
+
+/* ======================= 15. 90-DAY PLAN =============================== */
+const PROJECT={
+ itsup:"Pick the most repetitive task you do at work and automate it with PowerShell or Bash — account creation, log collection, a health check. Publish the script and a runbook on GitHub, and record how many minutes per week it saves. That single artifact changes how a hiring manager reads your support experience.",
+ cloudsup:"Build a three-tier web application in a free-tier account (load balancer, two app servers, a managed database), then deliberately break it five ways — wrong security group, bad route table, expired credential, full disk, misconfigured DNS. Write a troubleshooting runbook for each. This is literally the job.",
+ sysadmin:"Stand up a small hybrid estate in free tier: one Linux and one Windows server, joined to a directory, with users, patching, scheduled backups and a restore you have actually tested and timed. Document the whole build so someone else could repeat it.",
+ cloudops:"Instrument a small workload end to end: metrics, logs, a dashboard, and three alerts that fire on real conditions rather than noise. Then stage an incident, respond to it against your own runbook, and write the post-mortem. Publish the dashboard screenshot and the post-mortem.",
+ cloudeng:"Deploy a complete environment with Terraform — VPC with public and private subnets, compute, a managed database, IAM roles scoped to least privilege — then destroy it and rebuild it from nothing to prove it is reproducible. The repo with a clear README is the portfolio piece that converts interviews.",
+ devops:"Build a full pipeline from git push to running container: automated tests, image build, push to a registry, deploy to a cluster or container service, with a rollback path. Document the pipeline and show a failed build being caught before deployment.",
+ sre:"Take any service you run and define SLIs and SLOs for it, add the monitoring that measures them, then run a game day where you break it on purpose. Produce an error-budget report and a blameless post-mortem. Few Philippine juniors can show this.",
+ cloudsec:"Harden a cloud account properly: enforce MFA, remove the root access keys, scope IAM policies to least privilege, enable full logging, encrypt storage, then run a posture scan and write a remediation report with before-and-after findings. Attach the report.",
+ finops:"Take a running environment — yours or a public cost dataset — and build the full picture: a tagging policy, a cost dashboard by service and owner, three concrete savings recommendations with peso figures attached, and the rightsizing evidence behind them. Present it as a two-page memo a finance manager could act on.",
+ arch:"Produce a complete design package for a realistic scenario (migrate a Philippine retailer's on-premise system to cloud): an architecture diagram, an architecture decision record explaining the trade-offs you rejected, a Well-Architected review against all pillars, and a cost estimate. Two to four pages, no filler."
+};
+function renderPlan(){
+  const {p,r,gaps}=buildCoaching();const ro=r.role;
+  const g=gaps.slice(0,6);
+  const haveIds=p.certs.map(c=>c.id);
+  const targetCert=ro.mustCerts.map(c=>CERTS.find(x=>x.id===c)).find(c=>c&&!haveIds.includes(c.id));
+  const res=k=>(LEARN[k]||[]);
+  const pick=i=>g[i]||g[g.length-1]||{key:"soft",label:"Professional skills"};
+  const bfNote=`${r!==bestFit(S.scores)?`<div class="note w" style="margin-bottom:16px">★ This plan follows your chosen <b>target role</b>. Your best statistical fit is <b>${esc(bestFit(S.scores).role.name)}</b> at ${pct(bestFit(S.scores).score)}% — worth applying to in parallel.</div>`:""}`;
+
+  const phases=[
+   {t:"Weeks 1–2 · Fix the resume and set the base",c:"var(--info)",items:[
+     "Rewrite every bullet as <b>Action verb + what you did + tool used + measurable result</b>. Delete anything starting with 'Responsible for'.",
+     "Add a <b>Technical Skills</b> section grouped by category (Cloud platforms, Operating systems, Networking, IaC, CI/CD, Scripting, Monitoring) — ATS parsers score grouped skills better than a comma soup.",
+     p.sec.projects?"Strengthen your Projects section: each entry needs the services used, what you built, and what it proves — not just a title.":"Create a <b>Projects / Home Lab</b> section. For a junior with no cloud job yet, this is the most important section on the page.",
+     targetCert?`Register for <b>${esc(targetCert.n)}</b> and put the exam date in your calendar. A booked date changes behaviour more than a study plan does.`:"Your credentials are sufficient — book time for interview practice and project work instead.",
+     !p.linkedin?"Add your LinkedIn URL to the header and switch on 'Open to Work' (recruiters only) with Philippines + Remote.":"Rewrite your LinkedIn headline to name your target role explicitly, e.g. 'Aspiring Cloud Engineer | AWS SAA · Terraform · Linux'.",
+     !p.github?"Create a GitHub account today and put one script or template in it with a real README. An empty profile is still better than no link.":"Pin your two best repos and write proper READMEs: what it builds, how to run it, what it cost, what you would change."
+   ]},
+   {t:"Weeks 3–5 · Close your biggest technical gap",c:"var(--ac)",items:[
+     `Primary focus: <b>${esc(pick(0).label)}</b> — currently your largest weighted gap for ${esc(ro.name)}.`,
+     ...res(pick(0).key).slice(0,3).map(x=>`Work through <a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener noreferrer">${esc(x.n)}</a> <span class="wk">(${esc(x.c)}, ~${esc(x.w)})</span>`),
+     `Secondary focus: <b>${esc(pick(1).label)}</b> — start it in parallel at lower intensity.`,
+     "Document as you go. One markdown file per exercise: objective, approach, result, what surprised you. This becomes your portfolio with no extra work.",
+     "Apply to 5 roles this fortnight even though you don't feel ready. Early rejections teach you what the screening questions actually are."
+   ]},
+   {t:"Weeks 6–9 · Build the portfolio project that proves it",c:"var(--pur)",items:[
+     PROJECT[ro.id]||PROJECT.cloudeng,
+     `Continue: <b>${esc(pick(1).label)}</b> and <b>${esc(pick(2).label)}</b>.`,
+     targetCert?`Sit the <b>${esc(targetCert.n)}</b> exam. Do not let it slip past week 9.`:"Run mock interviews — record yourself explaining your project in 90 seconds with no jargon.",
+     "Publish one write-up publicly (dev.to, Medium, GitHub Pages) and post it on LinkedIn. Tag the tools you used — PH recruiters do search these.",
+     "Attend one community event (AWS User Group PH, a GDG Cloud or CNCF meetup, a PLUG session) and speak to three people."
+   ]},
+   {t:"Weeks 10–13 · Apply hard and convert",c:"var(--warn)",items:[
+     "Target 8–12 quality applications per week using the Job Finder tab. Set up JobStreet and LinkedIn alerts so new posts reach you within 24 hours.",
+     "Tailor your resume per application with the JD Scanner tab — aim for 70%+ keyword match before you submit.",
+     "Message a human for every application: find someone on the data or AI team on LinkedIn and send three sentences referencing your project. Response rates in PH for this are far higher than people expect.",
+     "Prepare five stories in STAR format: something you broke and fixed, a time you were wrong, a time you explained something technical to a non-engineer, a trade-off you made, and why cloud.",
+     "Rehearse the fundamentals out loud: what happens when you type a URL and press enter, the difference between a security group and a network ACL, how you would troubleshoot a server you cannot SSH into, what you would check first when a bill doubles, and when you would <i>not</i> move something to cloud.",
+     "Apply to the bridge roles too. A support or NOC seat inside a company that runs a real cloud estate is a far shorter route in than a cold application to an engineering role — and you can ask about internal transfer in the interview."
+   ]}
+  ];
+
+  $("#pane-plan").innerHTML=`
+  <div class="card">
+    <h2>Your 90-day plan → ${esc(ro.name)}</h2>
+    <p class="sub">Sequenced from your actual gaps for this role. Assumes roughly 10 focused hours per week. The order matters more than the speed.</p>
+    <div style="max-width:520px;margin-bottom:16px" class="noprint">${roleSelector()}</div>
+    ${bfNote}
+    <div class="grid g4">
+      <div class="tile"><div class="k">Starting point</div><div class="val" style="color:${band(r.score).c}">${pct(r.score)}%</div><div class="sm">${band(r.score).l}</div></div>
+      <div class="tile"><div class="k">Realistic target</div><div class="val" style="color:var(--ac)">${Math.min(92,pct(r.score)+(r.score<.4?26:r.score<.6?20:12))}%</div><div class="sm">after 90 days</div></div>
+      <div class="tile"><div class="k">Primary gap</div><div class="val" style="font-size:15px;line-height:1.4">${esc(pick(0).label)}</div><div class="sm">weight ${pick(0).w||"—"} for this role</div></div>
+      <div class="tile"><div class="k">Credential to book</div><div class="val" style="font-size:14px;line-height:1.4">${targetCert?esc(targetCert.n.replace(/\s{0,3}\([^)]{0,120}\)/,"")):"None needed"}</div><div class="sm">${targetCert?"register in week 1":"you're covered"}</div></div>
+    </div>
+  </div>
+  ${phases.map(ph=>`<div class="card"><h2 style="color:${ph.c}">${esc(ph.t)}</h2>
+    <ul style="margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--tx2)">
+      ${ph.items.map(i=>`<li style="margin-bottom:9px">${i}</li>`).join("")}
+    </ul></div>`).join("")}
+  <div class="card">
+    <h2>Weekly rhythm that actually works</h2>
+    <div class="grid g3">
+      <div class="item g"><div class="t">Mon–Thu · 1.5 hrs/night</div><div class="d">Structured learning on your primary gap. Same time every night beats weekend marathons — retention is dramatically better.</div></div>
+      <div class="item b"><div class="t">Friday · 1 hr</div><div class="d">Write up what you learned. If you can't explain it in writing, you don't know it yet.</div></div>
+      <div class="item p"><div class="t">Saturday · 2–3 hrs</div><div class="d">Hands-on project work. This is where the resume material actually gets made.</div></div>
+      <div class="item y"><div class="t">Sunday · 1 hr</div><div class="d">Applications, LinkedIn outreach, community. Protect this hour — it's the one that produces interviews.</div></div>
+    </div>
+    <div class="note" style="margin-top:14px">📌 <b>The trap to avoid:</b> collecting certifications without ever building anything. A candidate with Cloud Practitioner and a working Terraform repo beats one with three certificates and no lab, because only the repo survives a technical interview. Build in a free-tier account and <b>set a billing alarm on day one</b> — an unnoticed running instance is the classic beginner's bill.</div>
+  </div>`;
+}
+
+/* ======================= 16. JD SCANNER ================================ */
+function renderJD(){
+  $("#pane-jd").innerHTML=`
+  <div class="card">
+    <h2>Job description scanner</h2>
+    <p class="sub">Paste any job posting. This runs the same kind of keyword matching a real ATS uses, then shows you exactly which terms are missing from your resume.</p>
+    <label class="lb">Paste the full job description</label>
+    <textarea id="jdBox" rows="10" placeholder="Paste the complete job posting here — responsibilities, requirements, and qualifications…">${esc(S.jd)}</textarea>
+    <div class="flx" style="margin-top:12px">
+      <button class="btn pri" id="btnJD">Scan against my resume</button>
+      <button class="btn gh sm" id="btnJDsample">Load a sample PH AI posting</button>
+    </div>
+    <div id="jdOut"></div>
+  </div>`;
+  $("#btnJD").onclick=()=>{
+    const t=$("#jdBox").value.trim();
+    if(t.length<100){$("#jdOut").innerHTML=`<div class="note w" style="margin-top:14px">⚠️ Paste a longer job description — at least a full requirements section.</div>`;return;}
+    S.jd=t;S.jdResult=jdMatch(t,S.parsed);drawJD();
+  };
+  $("#btnJDsample").onclick=()=>{$("#jdBox").value=SAMPLE_JD;$("#btnJD").click();};
+  if(S.jdResult)drawJD();
+}
+function drawJD(){
+  const m=S.jdResult;
+  const grp={};m.missed.forEach(k=>{(grp[k.cat]=grp[k.cat]||[]).push(k);});
+  const verdict=m.score>=.75?["Strong match — submit this one","var(--ac)","Your resume clears typical ATS thresholds for this posting. Apply, and mention two of the matched keywords in your cover note."]
+   :m.score>=.55?["Decent match — tailor before sending","var(--acSoft)","You'd likely pass a keyword screen, but adding three or four of the missing terms below would make you notably stronger."]
+   :m.score>=.35?["Weak match — significant tailoring needed","var(--warn)","You may be filtered out. Only apply if you can honestly add several of the missing terms, or treat this as a stretch application."]
+   :["Poor match — probably not this role yet","var(--bad)","This posting is asking for a different profile than your resume shows. Check the Role Match tab for roles that fit you better right now."];
+
+  $("#jdOut").innerHTML=`
+  <div class="sep"></div>
+  <div class="flx" style="gap:24px;align-items:flex-start">
+    ${ring(m.score,124,"JD Match")}
+    <div style="flex:1;min-width:250px">
+      <h3 style="margin:0 0 6px;color:${verdict[1]}">${esc(verdict[0])}</h3>
+      <p class="sub" style="margin:0 0 10px">${esc(verdict[2])}</p>
+      <div class="grid g3">
+        <div class="tile"><div class="k">Keywords found</div><div class="val" style="color:var(--ac)">${m.matched.length}</div></div>
+        <div class="tile"><div class="k">Keywords missing</div><div class="val" style="color:var(--bad)">${m.missed.length}</div></div>
+        <div class="tile"><div class="k">Total extracted</div><div class="val">${m.total}</div></div>
+      </div>
+    </div>
+  </div>
+  <h3>❌ Missing — highest impact first</h3>
+  <p class="sub">Only add terms you can genuinely defend. Prefer adding them to a bullet describing real work over stuffing a skills list.</p>
+  ${Object.entries(grp).sort((a,b)=>b[1].length-a[1].length).map(([cat,ks])=>`
+    <div style="margin-bottom:12px"><div class="wk" style="font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px">${esc(cat)}</div>
+    <div class="chips">${ks.map(k=>`<span class="chip ${k.w>=3?"no":"wn"}">${esc(k.t)}</span>`).join("")}</div></div>`).join("")||`<div class="note g">Nothing significant is missing. Strong alignment.</div>`}
+  <h3>✅ Already matched</h3>
+  <div class="chips">${m.matched.map(k=>`<span class="chip ok">${esc(k.t)}</span>`).join("")||"<span class='wk'>None</span>"}</div>
+  <div class="note" style="margin-top:16px">🧠 <b>How ATS filters actually work:</b> most systems rank rather than reject, scoring exact-phrase matches against the posting. Two consequences — use the employer's exact wording (write "Infrastructure as Code (IaC)" or "CloudOps Engineer" if they did), and put keywords inside experience bullets, not only in a skills list, because context-aware parsers weight them higher there.</div>`;
+}
+
+/* ======================= 17. ATS HEALTH ================================ */
+function renderATS(){
+  const p=S.parsed,checks=[];
+  const add=(ok,sev,t,d)=>checks.push({ok,sev,t,d});
+  const tgt=targetRole().role.id;
+  const nonCodeTarget=["itsup","cloudsup","cloudops","finops"].includes(tgt);
+
+  add(!!p.email,"hi","Email address present",p.email?`Found: ${p.email}`:"No email detected. Recruiters cannot contact you — the single most damaging omission possible.");
+  add(!!p.phone,"hi","Phone number present",p.phone?`Found: ${p.phone}`:"No phone number detected. PH recruiters call and text far more than they email — add a mobile number in the header.");
+  add(p.linkedin,"hi","LinkedIn profile linked",p.linkedin?"LinkedIn URL detected.":"No LinkedIn URL. For Philippine AI and data hiring this is close to mandatory — most sourcing happens there.");
+  add(p.github||p.portfolio||p.credlyProfile,nonCodeTarget?"md":"hi","Portfolio or GitHub linked",(p.github||p.portfolio||p.credlyProfile)?"Portfolio link detected.":nonCodeTarget?"No portfolio link. Less critical for your target role than for an engineering one, but a published runbook, cost report or architecture diagram still differentiates you.":"No GitHub or portfolio link. Without one a reviewer has no way to verify anything you claim about what you have built.");
+  add(p.ph,"lo","Location stated",p.ph?"Philippine location detected — helps with local filtering.":"No Philippine location found. Add your city (e.g. 'Quezon City, Philippines') so location filters don't drop you.");
+  add(p.sec.summary,"md","Professional summary section",p.sec.summary?"Summary section found.":"No summary section. Add 3 lines naming your target role and your two strongest qualifications — often the only part a recruiter reads.");
+  add(p.sec.skills,"hi","Technical skills section",p.sec.skills?"Skills section found.":"No dedicated skills section. This is where ATS parsers look first — add one, grouped by category.");
+  add(p.sec.experience,"hi","Experience section",p.sec.experience?"Experience section found.":"No experience section header detected. Student, OJT, freelance and non-technical work should all appear under a clear 'Experience' heading.");
+  add(p.sec.education,"md","Education section",p.sec.education?"Education section found.":"No education section detected. Many AI postings screen on degree field automatically.");
+  add(p.sec.certs||p.certs.length>0,"hi","Certifications section",(p.sec.certs||p.certs.length)?"Credential information found.":"No certifications listed. Cloud postings screen on these by name — even 'AWS Cloud Practitioner (in progress, exam booked March 2027)' is worth listing.");
+  add(p.sec.projects||p.labPlatforms.length>0,nonCodeTarget?"md":"hi","Projects / home lab section",(p.sec.projects||p.labPlatforms.length)?"Project evidence found.":"No projects or home lab section. For entry-level cloud this is the biggest miss on this list — it is how you prove ability without a job title.");
+
+  const lenOK=p.words>=300&&p.words<=1000;
+  add(lenOK,"md","Resume length",`${p.words} words detected. ${lenOK?"Good range for a 1–2 page resume.":p.words<300?"Too short — you're leaving evidence on the table. Expand bullets with tools, datasets and outcomes.":"Too long for entry level. Cut to 1–2 pages."}`);
+  add(p.bullets>=8,"md","Bullet-point structure",`${p.bullets} bullet points found. ${p.bullets>=8?"Good — bullets parse far better than paragraphs.":"Too few. Convert dense paragraphs into 3–5 bullets per role or project."}`);
+  add(p.quantified>=Math.max(2,Math.round(p.bullets*0.25)),"hi","Quantified achievements",`${p.quantified} of ${p.bullets} bullets contain numbers. ${p.quantified>=3?"Good.":"Aim for at least a third. In infrastructure this is what separates a duty list from an achievement list: 'managed 120 servers at 99.9% uptime', 'cut monthly AWS spend by ₱180,000', 'reduced deployment time from 2 hours to 8 minutes'."}`);
+  add(p.weakOpeners===0,"md","No weak bullet openers",p.weakOpeners?`${p.weakOpeners} bullet(s) start with phrases like "Responsible for". Replace with strong verbs: Built, Deployed, Automated, Migrated, Configured, Monitored, Resolved.`:"No weak openers detected.");
+  add(p.actionVerbs>=5,"lo","Action verb variety",`${p.actionVerbs} distinct action verbs. ${p.actionVerbs>=5?"Good variety.":"Repetitive verbs make experience read as narrow. Vary them."}`);
+  add(p.firstPerson<=2,"lo","Third-person voice",p.firstPerson>2?`Found ${p.firstPerson} first-person words ("I", "my"). Resume convention drops them.`:"No first-person pronouns — correct convention.");
+  add(!p.personalData,"md","No unnecessary personal data",p.personalData?"Detected fields like birthdate, civil status, religion or government ID numbers. This common Philippine resume habit is now discouraged — it invites bias and exposes personal data. Remove them.":"No unnecessary personal fields — good.");
+  add(!p.refsAvail,"lo","No 'references available upon request'",p.refsAvail?"Remove this line. It's assumed, and wastes a line you could use for a project.":"Not present — correct.");
+  add(!p.photoRisk,"lo","No photo reference",p.photoRisk?"A photo reference was detected. Photos break some ATS parsers and aren't expected for technical roles.":"No photo reference detected.");
+
+  const passed=checks.filter(c=>c.ok).length;
+  const critFail=checks.filter(c=>!c.ok&&c.sev==="hi").length;
+  const health=passed/checks.length;
+
+  $("#pane-ats").innerHTML=`
+  <div class="card">
+    <div class="flx" style="gap:24px;align-items:flex-start">
+      ${ring(health,132,"ATS Health")}
+      <div style="flex:1;min-width:260px">
+        <h2 style="margin:0 0 4px">ATS & resume health check</h2>
+        <p class="sub" style="margin:0 0 12px">${passed} of ${checks.length} checks passed${critFail?` · <b style="color:var(--bad)">${critFail} critical issue${critFail>1?"s":""}</b>`:" · no critical issues"}.</p>
+        <div class="grid g3">
+          <div class="tile"><div class="k">Words</div><div class="val">${p.words}</div><div class="sm">${lenOK?"good range":p.words<300?"too short":"too long"}</div></div>
+          <div class="tile"><div class="k">Bullets</div><div class="val">${p.bullets}</div><div class="sm">avg ${p.avgBullet} words</div></div>
+          <div class="tile"><div class="k">Quantified</div><div class="val" style="color:${p.quantified>=3?"var(--ac)":"var(--warn)"}">${p.quantified}</div><div class="sm">bullets with numbers</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  ${critFail?`<div class="card"><h2 style="color:var(--bad)">🚨 Fix these first</h2>
+    ${checks.filter(c=>!c.ok&&c.sev==="hi").map(c=>`<div class="item r"><div class="t">${esc(c.t)} <span class="pill hi">Critical</span></div><div class="d">${esc(c.d)}</div></div>`).join("")}</div>`:""}
+  <div class="card"><h2>All checks</h2>
+    ${checks.map(c=>`<div class="item ${c.ok?"g":c.sev==="hi"?"r":c.sev==="md"?"y":"b"}">
+      <div class="t">${c.ok?"✅":"⚠️"} ${esc(c.t)} ${!c.ok?`<span class="pill ${c.sev}">${c.sev==="hi"?"Critical":c.sev==="md"?"Important":"Minor"}</span>`:""}</div>
+      <div class="d">${esc(c.d)}</div></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2>Formatting rules for ATS survival</h2>
+    <div class="grid g2">
+      <div class="item g"><div class="t">Do</div><div class="d">Single column · standard headings (Experience, Education, Skills, Projects, Certifications) · common fonts (Calibri, Arial, Garamond) · 10–12pt · dates as "Mar 2024 – Present" · save as .docx unless the posting asks for PDF · name the file <span class="mono">Firstname_Lastname_Cloud_Engineer.pdf</span></div></div>
+      <div class="item r"><div class="t">Don't</div><div class="d">Tables or text boxes for layout · two-column designs · contact info inside headers/footers (many parsers skip them) · icons instead of text · skill rating bars (parsers read nothing from them) · creative section names like "My Journey" · a photo</div></div>
+    </div>
+    <div class="note w" style="margin-top:14px">🇵🇭 <b>Philippine-specific note:</b> the traditional PH resume with a photo, birthdate, civil status and religion still circulates widely, but modern ATS platforms and multinational employers penalise it. Keep a clean single-column version for online applications.</div>
+  </div>`;
+}
+
+/* ======================= LIVE JOB LISTINGS =============================
+   Fetched through the Cloudflare Worker in worker/. The board deep-links are
+   always rendered underneath, so if the feed is slow, empty, rate-limited or
+   switched off entirely, the Job Finder still does its job. */
+function timeAgo(iso){
+  if(!iso)return "";
+  const t=Date.parse(iso); if(isNaN(t))return "";
+  const mins=Math.floor((Date.now()-t)/60000);
+  if(mins<2)return "just now";
+  if(mins<60)return mins+" min ago";
+  const h=Math.floor(mins/60); if(h<24)return h+"h ago";
+  const d=Math.floor(h/24);
+  if(d===1)return "yesterday";
+  if(d<31)return d+" days ago";
+  return new Date(t).toLocaleDateString();
+}
+function liveParams(){
+  const q=$("#jobTerm")?$("#jobTerm").value:"cloud engineer";
+  const remote=$("#jobLoc")?$("#jobLoc").value==="rem":false;
+  const days=$("#jobDays")?parseInt($("#jobDays").value,10)||14:14;
+  return {q,remote,days};
+}
+async function loadLive(force){
+  if(!CONFIG.JOBS_API){S.live={state:"off"};paintLive();return;}
+  const {q,remote,days}=liveParams();
+  const key=[q,remote,days].join("|");
+  if(!force&&S.live.key===key&&(S.live.state==="ok"||S.live.state==="empty")){paintLive();return;}
+  S.live={key,state:"loading"};paintLive();
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),CONFIG.JOBS_TIMEOUT_MS);
+  try{
+    const u=CONFIG.JOBS_API.replace(/\/+$/,"")+"?track="+enc(CONFIG.TRACK)+"&q="+enc(q)+"&days="+days+(remote?"&remote=1&loc=":"&loc=Philippines");
+    const r=await fetch(u,{signal:ctrl.signal});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    if(S.live.key!==key)return;                   // a newer search superseded this one
+    // a feed is third-party data: drop anything without a usable http(s) link
+    // and bound the row count regardless of what came back
+    const jobs=(Array.isArray(d.jobs)?d.jobs:[])
+      .filter(j=>j&&typeof j==="object"&&safeUrl(j.url))
+      .slice(0,LIMITS.jobRows);
+    S.live={key,state:jobs.length?"ok":"empty",jobs,sources:d.sources||[],unavailable:d.unavailable||[]};
+  }catch(e){
+    if(S.live.key!==key)return;
+    S.live={key,state:(e&&e.name==="AbortError")?"timeout":"error",err:String((e&&e.message)||e)};
+  }finally{ clearTimeout(timer); }
+  paintLive();
+}
+function paintLive(){
+  const box=$("#liveWrap"); if(!box)return;
+  const L=S.live||{state:"off"};
+  if(L.state==="off"){box.innerHTML="";return;}
+  const head=right=>`<div class="liveHd"><h3 style="margin:0">📡 Live openings</h3>${right||""}</div>`;
+  const fallback=`The board searches below are unaffected — they always return current results.`;
+  if(L.state==="loading"){
+    box.innerHTML=head(`<span class="wk">searching…</span>`)+`<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;return;
+  }
+  if(L.state==="timeout"||L.state==="error"){
+    box.innerHTML=head(`<button class="btn sm gh" id="liveRetry">Retry</button>`)+
+      `<div class="note w">Live listings aren't loading right now${L.state==="timeout"?" (the feed timed out)":""}. ${fallback}</div>`;
+    const b=$("#liveRetry"); if(b)b.onclick=()=>loadLive(true); return;
+  }
+  if(L.state==="empty"){
+    box.innerHTML=head(`<button class="btn sm gh" id="liveRetry">Refresh</button>`)+
+      `<div class="note">No live matches for this search in the last ${liveParams().days} days. Widen the date range, try a different title, or use the board searches below — they cover far more Philippine listings than any API does.</div>`;
+    const b=$("#liveRetry"); if(b)b.onclick=()=>loadLive(true); return;
+  }
+  const rows=L.jobs.map(j=>`
+    <a class="job" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer nofollow">
+      <div class="jt">${esc(j.title)}${j.posted?`<span class="chip ok">${esc(timeAgo(j.posted))}</span>`:""}</div>
+      <div class="jm">${[j.company,j.location,j.salary].filter(Boolean).map(esc).join(" · ")||"—"}
+        <span class="chip" style="margin-left:6px">${esc(j.source)}</span></div>
+      ${j.snippet?`<div class="js">${esc(j.snippet)}</div>`:""}
+    </a>`).join("");
+  box.innerHTML=head(`<span class="flx" style="gap:8px"><span class="wk">${L.jobs.length} found · newest first</span>
+      <button class="btn sm gh" id="liveRetry">Refresh</button></span>`)+rows+
+    `<div class="wk" style="margin-top:8px">Sources: ${esc((L.sources||[]).join(", ")||"—")}${
+      (L.unavailable||[]).length?` · unavailable right now: ${esc(L.unavailable.join(", "))}`:""}.
+      These feeds don't index JobStreet or LinkedIn, so always run the board searches below as well.</div>`;
+  const b=$("#liveRetry"); if(b)b.onclick=()=>loadLive(true);
+}
+
+/* ======================= 18. JOB FINDER ================================ */
+function renderJobs(){
+  const tg=targetRole(),top3=[tg,...S.scores.filter(r=>r!==tg)].slice(0,3);
+  const terms=uniq([...top3.flatMap(r=>r.role.search),"Cloud Fresh Graduate","IT Support"]).slice(0,10);
+  const mk=(q,remote)=>BOARDS.map(b=>{
+    const u=remote?b.rem(q):b.url(q);
+    return `<a class="jb" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">
+      <span class="lg" style="background:${b.c};color:${bestFg(b.c)}">${b.i}</span>
+      <span class="tt"><b>${esc(b.n)}</b><span>${esc(b.tag)} · ${esc(q)}${remote?" · remote filter":""}</span></span>
+      <span class="ar">↗</span></a>`;}).join("");
+
+  $("#pane-jobs").innerHTML=`
+  <div class="card">
+    <h2>Job finder — Philippines first, remote second</h2>
+    <p class="sub">Search links lead with your target role — <b style="color:var(--ac)">${esc(tg.role.name)}</b> — then your next best matches, pre-filtered for entry level, recency, and Philippine or work-from-home locations. Every link opens a live search, so results are always current.</p>
+    <div class="flx" style="margin-bottom:14px">
+      <div style="flex:1;min-width:230px"><label class="lb">Search term</label>
+        <select id="jobTerm">${terms.map((t,i)=>`<option ${i?"":"selected"}>${esc(t)}</option>`).join("")}</select></div>
+      <div style="min-width:190px"><label class="lb">Location preference</label>
+        <select id="jobLoc"><option value="ph">Philippines (onsite/hybrid)</option><option value="rem">Work from home / remote</option></select></div>
+      <div style="min-width:150px"><label class="lb">Posted within</label>
+        <select id="jobDays"><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option></select></div>
+    </div>
+    <div id="liveWrap"></div>
+    ${CONFIG.JOBS_API?'<div class="sep"></div>':''}
+    <h3 style="margin:0 0 10px">🔎 Search the boards directly</h3>
+    <div id="jobLinks">${mk(terms[0],false)}</div>
+    <div class="note" style="margin-top:6px">💡 Set up <b>email alerts</b> on JobStreet and LinkedIn for each of these searches. Entry-level PH cloud and IT roles routinely collect 200+ applicants within 48 hours — applying on day one materially changes your odds.</div>
+  </div>
+
+  <div class="card">
+    <h2>Your target roles and what to search</h2>
+    ${top3.map((r,i)=>`
+      <div class="wkbox"><div class="wkh"><span>${i+1}. ${esc(r.role.name)}</span><span class="wk">${pct(r.score)}% match · ${esc(r.role.payPH)}</span></div>
+        <div class="wkb">
+          <b style="color:var(--tx)">Search these exact titles:</b>
+          <div class="chips" style="margin:6px 0 10px">${r.role.search.map(s=>`<span class="chip in">${esc(s)}</span>`).join("")}</div>
+          <b style="color:var(--tx)">Who hires for this in the Philippines:</b><br>${esc(r.role.employers)}
+          <div style="margin-top:9px"><b style="color:var(--tx)">WFH outlook:</b> ${esc(r.role.wfh)}</div>
+        </div></div>`).join("")}
+  </div>
+
+  <div class="card">
+    <h2>Go direct to Philippine employers</h2>
+    <p class="sub">Applying on a company's own careers page often beats a job board — fewer applicants and faster routing to a real recruiter.</p>
+    <div class="grid g2">${PH_EMPLOYER_LINKS.map(e=>`<div class="item b"><div class="t"><a href="${esc(safeUrl(e.u))}" target="_blank" rel="noopener noreferrer">${esc(e.n)} ↗</a></div><div class="d">${esc(e.d)}</div></div>`).join("")}</div>
+  </div>
+
+  <div class="card">
+    <h2>Building real experience before anyone hires you</h2>
+    <div class="grid g2">
+      <div class="item g"><div class="t">The free tiers are genuinely enough</div><div class="d">AWS, Azure and Google Cloud all offer free tiers plus starting credit. Everything in your 90-Day Plan can be built inside them. You do not need a job to get hands-on with the same services an employer runs.</div></div>
+      <div class="item r"><div class="t">Set a billing alarm on day one</div><div class="d">The classic beginner&#39;s mistake is an instance left running, a NAT gateway nobody noticed, or storage that never got deleted. Set a budget alert at a figure you can afford before you create a single resource, and destroy your lab when you finish for the day.</div></div>
+      <div class="item b"><div class="t">Certification vouchers and free training</div><div class="d">AWS, Microsoft and Google all run periodic free-certification and discounted-voucher campaigns, and DICT programmes sometimes cover exam fees. Ask your employer too — many Philippine BPOs reimburse certifications and some pay a bonus on top.</div></div>
+      <div class="item y"><div class="t">Watch for exam-dump sellers</div><div class="d">Sites and Facebook groups selling "real exam questions" will get your certification revoked and you banned from the vendor. They also leave you unable to answer a basic technical interview question. Use the vendor's own free training and practise in a real account instead.</div></div>
+    </div>
+    <div class="note" style="margin-top:14px">🔐 <b>And the ordinary job-scam rules still apply:</b> no legitimate employer asks for a training fee, an equipment deposit, or your bank credentials. Be sceptical of unsolicited Telegram or WhatsApp offers, and apply through the company's own careers page wherever you can.</div>
+  </div>
+
+  <div class="card">
+    <h2>Application strategy that works for PH entry level</h2>
+    <div class="grid g2">
+      <div class="item p"><div class="t">1 · Volume with tailoring</div><div class="d">8–12 applications per week, each run through the JD Scanner first. Ten tailored applications beat fifty generic ones.</div></div>
+      <div class="item p"><div class="t">2 · Apply within 24 hours</div><div class="d">Sort every board by date posted. Recruiters often stop reviewing after the first 50 applicants.</div></div>
+      <div class="item p"><div class="t">3 · Always contact a human</div><div class="d">Find someone on the data or AI team on LinkedIn. Three sentences: who you are, one specific thing you built, and that you've applied.</div></div>
+      <div class="item p"><div class="t">4 · Take the side door</div><div class="d">A support, NOC or sysadmin seat inside a company that runs a real cloud estate is a far shorter route than a cold application to an engineering role. Ask in the interview whether internal transfer into the cloud team is possible — many PH employers have a formal path.</div></div>
+      <div class="item p"><div class="t">5 · Lead with the certification and the link</div><div class="d">Philippine cloud postings screen on named exams. Put your certification and your GitHub link in the header where a 10-second scan will catch both.</div></div>
+      <div class="item p"><div class="t">6 · Track everything</div><div class="d">Company, role, date, contact, status, follow-up date. Follow up once at 7 days. Patterns in rejections tell you what to fix.</div></div>
+    </div>
+  </div>`;
+
+  const upd=()=>{
+    $("#jobLinks").innerHTML=mk($("#jobTerm").value,$("#jobLoc").value==="rem");
+    loadLive(false);
+  };
+  $("#jobTerm").onchange=upd;$("#jobLoc").onchange=upd;
+  if($("#jobDays"))$("#jobDays").onchange=upd;
+  loadLive(false);
+}
+
+/* ======================= 19. EXPORT ==================================== */
+function reportText(){
+  const p=S.parsed,sc=S.scores,bf=bestFit(sc),top=targetRole(),{strengths,gaps}=buildCoaching();
+  const L=[];
+  L.push("COP CAREERFIT APP — CLOUD CAREER READINESS REPORT");
+  L.push("Generated "+new Date().toLocaleString("en-PH",{dateStyle:"long",timeStyle:"short"}));
+  L.push("Source: "+S.file+" · "+p.words+" words");
+  if(S.user)L.push("Participant: "+S.user.name+" <"+S.user.email+">");
+  L.push("");
+  L.push("=== OVERALL ===");
+  L.push("Best statistical fit: "+bf.role.name+" ("+pct(bf.score)+"% ready — "+band(bf.score).l+")");
+  if(top!==bf)L.push("Target role you selected: "+top.role.name+" ("+pct(top.score)+"% ready — "+band(top.score).l+")");
+  L.push("");
+  L.push("Everything below — strengths, gaps, credentials and job search — is written for"+(top!==bf?" your selected target role":" this role")+": "+top.role.name);
+  L.push("PH salary range: "+top.role.payPH);
+  L.push("WFH outlook: "+top.role.wfh);
+  L.push("");
+  L.push("Score breakdown:");
+  L.push("  Skills coverage   "+pct(top.skill)+"%");
+  L.push("  Credentials       "+pct(top.certScore)+"%");
+  L.push("  Experience        "+pct(top.expScore)+"%");
+  L.push("  Proof of practice "+pct(top.evScore)+"%");
+  L.push("");
+  L.push("=== ALL ROLE MATCHES ===");
+  sc.forEach((r,i)=>L.push(`  ${String(i+1).padStart(2)}. ${r.role.name.padEnd(42)} ${String(pct(r.score)).padStart(3)}%  ${band(r.score).l}`));
+  L.push("");
+  L.push("Note: the headline best fit skips the IT-support bridge role when a genuine cloud role is within reach.");
+  L.push("");
+  L.push("=== STRENGTHS ===");
+  if(strengths.length)strengths.forEach(s=>L.push("  + "+s.label+" ("+pct(s.cov)+"% covered): "+s.found.slice(0,8).map(f=>f.label).join(", ")));
+  else L.push("  No category has reached 60% coverage yet. Work the gaps below in order.");
+  if(p.labPlatforms.length)L.push("  + Portfolio evidence: "+p.labPlatforms.join(", "));
+  if(p.certs.length)L.push("  + Credentials: "+p.certs.map(c=>c.n).join(", "));
+  L.push("");
+  L.push("=== AREAS FOR IMPROVEMENT (priority order) ===");
+  gaps.slice(0,6).forEach((g,i)=>{
+    L.push(`  ${i+1}. ${g.label} — currently ${pct(g.cov)}% covered (role weight ${g.w})`);
+    L.push("     Build and add: "+missingTerms(g.key,g.found).slice(0,7).join(", "));
+    (LEARN[g.key]||[]).slice(0,2).forEach(x=>L.push("     → "+x.n+" ("+x.c+", ~"+x.w+")  "+x.u));
+  });
+  L.push("");
+  L.push("=== SOFT SKILLS ===");
+  L.push("  Detected: "+(p.cats.soft.list.map(x=>x.label).join(", ")||"none"));
+  L.push("  To build: "+missingTerms("soft",p.cats.soft.list).slice(0,6).join(", "));
+  L.push("");
+  L.push("=== 90-DAY PORTFOLIO PROJECT ===");
+  L.push("  "+(PROJECT[top.role.id]||PROJECT.cloudeng));
+  L.push("");
+  L.push("=== CREDENTIAL PATH ===");
+  const have=p.certs.map(c=>c.id);
+  const rec=top.role.mustCerts.filter(c=>!have.includes(c)).map(c=>CERTS.find(x=>x.id===c)).filter(Boolean).slice(0,5);
+  if(rec.length)rec.forEach((c,i)=>L.push("  "+(i+1)+". "+c.n));
+  else L.push("  You already hold the key credentials for this role — focus on building and applying.");
+  L.push("  Reminder: certifications open the screen, lab work passes the interview. Pair every exam with something you have built.");
+  L.push("");
+  L.push("=== JOB SEARCH ===");
+  L.push("  Search these titles:");
+  sc.slice(0,3).forEach(r=>L.push("    • "+r.role.search.join(" / ")));
+  L.push("  Priority boards: JobStreet PH, LinkedIn (entry-level filter), Kalibrr, Indeed PH, Bossjob PH, foundit PH");
+  L.push("  Remote-first: Himalayas, OnlineJobs.ph, We Work Remotely, Remote OK");
+  L.push("  PH employers to approach directly: "+top.role.employers);
+  L.push("");
+  L.push("=== ATS NOTES ===");
+  L.push("  Email: "+(p.email||"MISSING — critical")+" | Phone: "+(p.phone||"MISSING — critical"));
+  L.push("  LinkedIn: "+(p.linkedin?"present":"MISSING")+" | GitHub/portfolio: "+((p.github||p.portfolio||p.credlyProfile)?"present":"MISSING"));
+  L.push("  Sections — Summary:"+(p.sec.summary?"Y":"N")+" Skills:"+(p.sec.skills?"Y":"N")+" Experience:"+(p.sec.experience?"Y":"N")+" Education:"+(p.sec.education?"Y":"N")+" Certifications:"+(p.sec.certs?"Y":"N")+" Projects:"+(p.sec.projects?"Y":"N"));
+  L.push("  Bullets: "+p.bullets+" | Quantified: "+p.quantified+" | Weak openers: "+p.weakOpeners);
+  L.push("");
+  L.push("Generated by COP CareerFIT App — runs entirely in your browser. Guidance reflects 2026 PH entry-level cloud hiring patterns.");
+  return L.join("\n");
+}
+function dl(name,content,type){
+  const b=new Blob([content],{type});const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},400);
+}
+function htmlReport(){
+  const t=reportText();
+  const cs=getComputedStyle(document.documentElement);
+  const v=(n,f)=>(cs.getPropertyValue(n)||"").trim()||f;
+  const bg=v("--bg","#0b0f1a"),card=v("--bg2","#111726"),line=v("--line","#232c42"),
+        tx=v("--tx","#e6ecf8"),ac=v("--ac","#5eead4");
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>COP CareerFIT App — Cloud Report</title>
+<style>body{font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:${bg};color:${tx};margin:0;padding:36px}
+.w{max-width:900px;margin:0 auto;background:${card};border:1px solid ${line};border-radius:12px;padding:30px}
+h1{font-family:system-ui,sans-serif;font-size:21px;color:${ac};margin:0 0 6px}
+pre{white-space:pre-wrap;word-wrap:break-word;margin:0}
+@media print{body{background:#fff;color:#111;padding:0}.w{border:0;background:#fff}h1{color:#0a6}}
+</style></head><body><div class="w"><h1>☁ COP CareerFIT App — Cloud Career Readiness Report</h1><pre>${esc(t)}</pre></div></body></html>`;
+}
+function renderExport(){
+  const p=S.parsed,top=targetRole();
+  const safe=(p.name||(S.user&&S.user.name)||"candidate").replace(/[^A-Za-z0-9]+/g,"_");
+  $("#pane-export").innerHTML=`
+  <div class="card">
+    <h2>Export your results</h2>
+    <p class="sub">Take the report with you — save it, print it to PDF, or email it to yourself so you can track progress against it in 90 days.</p>
+    <div class="grid g2">
+      <div class="item g"><div class="t">📄 Download as PDF</div><div class="d">Opens your browser's print dialog with a clean print stylesheet. Choose <b>"Save as PDF"</b>. Every tab is included.
+        <div style="margin-top:11px"><button class="btn pri sm" id="exPdf">Print / Save as PDF</button></div></div></div>
+      <div class="item b"><div class="t">📝 Download as text</div><div class="d">A plain-text summary of everything — scores, strengths, gaps, resources, project brief and job-search plan.
+        <div style="margin-top:11px"><button class="btn sm" id="exTxt">Download .txt report</button></div></div></div>
+      <div class="item p"><div class="t">🌐 Download as HTML</div><div class="d">A self-contained styled report you can open in any browser or attach to an email.
+        <div style="margin-top:11px"><button class="btn sm" id="exHtml">Download .html report</button></div></div></div>
+      <div class="item y"><div class="t">📋 Copy to clipboard</div><div class="d">Grab the full report text to paste anywhere — Notion, Google Docs, a message to a mentor.
+        <div style="margin-top:11px"><button class="btn sm" id="exCopy">Copy report text</button></div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📧 Email the results</h2>
+    <p class="sub">Opens your default mail app with the report pre-filled. Nothing is sent through a server — your data stays on your device.</p>
+    <div class="grid g2">
+      <div><label class="lb">Send to</label><input type="email" id="exTo" placeholder="you@example.com" value="${esc((S.user&&S.user.email)||p.email||"")}"></div>
+      <div><label class="lb">Subject</label><input type="text" id="exSubj" value="COP CareerFIT Report — ${esc(top.role.name)} (${pct(top.score)}% ready)"></div>
+    </div>
+    <div class="flx" style="margin-top:14px">
+      <button class="btn pri" id="exMail">Open email with summary</button>
+      <button class="btn gh sm" id="exMailFull">Open email with full report</button>
+    </div>
+    <div class="note" style="margin-top:14px">✉️ Mail apps limit URL length, so the <b>summary</b> option is the reliable one. For the complete report, download the .txt or .html file and attach it.</div>
+  </div>
+
+  <div class="card">
+    <h2>Report preview</h2>
+    <textarea readonly rows="22" class="mono" id="exPrev">${esc(reportText())}</textarea>
+  </div>
+
+  <div class="card noprint">
+    <h2>What to do next</h2>
+    <ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.8;color:var(--tx2)">
+      <li>Fix every <b>critical</b> item in the ATS Health tab today. Under an hour, pure upside.</li>
+      <li>Start the portfolio project in your 90-Day Plan this week — in a free-tier account, with a billing alarm set before you create anything.</li>
+      <li>Set up JobStreet and LinkedIn alerts for the search terms in the Job Finder tab.</li>
+      <li>Come back in 30 days with your updated resume and re-run this. The delta is the point.</li>
+    </ol>
+  </div>`;
+
+  $("#exPdf").onclick=()=>{const c=CUR;TABS.forEach(t=>$("#pane-"+t.id).classList.remove("hide"));
+    setTimeout(()=>{window.print();setTimeout(()=>{TABS.forEach(t=>$("#pane-"+t.id).classList.toggle("hide",t.id!==c));},600);},120);};
+  $("#exTxt").onclick=()=>dl(`COP_CareerFIT_Cloud_Report_${safe}.txt`,reportText(),"text/plain;charset=utf-8");
+  $("#exHtml").onclick=()=>dl(`COP_CareerFIT_Cloud_Report_${safe}.html`,htmlReport(),"text/html;charset=utf-8");
+  $("#exCopy").onclick=async e=>{try{await navigator.clipboard.writeText(reportText());e.target.textContent="✓ Copied";setTimeout(()=>e.target.textContent="Copy report text",1800);}
+    catch(x){$("#exPrev").select();document.execCommand("copy");e.target.textContent="✓ Copied";setTimeout(()=>e.target.textContent="Copy report text",1800);}};
+  const mail=full=>{
+    const to=$("#exTo").value.trim(),su=$("#exSubj").value;
+    const {gaps}=buildCoaching();
+    const brief=[
+      `COP CareerFIT App — Cloud Readiness Summary`,``,
+      `Target role: ${top.role.name} — ${pct(top.score)}% ready (${band(top.score).l})`,
+      `PH salary range: ${top.role.payPH}`,``,
+      `Top 3 role matches:`,
+      ...S.scores.slice(0,3).map((r,i)=>`  ${i+1}. ${r.role.name} — ${pct(r.score)}%`),``,
+      `Top 3 priority gaps:`,
+      ...gaps.slice(0,3).map((g,i)=>`  ${i+1}. ${g.label} (${pct(g.cov)}% covered) → build: ${missingTerms(g.key,g.found).slice(0,4).join(", ")}`),``,
+      `Portfolio project: ${(PROJECT[top.role.id]||PROJECT.cloudeng).slice(0,180)}…`,``,
+      `Search these titles: ${top.role.search.join(" / ")}`,``,
+      `— Generated by COP CareerFIT App`
+    ].join("\n");
+    const body=full?reportText():brief;
+    const url=`mailto:${enc(to)}?subject=${enc(su)}&body=${enc(body)}`;
+    if(url.length>7800&&full){alert("The full report is too long for an email link. Download the .txt or .html file and attach it instead.");return;}
+    window.location.href=url;
+  };
+  $("#exMail").onclick=()=>mail(false);
+  $("#exMailFull").onclick=()=>mail(true);
+}
+
+$("#btnReset").onclick=()=>{
+  Object.assign(S,{raw:"",text:"",lower:"",file:"",words:0,parsed:null,scores:null,jd:"",jdResult:null,ready:false,target:null,live:{state:"off"}});
+  $("#hdBadge").textContent="No resume loaded";CUR="upload";buildShell();
+};
+
+/* ======================= 20. SAMPLES =================================== */
+const DEMO=`MARK ANTHONY VILLANUEVA
+Pasig City, Philippines | mark.villanueva@email.com | +63 917 555 0142
+linkedin.com/in/markavillanueva | github.com/mavillanueva | credly.com/users/mavillanueva
+
+PROFESSIONAL SUMMARY
+IT support engineer moving into cloud engineering. Three years keeping Windows and Linux
+servers running for a BPO client, now building reproducible AWS environments with Terraform.
+AWS Cloud Practitioner and AZ-900 certified, Solutions Architect Associate exam booked.
+
+TECHNICAL SKILLS
+Cloud: AWS (EC2, S3, VPC, IAM, RDS, CloudWatch), Azure (VMs, Blob storage)
+Operating systems: Ubuntu, RHEL, Windows Server 2019, Active Directory, Group Policy
+Networking: TCP/IP, DNS, DHCP, subnetting, VPN, security groups, load balancing, firewall rules
+Infrastructure as code: Terraform (learning), basic CloudFormation
+Automation: Bash, PowerShell, Python (boto3), cron, YAML, JSON
+Containers: Docker, docker-compose
+Monitoring: CloudWatch, Grafana, log analysis
+Service management: ServiceNow, ITIL practices, runbook documentation, SLA reporting
+
+CERTIFICATIONS
+AWS Certified Cloud Practitioner (CLF-C02) — 2025
+Microsoft Azure Fundamentals (AZ-900) — 2025
+CompTIA Network+ — 2024
+AWS Solutions Architect - Associate (SAA-C03) - in progress, exam booked for March
+
+EXPERIENCE
+IT Support Engineer — Concentrix Philippines, Taguig | Mar 2023 – Present
+• Administered 120+ Windows and Linux servers across two client environments at 99.9% uptime
+• Resolved 45+ tickets per shift in ServiceNow while maintaining 96% SLA compliance
+• Migrated 18 on-premise file shares to Amazon S3, cutting storage costs by roughly ₱90,000 a year
+• Automated weekly patch reporting with PowerShell, saving the team about 12 hours per month
+• Built and documented 15 runbooks now used by the wider support team for after-hours incidents
+• Managed Active Directory accounts, group policy and MFA enrolment for 500+ users
+• Trained 6 new hires on ticket triage, escalation and the monitoring stack
+
+IT Intern (OJT) — Globe Telecom, BGC | Jun 2022 – Sep 2022
+• Assisted the infrastructure team with server patching across 200 workstations
+• Documented network topology for two branch sites
+
+PROJECTS AND HOME LAB
+Three-Tier AWS Environment in Terraform (2026) — VPC with public and private subnets, an
+application load balancer, two EC2 instances in an auto-scaling group, and an RDS database,
+all defined in code with IAM roles scoped to least privilege. Destroyed and rebuilt from
+scratch four times to prove reproducibility. Billing alarm configured. Repo and README on GitHub.
+
+Home Lab (2025–present) — Proxmox host running Ubuntu and Windows Server VMs with a domain
+controller, centralised logging to Grafana, and nightly backups with a restore I have tested
+and timed at 22 minutes.
+
+EDUCATION
+BS Information Technology — Polytechnic University of the Philippines | 2018 – 2022`;
+
+const SAMPLE_JD=`Job Title: Junior Cloud Engineer
+Location: BGC, Taguig (Hybrid, 3 days onsite) | Shift: Mid-shift
+
+About the Role
+We are expanding our cloud team and are looking for a Junior Cloud Engineer to help build and
+operate the AWS environments behind our customer platform. You will work alongside senior
+engineers on provisioning, automation, monitoring and day-to-day operations.
+
+Key Responsibilities
+- Provision and maintain AWS infrastructure including EC2, S3, VPC, RDS and IAM
+- Write and maintain infrastructure as code using Terraform
+- Support CI/CD pipelines and assist with deployments
+- Configure monitoring and alerting in CloudWatch and respond to incidents
+- Administer Linux servers and troubleshoot networking issues
+- Apply security best practices including least privilege, encryption and patching
+- Document environments, runbooks and change procedures
+- Participate in an on-call rotation and escalate per the incident process
+
+Required Qualifications
+- Bachelor's degree in Computer Science, Information Technology or a related field
+- 1-2 years of experience in IT infrastructure, systems administration or cloud support
+- Working knowledge of Linux administration and the command line
+- Solid understanding of networking: TCP/IP, DNS, subnetting, firewalls, load balancing
+- Hands-on exposure to at least one major cloud platform (AWS preferred)
+- Scripting ability in Bash, Python or PowerShell
+- Strong written and verbal English communication
+
+Preferred Qualifications
+- AWS Certified Cloud Practitioner or Solutions Architect - Associate
+- Experience with Terraform or CloudFormation
+- Familiarity with Docker and container services such as ECS or EKS
+- Exposure to CI/CD tooling such as GitHub Actions, Jenkins or Azure DevOps
+- Understanding of cloud cost management and rightsizing
+- Experience with ITIL-based ticketing and change management`;
+
+/* ======================= 21. SIGN-IN GATE ==============================
+   Nothing here touches the network. Details stay in this page's memory for the
+   session and personalise the report. Closing the tab discards them. */
+const EMAIL_RX=/^[^\s@,;:<>()[\]\\]+@[^\s@.,;:<>()[\]\\]+(\.[^\s@.,;:<>()[\]\\]+)+$/;
+const DOMAIN_TYPOS={
+  "gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com",
+  "gmail.cm":"gmail.com","gnail.com":"gmail.com","gamil.com":"gmail.com","yahoo.con":"yahoo.com",
+  "yaho.com":"yahoo.com","yahooo.com":"yahoo.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com",
+  "outlook.con":"outlook.com","outlok.com":"outlook.com","icloud.con":"icloud.com"
+};
+/* A session handed over from the hub page.
+   The hub has already collected and validated a name and email; it arrives in
+   the URL fragment, which browsers never transmit to a server. We re-validate
+   it here instead of trusting it, strip the identity out of the address bar
+   immediately so it is not left in history or in a shared screenshot, and fall
+   back to this page's own sign-in if anything fails to check out — so a module
+   opened directly on its own still asks for a name and email.
+
+   This is a sign-in, not authentication. It identifies a willing participant;
+   it does not and cannot keep a determined person out, and there is nothing
+   behind it to protect — the whole tool runs on the participant's own device. */
+function hubSession(){
+  const h=location.hash||"";
+  if(!/[#&]hs=1(&|$)/.test(h))return null;
+  const get=k=>{
+    const m=h.match(new RegExp("[#&]"+k+"=([^&]*)"));
+    if(!m)return "";
+    try{return decodeURIComponent(m[1]);}catch(e){return "";}
+  };
+  const name=get("n").replace(/[\u0000-\u001f\u007f]/g,"").trim().replace(/\s+/g," ").slice(0,80);
+  const email=get("e").replace(/[\u0000-\u001f\u007f]/g,"").trim().toLowerCase().slice(0,254);
+  const theme=(h.match(/theme=(\w+)/)||[])[1]||"dark";
+  try{history.replaceState(null,"","#theme="+encodeURIComponent(theme));}
+  catch(e){try{location.hash="theme="+theme;}catch(e2){}}
+  if(name.length<2||!/[A-Za-zÀ-ɏ]/.test(name))return null;
+  if(!EMAIL_RX.test(email)||email.length>254)return null;
+  return {name,email,at:new Date().toISOString(),via:"hub"};
+}
+function showApp(user){
+  S.user=user;
+  const g=$("#gate");if(g)g.remove();
+  document.body.style.overflow="";
+  const u=$("#hdUser");
+  if(u){u.hidden=false;$("#hdUserName").textContent=user.name.split(/\s+/)[0];u.title="Signed in as "+user.email;}
+  const to=$("#exTo");if(to&&!to.value)to.value=user.email;
+}
+function initGate(){
+  const g=$("#gate");
+  if(!CONFIG.REQUIRE_LOGIN){if(g)g.remove();return;}
+  if(!g)return;
+  const handed=hubSession();
+  if(handed){showApp(handed);return;}
+  document.body.style.overflow="hidden";
+  const form=$("#gateForm"),nameEl=$("#gName"),mailEl=$("#gEmail");
+  const eN=$("#errName"),eM=$("#errEmail"),eH=$("#errHint");
+  nameEl.addEventListener("input",()=>{eN.textContent="";nameEl.classList.remove("bad")});
+  mailEl.addEventListener("input",()=>{eM.textContent="";eH.innerHTML="";mailEl.classList.remove("bad")});
+
+  let signedIn=false;
+  function attemptSignIn(){
+    if(signedIn)return;
+    eN.textContent="";eM.textContent="";eH.innerHTML="";
+    const name=nameEl.value.trim().replace(/\s+/g," ");
+    const email=mailEl.value.trim().toLowerCase();
+    let bad=false;
+    if(name.length<2||!/[A-Za-zÀ-ɏ]/.test(name)){
+      eN.textContent="Please enter your full name.";nameEl.classList.add("bad");bad=true;
+    }
+    if(!email){eM.textContent="Email is required.";mailEl.classList.add("bad");bad=true;}
+    else if(!EMAIL_RX.test(email)||email.length>254){
+      eM.textContent="That doesn't look like a valid email address.";mailEl.classList.add("bad");bad=true;
+    }
+    if(bad){(eN.textContent?nameEl:mailEl).focus();return;}
+
+    const dom=email.split("@")[1];
+    if(DOMAIN_TYPOS[dom]){
+      const fixed=email.split("@")[0]+"@"+DOMAIN_TYPOS[dom];
+      eH.innerHTML='<div class="ghint">Did you mean <a href="#" id="fixMail"><b>'+esc(fixed)+'</b></a>? '+
+                   '<span class="wk">(or press the button again to keep what you typed)</span></div>';
+      const fx=$("#fixMail");
+      if(fx)fx.onclick=e=>{e.preventDefault();mailEl.value=fixed;eH.innerHTML="";};
+      delete DOMAIN_TYPOS[dom];
+      return;
+    }
+    signedIn=true;
+    showApp({name,email,at:new Date().toISOString()});
+  }
+
+  /* Bind the real interactions directly. Never depend on the form's submit
+     event: in an embedded or sandboxed frame without allow-forms, the browser
+     blocks submission BEFORE dispatching the event, so a submit-only handler
+     dead-ends with no feedback at all. */
+  $("#gateBtn").addEventListener("click",attemptSignIn);
+  [nameEl,mailEl].forEach(el=>el.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.keyCode===13){e.preventDefault();attemptSignIn();}
+  }));
+  if(form)form.addEventListener("submit",e=>{e.preventDefault();attemptSignIn();});
+
+  setTimeout(()=>{try{nameEl.focus({preventScroll:true})}catch(e){}},120);
+}
+
+/* ======================= 22. THEME ===================================== */
+const THEMES=["dark","navy","light"];
+function applyTheme(t,writeHash){
+  if(!THEMES.includes(t))t="dark";
+  document.documentElement.dataset.theme=t;
+  $$("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.th===t));
+  const m=document.querySelector('meta[name="color-scheme"]');
+  if(m)m.content=(t==="light")?"light":"dark";
+  // persist without any storage API: the theme rides in the URL fragment,
+  // so a reload or a bookmark keeps it
+  if(writeHash!==false){
+    try{history.replaceState(null,"","#theme="+t);}catch(e){location.hash="theme="+t;}
+  }
+}
+$$("#themeSeg button").forEach(b=>b.onclick=()=>applyTheme(b.dataset.th));
+applyTheme(((location.hash||"").match(/theme=(\w+)/)||[])[1]||"dark",false);
+
+/* ======================= 23. BOOT ====================================== */
+buildShell();
+initGate();
+</script>
+</body>
+</html>
